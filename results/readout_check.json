@@ -1,0 +1,393 @@
+{
+ "q2a_instruct": {
+  "model": "Qwen/Qwen2-Audio-7B-Instruct",
+  "prompt": "P0 (default at the time)",
+  "rotate": false,
+  "conds": [
+   "audio",
+   "silence",
+   "noise",
+   "reverse"
+  ],
+  "N": 1000,
+  "L": 32,
+  "window_1idx": [
+   16,
+   28
+  ],
+  "n_window": 13,
+  "audio_abs_diff_mean": 0.01893557794392109,
+  "audio_abs_diff_max": 0.09928703308105469,
+  "audio_native_logit_scale": 11.155734062194824,
+  "audio_argmax_agree": 0.9929999709129333,
+  "audio_acc_native": 0.6290000081062317,
+  "audio_acc_lens_last": 0.6269999742507935,
+  "silence_abs_diff_mean": 0.01886714994907379,
+  "silence_abs_diff_max": 0.091644287109375,
+  "silence_native_logit_scale": 11.04141616821289,
+  "silence_argmax_agree": 0.9909999966621399,
+  "silence_acc_native": 0.3580000102519989,
+  "silence_acc_lens_last": 0.35600000619888306,
+  "gold_hist": [
+   395,
+   271,
+   208,
+   126,
+   0
+  ]
+ },
+ "q2a_instruct_rot": {
+  "model": "Qwen/Qwen2-Audio-7B-Instruct",
+  "prompt": "P0",
+  "rotate": true,
+  "conds": [
+   "audio",
+   "silence",
+   "noise"
+  ],
+  "N": 1000,
+  "L": 32,
+  "window_1idx": [
+   16,
+   28
+  ],
+  "n_window": 13,
+  "audio_abs_diff_mean": 0.018847033381462097,
+  "audio_abs_diff_max": 0.09586524963378906,
+  "audio_native_logit_scale": 11.097421646118164,
+  "audio_argmax_agree": 0.9950000047683716,
+  "audio_acc_native": 0.6610000133514404,
+  "audio_acc_lens_last": 0.6570000052452087,
+  "top1_is_letter": 1.0,
+  "top1_letter_equals_native_argmax": 1.0,
+  "silence_abs_diff_mean": 0.018758799880743027,
+  "silence_abs_diff_max": 0.091644287109375,
+  "silence_native_logit_scale": 10.978957176208496,
+  "silence_argmax_agree": 0.9900000095367432,
+  "silence_acc_native": 0.4269999861717224,
+  "silence_acc_lens_last": 0.42800000309944153,
+  "rotation_gold_pos_equals_i_mod_K": true,
+  "rotation_one_perm_per_item": true,
+  "gold_hist": [
+   255,
+   256,
+   242,
+   242,
+   5
+  ]
+ },
+ "omni3b": {
+  "model": "Qwen/Qwen2.5-Omni-3B",
+  "prompt": "P0 (default at the time)",
+  "rotate": false,
+  "conds": [
+   "audio",
+   "silence",
+   "noise",
+   "reverse"
+  ],
+  "N": 1000,
+  "L": 36,
+  "window_1idx": [
+   18,
+   32
+  ],
+  "n_window": 15,
+  "audio_abs_diff_mean": 0.02411760948598385,
+  "audio_abs_diff_max": 0.09691238403320312,
+  "audio_native_logit_scale": 15.153984069824219,
+  "audio_argmax_agree": 0.9850000143051147,
+  "audio_acc_native": 0.7360000014305115,
+  "audio_acc_lens_last": 0.7300000190734863,
+  "top1_is_letter": 1.0,
+  "top1_letter_equals_native_argmax": 1.0,
+  "silence_abs_diff_mean": 0.024259131401777267,
+  "silence_abs_diff_max": 0.0889739990234375,
+  "silence_native_logit_scale": 15.354984283447266,
+  "silence_argmax_agree": 0.9710000157356262,
+  "silence_acc_native": 0.5220000147819519,
+  "silence_acc_lens_last": 0.5220000147819519,
+  "gold_hist": [
+   395,
+   271,
+   208,
+   126,
+   0
+  ]
+ },
+ "omni3b_rot": {
+  "model": "Qwen/Qwen2.5-Omni-3B",
+  "prompt": "P0",
+  "rotate": true,
+  "conds": [
+   "audio",
+   "silence",
+   "noise"
+  ],
+  "N": 1000,
+  "L": 36,
+  "window_1idx": [
+   18,
+   32
+  ],
+  "n_window": 15,
+  "audio_abs_diff_mean": 0.024024829268455505,
+  "audio_abs_diff_max": 0.08427619934082031,
+  "audio_native_logit_scale": 15.164578437805176,
+  "audio_argmax_agree": 0.9879999756813049,
+  "audio_acc_native": 0.7350000143051147,
+  "audio_acc_lens_last": 0.7350000143051147,
+  "top1_is_letter": 1.0,
+  "top1_letter_equals_native_argmax": 1.0,
+  "silence_abs_diff_mean": 0.024127868935465813,
+  "silence_abs_diff_max": 0.09832954406738281,
+  "silence_native_logit_scale": 15.370976448059082,
+  "silence_argmax_agree": 0.9800000190734863,
+  "silence_acc_native": 0.5130000114440918,
+  "silence_acc_lens_last": 0.5149999856948853,
+  "rotation_gold_pos_equals_i_mod_K": true,
+  "rotation_one_perm_per_item": true,
+  "gold_hist": [
+   255,
+   256,
+   242,
+   242,
+   5
+  ]
+ },
+ "voxtral": {
+  "model": "mistralai/Voxtral-Mini-3B-2507",
+  "prompt": "P0 (default at the time)",
+  "rotate": false,
+  "conds": [
+   "audio",
+   "silence",
+   "noise",
+   "reverse"
+  ],
+  "N": 1000,
+  "L": 30,
+  "window_1idx": [
+   15,
+   27
+  ],
+  "n_window": 13,
+  "audio_abs_diff_mean": 0.028024720028042793,
+  "audio_abs_diff_max": 0.10538101196289062,
+  "audio_native_logit_scale": 18.21289825439453,
+  "audio_argmax_agree": 0.9810000061988831,
+  "audio_acc_native": 0.6370000243186951,
+  "audio_acc_lens_last": 0.6370000243186951,
+  "top1_is_letter": 1.0,
+  "top1_letter_equals_native_argmax": 1.0,
+  "silence_abs_diff_mean": 0.0281368475407362,
+  "silence_abs_diff_max": 0.09847450256347656,
+  "silence_native_logit_scale": 18.806015014648438,
+  "silence_argmax_agree": 0.9520000219345093,
+  "silence_acc_native": 0.47699999809265137,
+  "silence_acc_lens_last": 0.47699999809265137,
+  "gold_hist": [
+   395,
+   271,
+   208,
+   126,
+   0
+  ]
+ },
+ "voxtral_rot": {
+  "model": "mistralai/Voxtral-Mini-3B-2507",
+  "prompt": "P0",
+  "rotate": true,
+  "conds": [
+   "audio",
+   "silence",
+   "noise"
+  ],
+  "N": 1000,
+  "L": 30,
+  "window_1idx": [
+   15,
+   27
+  ],
+  "n_window": 13,
+  "audio_abs_diff_mean": 0.027886707335710526,
+  "audio_abs_diff_max": 0.102020263671875,
+  "audio_native_logit_scale": 18.24768829345703,
+  "audio_argmax_agree": 0.9779999852180481,
+  "audio_acc_native": 0.5960000157356262,
+  "audio_acc_lens_last": 0.593999981880188,
+  "top1_is_letter": 1.0,
+  "top1_letter_equals_native_argmax": 1.0,
+  "silence_abs_diff_mean": 0.028217868879437447,
+  "silence_abs_diff_max": 0.09462356567382812,
+  "silence_native_logit_scale": 18.840194702148438,
+  "silence_argmax_agree": 0.9520000219345093,
+  "silence_acc_native": 0.4560000002384186,
+  "silence_acc_lens_last": 0.460999995470047,
+  "rotation_gold_pos_equals_i_mod_K": true,
+  "rotation_one_perm_per_item": true,
+  "gold_hist": [
+   255,
+   256,
+   242,
+   242,
+   5
+  ]
+ },
+ "r1aqa": {
+  "model": "mispeech/r1-aqa",
+  "prompt": "P0 (default at the time)",
+  "rotate": false,
+  "conds": [
+   "audio",
+   "silence",
+   "noise",
+   "reverse"
+  ],
+  "N": 1000,
+  "L": 32,
+  "window_1idx": [
+   16,
+   28
+  ],
+  "n_window": 13,
+  "audio_abs_diff_mean": 0.0171158779412508,
+  "audio_abs_diff_max": 0.08888435363769531,
+  "audio_native_logit_scale": 9.468184471130371,
+  "audio_argmax_agree": 0.9980000257492065,
+  "audio_acc_native": 0.6570000052452087,
+  "audio_acc_lens_last": 0.656000018119812,
+  "top1_is_letter": 0.9629999995231628,
+  "top1_letter_equals_native_argmax": 1.0,
+  "silence_abs_diff_mean": 0.016760002821683884,
+  "silence_abs_diff_max": 0.09281158447265625,
+  "silence_native_logit_scale": 9.347369194030762,
+  "silence_argmax_agree": 0.996999979019165,
+  "silence_acc_native": 0.3930000066757202,
+  "silence_acc_lens_last": 0.3930000066757202,
+  "gold_hist": [
+   395,
+   271,
+   208,
+   126,
+   0
+  ]
+ },
+ "r1aqa_rot": {
+  "model": "mispeech/r1-aqa",
+  "prompt": "P0",
+  "rotate": true,
+  "conds": [
+   "audio",
+   "silence",
+   "noise"
+  ],
+  "N": 1000,
+  "L": 32,
+  "window_1idx": [
+   16,
+   28
+  ],
+  "n_window": 13,
+  "audio_abs_diff_mean": 0.017242327332496643,
+  "audio_abs_diff_max": 0.09978103637695312,
+  "audio_native_logit_scale": 9.411835670471191,
+  "audio_argmax_agree": 0.9990000128746033,
+  "audio_acc_native": 0.6790000200271606,
+  "audio_acc_lens_last": 0.6779999732971191,
+  "top1_is_letter": 0.9570000171661377,
+  "top1_letter_equals_native_argmax": 1.0,
+  "silence_abs_diff_mean": 0.016817299649119377,
+  "silence_abs_diff_max": 0.10031509399414062,
+  "silence_native_logit_scale": 9.29344367980957,
+  "silence_argmax_agree": 0.9980000257492065,
+  "silence_acc_native": 0.421999990940094,
+  "silence_acc_lens_last": 0.421999990940094,
+  "rotation_gold_pos_equals_i_mod_K": true,
+  "rotation_one_perm_per_item": true,
+  "gold_hist": [
+   255,
+   256,
+   242,
+   242,
+   5
+  ]
+ },
+ "omni7b": {
+  "model": null,
+  "prompt": "P0 (default at the time)",
+  "rotate": false,
+  "conds": [
+   "audio",
+   "silence",
+   "noise",
+   "reverse"
+  ],
+  "N": 1000,
+  "L": 28,
+  "window_1idx": [
+   14,
+   25
+  ],
+  "n_window": 12,
+  "audio_abs_diff_mean": 0.021774891763925552,
+  "audio_abs_diff_max": 0.08569526672363281,
+  "audio_native_logit_scale": 13.836254119873047,
+  "audio_argmax_agree": 0.9919999837875366,
+  "audio_acc_native": 0.746999979019165,
+  "audio_acc_lens_last": 0.7450000047683716,
+  "silence_abs_diff_mean": 0.022203130647540092,
+  "silence_abs_diff_max": 0.09329605102539062,
+  "silence_native_logit_scale": 13.83357048034668,
+  "silence_argmax_agree": 0.984000027179718,
+  "silence_acc_native": 0.5460000038146973,
+  "silence_acc_lens_last": 0.5460000038146973,
+  "gold_hist": [
+   395,
+   271,
+   208,
+   126,
+   0
+  ]
+ },
+ "omni7b_rot": {
+  "model": "Qwen/Qwen2.5-Omni-7B",
+  "prompt": "P0",
+  "rotate": true,
+  "conds": [
+   "audio",
+   "silence",
+   "noise"
+  ],
+  "N": 1000,
+  "L": 28,
+  "window_1idx": [
+   14,
+   25
+  ],
+  "n_window": 12,
+  "audio_abs_diff_mean": 0.02174680307507515,
+  "audio_abs_diff_max": 0.08888435363769531,
+  "audio_native_logit_scale": 13.697420120239258,
+  "audio_argmax_agree": 0.9900000095367432,
+  "audio_acc_native": 0.7429999709129333,
+  "audio_acc_lens_last": 0.7409999966621399,
+  "top1_is_letter": 1.0,
+  "top1_letter_equals_native_argmax": 1.0,
+  "silence_abs_diff_mean": 0.022426316514611244,
+  "silence_abs_diff_max": 0.08567047119140625,
+  "silence_native_logit_scale": 13.734726905822754,
+  "silence_argmax_agree": 0.9769999980926514,
+  "silence_acc_native": 0.5429999828338623,
+  "silence_acc_lens_last": 0.5410000085830688,
+  "rotation_gold_pos_equals_i_mod_K": true,
+  "rotation_one_perm_per_item": true,
+  "gold_hist": [
+   255,
+   256,
+   242,
+   242,
+   5
+  ]
+ }
+}

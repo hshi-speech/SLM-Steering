@@ -1,0 +1,47 @@
+{
+  "name": "TFO-01",
+  "title": "Can useful acoustic evidence be recovered from intermediate layers when the model answers wrongly?",
+  "preregistered": "2026-12-21",
+  "data": {
+    "parquet": "/home/zixiongsu/steering/data/mmau/test_mini.parquet",
+    "n_items": 1000,
+    "prompt": "P0",
+    "audio_id": "md5 of the audio bytes (MMAU test-mini has no path field; 904 unique clips among 1000 items)"
+  },
+  "models": {
+    "q2a_instruct": {"hf": "Qwen/Qwen2-Audio-7B-Instruct", "family": "qwen2audio", "L": 32, "role": "primary"},
+    "omni3b": {"hf": "Qwen/Qwen2.5-Omni-3B", "family": "qwenomni", "L": 36, "role": "primary"},
+    "voxtral": {"hf": "mistralai/Voxtral-Mini-3B-2507", "family": "voxtral", "L": 30, "role": "cross-family validation"}
+  },
+  "readout": {
+    "what": "output of each decoder block at the last prompt token -> model's native final RMSNorm -> lm_head rows of the option letters",
+    "letters": "A..H, no space prefix (matches native top-1 token for all three models)",
+    "last_layer_check": "lens at the last block must reproduce native letter logits up to bf16 rounding; argmax agreement reported"
+  },
+  "window": {"lo": 0.5, "hi": 0.9, "rule": "1-indexed layers ceil(lo*L) .. floor(hi*L) inclusive",
+             "q2a_instruct": "16..28 (13 layers)", "omni3b": "18..32 (15 layers)", "voxtral": "15..27 (13 layers)"},
+  "main_rule": {
+    "a": "rank-1 option at the last layer (native prediction)",
+    "b": "rank-2 option at the last layer",
+    "trigger": "b is rank-1 in strictly more than half of the window layers AND b is rank-1 in >= 3 consecutive window layers",
+    "action": "answer b if triggered else a",
+    "forward_passes": 1,
+    "no_training": "no probe, adapter, gating, calibrator; no label used for layer / threshold / model / per-item choice"
+  },
+  "controls": {
+    "native": "last-layer rank-1",
+    "majority_vote": "option with most rank-1 layers in the window; ties -> better last-layer rank",
+    "consecutive_only": "answer b if b has >= 3 consecutive rank-1 window layers",
+    "majority_only": "answer b if b is rank-1 in strictly more than half of the window layers",
+    "silence_traj": "a, b from real audio; window trajectory from the equal-length silence run",
+    "mismatch_traj": "a, b from real audio; window trajectory from a same-domain mismatched-audio run (same question and options)",
+    "equal_trigger_margin": "flip the same number of rows as the main rule, choosing the smallest last-layer top-2 margins (offline)",
+    "equal_trigger_random": "flip the same number of rows chosen at random, 100 repetitions (offline)"
+  },
+  "mismatch_pairing": {"same_task_domain": true, "exclude_same_audio_hash": true, "duration_match": "random pick among the 10 closest |log duration| candidates", "seed": 0},
+  "permutations": {"formal": "all K cyclic rotations of the option list per item (K=4 for 948 items; 2/5/8 for 27/24/1 items)",
+                   "screening": "existing caches: original order and the previous single rotation (gold position = item index mod K)",
+                   "aggregation": "per item: mean over its rotations; then mean over items; a vote over rotations is reported separately and is not a single-pass method"},
+  "stats": {"bootstrap": "10000 paired cluster bootstrap resamples over audio ids", "mcnemar": "exact, per single rotation", "permutation_test": "1000 shuffles of gold letters within (model, rotation, domain, last-layer letter a) groups of wrong rows"},
+  "diagnostics_use_gold": "sections 3 and 5 only; predictions are exported before scoring"
+}
