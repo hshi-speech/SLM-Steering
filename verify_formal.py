@@ -23,4 +23,5 @@ pr = d["pairing"]; out["pairing"] = {"same_task": all(p["task"] == d["meta"][p["
                                      "same_dataset_frac": float(np.mean([p["dataset"] == p["donor_dataset"] for p in pr])), "median_abs_log_dur_ratio": float(np.median([abs(np.log(p["dur"] / p["donor_dur"])) for p in pr])),
                                      "frac_dur_within_10pct": float(np.mean([abs(np.log(p["dur"] / p["donor_dur"])) < 0.1 for p in pr])), "unique_donors": len(set(p["donor"] for p in pr))}
 out["ntok_audio_vs_mismatch_equal_frac"] = float((d["NTOK"]["audio"][:, 1] == d["NTOK"]["mismatch"][:, 1]).float().mean())
+json.dump([{k: (str(v) if not isinstance(v, (int, float)) else v) for k, v in p.items()} for p in pr], open(f"results/pairing_{tag}.json", "w"))
 json.dump(out, open(f"results/formal_check_{tag}.json", "w"), indent=1); print(json.dumps(out, indent=None)[:1500])

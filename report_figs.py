@@ -21,9 +21,15 @@ def fig_layer_curves(prefix, out):
         D = load("diag", f"{prefix}_{t}"); L = D["L"]; w0, w1 = D["window_1idx"]; x = np.arange(1, L + 1)
         for row, key, title in [(0, "gold_top1_wrong", "错题：gold 在该层为第一名的比例 (%)"), (1, "b_top1_correct", "答对题：b（末层第二名）在该层为第一名的比例 (%)")]:
             ax = axes[row, j]; ax.axvspan(w0 - 0.5, w1 + 0.5, color="#f3f3f3", zorder=0, lw=0)
+            ends = []
             for c in [c for c in ["audio", "silence", "mismatch"] if c in D["layer_curves"]]:
                 y = np.array(D["layer_curves"][c][key]) * 100; ax.plot(x, y, color=C[c], lw=2, label={"audio": "真实音频", "silence": "静音", "mismatch": "错配音频"}[c])
-                ax.text(x[-1] + 0.3, y[-1], {"audio": "真实", "silence": "静音", "mismatch": "错配"}[c], color=C[c], va="center", fontsize=8)
+                ends.append([c, float(y[-1]), float(y[-3])])
+            # direct labels at the right end, pushed apart by a minimum gap (in data units)
+            gap = (100 if row == 0 else 60) * 0.06; ends.sort(key=lambda e: e[2]); pos = [e[2] for e in ends]
+            for k in range(1, len(pos)):
+                if pos[k] - pos[k - 1] < gap: pos[k] = pos[k - 1] + gap
+            for (c, _, _), yy in zip(ends, pos): ax.text(x[-1] + 0.4, yy, {"audio": "真实", "silence": "静音", "mismatch": "错配"}[c], color=C[c], va="center", fontsize=8)
             ax.set_xlim(1, L + 3); ax.set_ylim(0, 100 if row == 0 else 60); ax.set_xlabel("decoder block（1 起）")
             if j == 0: ax.set_ylabel(title, fontsize=8)
             if row == 0: ax.set_title(f"{NAMES[t]} (n 错={D['n_wrong']}, 对={D['n_correct']})", fontsize=9)

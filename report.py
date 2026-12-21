@@ -46,7 +46,7 @@ for t in TAGS:
     if not F: fc_rows.append([NAMES[t], "未完成"] + ["—"] * 9); continue
     fc_rows.append([NAMES[t], F["rows"], str(F["rows_per_K"]), f"{F['audio']['acc_native']:.2f} / {F['audio']['acc_lens_online']:.2f}", f"{100*F['audio']['argmax_agree_online']:.1f}", f"{F['audio']['abs_diff_online_mean']:.3f} / {F['audio']['abs_diff_online_max']:.3f}",
                     f"{F['r0_vs_original_cache']['audio']:.4f} / {F['r0_vs_original_cache']['silence']:.4f}", f"{F['oldrot_rows_vs_rot_cache']['audio']:.4f} (n={F['oldrot_rows_vs_rot_cache']['n_rows']})",
-                    f"同域 {'是' if F['pairing']['same_task'] else '否'}；同片段 {F['pairing']['same_hash']}；同数据源 {100*F['pairing']['same_dataset_frac']:.0f}%；时长差<10% {100*F['pairing']['frac_dur_within_10pct']:.0f}%", f"{100*F['audio']['top1_is_letter']:.1f}", f"{100*F['ntok_audio_vs_mismatch_equal_frac']:.0f}%"])
+                    f"同域 {'是' if F['pairing']['same_task'] else '否'}；同片段 {F['pairing']['same_hash']}；同数据源 {100*F['pairing']['same_dataset_frac']:.0f}%；时长差小于 10% 的占 {100*F['pairing']['frac_dur_within_10pct']:.0f}%", f"{100*F['audio']['top1_is_letter']:.1f}", f"{100*F['ntok_audio_vs_mismatch_equal_frac']:.0f}%"])
 # ---------- section 3 diagnostics ----------
 def diag_rows(sets):
     cov, sup, grp, full, perm, xrot = [], [], [], [], [], []
@@ -126,8 +126,12 @@ def verdict():
     lines = []
     for s in formal:
         S = J(f"score_{s}"); D = J(f"diag_{s}"); M = S["methods"]["main"]; g = D["gold_support_wrong_rows"]["audio"]; cb = D["b_support_correct_rows"]["audio"]; pt = D["permutation_test"]; bc = D["b_support_by_group"]["b_correct"]
-        lines.append(f"{setlabel(s)}：主方法 Δ {M['delta_pp']:+.2f} pp，CI {ci(M['ci95'])}，改 {M['n_flip']} 行，错→对 {M['wrong_to_right']}、对→错 {M['right_to_wrong']}；错题中 gold 获稳定支持 {g['stable']:.1f}%，答对题中 b 获同样支持 {cb['stable']:.1f}%，置换检验 p={pt['p_real_ge_shuffled']['stable']:.3f}；"
-                     f"b 正确组真实音频 − 静音 的 b 胜出份额差 {bc['audio_minus_silence']['win_share_pp'][0]:+.1f} pp" + (f"，− 错配 {bc['audio_minus_mismatch']['win_share_pp'][0]:+.1f} pp" if "audio_minus_mismatch" in bc else ""))
+        em = S["methods"]["equal_trigger_margin"]; er = S["methods"]["equal_trigger_random"]; xr = D.get("cross_rotation") or {}
+        lines.append(f"{setlabel(s)}：原生 {S['methods']['native']['acc']:.2f} → 主方法 {M['acc']:.2f}，Δ {M['delta_pp']:+.2f} pp，CI {ci(M['ci95'])}；改 {M['n_flip']} 行（{M['trigger_rate']:.2f}%），错→对 {M['wrong_to_right']}、对→错 {M['right_to_wrong']}、错→错 {M['wrong_to_wrong']}；"
+                     f"同样改答数量下按末层最小间隔改 b 为 Δ {em['delta_pp']:+.2f}，随机改 b 为 Δ {er['acc_mean'] - S['methods']['native']['acc']:+.2f}。"
+                     f"错题中 gold 在窗口获稳定支持 {g['stable']:.1f}%，答对题中 b 获同样支持 {cb['stable']:.1f}%，置换检验 p={pt['p_real_ge_shuffled']['stable']:.3f}；"
+                     f"b 正确组：真实音频 − 静音 的 b 胜出份额差 {bc['audio_minus_silence']['win_share_pp'][0]:+.1f} pp {ci(bc['audio_minus_silence']['win_share_pp'][1:])}" + (f"，− 错配 {bc['audio_minus_mismatch']['win_share_pp'][0]:+.1f} pp {ci(bc['audio_minus_mismatch']['win_share_pp'][1:])}" if "audio_minus_mismatch" in bc else "")
+                     + (f"；b 的稳定支持在另一排列中跟随同一内容 {xr['same_content_stable_in_other_rotation']:.1f}%、跟随同一字母位置 {xr['same_letter_stable_in_other_rotation']:.1f}%" if xr else "") + "。")
     return lines
 # ---------- HTML ----------
 now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M"); ver = open(f"{R}/CODE_VERSION_PREREG.txt").read().split()[0][:12] if os.path.exists(f"{R}/CODE_VERSION_PREREG.txt") else "—"
@@ -199,8 +203,8 @@ src = formal or screening
 if src:
     neg = all(J(f"score_{s}")["methods"]["main"]["ci95"][1] <= 0.5 for s in src); nosup = all(J(f"diag_{s}")["gold_support_wrong_rows"]["audio"]["stable"] <= J(f"diag_{s}")["b_support_correct_rows"]["audio"]["stable"] + 5 for s in src)
     noaud = all(J(f"diag_{s}")["b_support_by_group"]["b_correct"]["audio_minus_silence"]["win_share_pp"][2] < 5 for s in src)
-    dec.append(f"<p><b>判定。</b>主方法净收益：{'所有集合 95% CI 上界 ≤ +0.5 pp' if neg else '部分集合 CI 上界 > +0.5 pp'}；稳定支持：{'错题中 gold 的稳定支持率不高于答对题中错误候选的假支持率（差 ≤ 5 pp）' if nosup else '存在高于假支持的集合'}；音频特异性：{'b 正确组真实音频相对静音的 b 支持差 CI 上界 < 5 pp，没有音频特异支持' if noaud else '部分集合存在音频特异支持'}。</p>")
-    dec.append("<p><b>结论与下一步。</b>按预先规定：稳定支持不超过对照 → <b>停止沿这一读出方式（最终位置字母 lens + 名次规则）调参</b>。净收益与低置信改答（等触发数·最小间隔）相当或更差，不能主张中间层对纠错有额外价值。诊断定位：(1) 候选覆盖：错题中 gold 为 b 的只占 38–58%，上限有限；(2) 误触发：触发的行里对→错多于错→对；(3) 位置依赖：窗口内的“支持”主要是层相关的字母先验（静音轨迹同样产生），跨排列跟随字母多于跟随内容（见 2.6）。若要继续“中间层证据”这条线，需要换读出对象（音频 token 段内、与选项内容对齐的表示），而不是在最终位置的字母 logits 上再找规则。</p>")
+    dec.append(f"<p><b>判定。</b>主方法净收益：{'所有集合 95% CI 上界 ≤ +0.5 pp' if neg else '部分集合 CI 上界 > +0.5 pp'}；稳定支持：{'错题中 gold 的稳定支持率不高于答对题中错误候选的假支持率（差 ≤ 5 pp）' if nosup else '存在高于假支持的集合'}；音频特异性：{'b 正确组真实音频相对静音的 b 支持差 CI 上界小于 +5 pp，没有音频特异支持' if noaud else '部分集合存在音频特异支持'}。</p>")
+    dec.append("<p><b>结论与下一步。</b>按预先规定：稳定支持不超过对照 → <b>停止沿这一读出方式（最终位置字母 lens + 名次规则）调参</b>。净收益与低置信改答（等触发数·最小间隔）相当或更差，不能主张中间层对纠错有额外价值。诊断定位：(1) 候选覆盖：错题中 gold 为 b 的只占 " + "–".join(f"{100*J(f'diag_{s}')['coverage']['gold_is_b_frac_of_wrong']:.0f}" for s in [src[0], src[-1]]) + "%（三模型 " + "、".join(f"{100*J(f'diag_{s}')['coverage']['gold_is_b_frac_of_wrong']:.1f}" for s in src) + "），上限有限；(2) 误触发：触发的行里对→错多于错→对；(3) 位置依赖：窗口内的“支持”主要是层相关的字母先验（静音与错配音频轨迹产生同样甚至更多的 b 支持），跨排列时它跟随字母位置多于跟随选项内容（2.6 节）。若要继续“中间层证据”这条线，需要换读出对象（音频 token 段内、与选项内容对齐的表示），而不是在最终位置的字母 logits 上再找规则。</p>")
 H += dec + ["</body></html>"]
 open("REPORT.html", "w").write("\n".join(H))
 # ---------- SUMMARY.md ----------
