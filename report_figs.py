@@ -26,7 +26,7 @@ def f1_flow():
         ax.plot(x, cur["AUD_audio_vs_mismatch"]["all"], color="#444444", lw=1.2, ls="--", label="音频段内（全部题）")
         ax.plot(x, cur["LAST_item_vs_donor_real"]["all"], color="#444444", lw=1.2, ls=":", label="末位：本题 vs 配对题（参考上界）")
         lo, hi = d["window_layers_1idx"]; ax.axvspan(lo - 0.5, hi + 0.5, color="#f3f3f3", zorder=0)
-        ax.set_title(f"{NAME[t]}：末位表示位移（真实 vs 错配音频，中心化余弦距离）"); ax.set_xlabel("层"); ax.set_ylabel("1 − cos")
+        ax.set_title(f"{NAME[t]}：末位表示位移（真实 vs 错配，1 − cos）"); ax.set_xlabel("层"); ax.set_ylabel("1 − cos")
         if j == 0: ax.legend(fontsize=7.5, frameon=False, loc="upper left")
         ax = axes[1, j]
         for c in ["text_kept", "audio_fixed", "ignored", "misheard", "audio_broke"]:
@@ -41,7 +41,8 @@ def f1_flow():
             vals = [sc[key][c][0] for key, _ in keys]; err = [[sc[key][c][0] - sc[key][c][1] for key, _ in keys], [sc[key][c][2] - sc[key][c][0] for key, _ in keys]]
             ax.bar(np.arange(3) + (k - (len(cells_) - 1) / 2) * w, vals, w * 0.92, color=CELLC[c], yerr=err, error_kw={"lw": 0.8, "color": "#555"}, label=CELLN[c])
         ax.set_xticks(np.arange(3)); ax.set_xticklabels([n for _, n in keys]); ax.set_title(f"窗口层 {lo}–{hi} 均值：真实 vs 错配位移（95% CI）"); ax.set_ylabel("1 − cos")
-    fig.tight_layout(); fig.savefig(os.path.join(FIG, "f1_flow.png"), dpi=150); plt.close(fig)
+    fig.suptitle("音频信号在哪一环消失：按五组比较真实音频与同域错配音频造成的表示位移（中心化余弦距离）和末 token 对音频段的注意力质量", fontsize=11, y=1.005)
+    fig.tight_layout(); fig.savefig(os.path.join(FIG, "f1_flow.png"), dpi=150, bbox_inches="tight"); plt.close(fig)
 
 def f2_caption():
     d = load("caption_analysis.json")
@@ -68,8 +69,9 @@ def f2_caption():
             if rw: vals.append(("带题描述→作答", rw["acc_items"] if c == "all" else rw["by_cell_of_target"].get(c, {}).get("cap_acc", np.nan), "#00b894"))
             for m, (n, val, col) in enumerate(vals):
                 ax.bar(base + (m - (len(vals) - 1) / 2) * w * 0.8, 100 * val, w * 0.75, color=col, label=n if (i == 0 and k == 0) else None)
-            xt.append(base); xl.append(f"{NAME[t]}\n{cn}")
-    ax.set_xticks(xt); ax.set_xticklabels(xl, fontsize=8); ax.set_ylabel("准确率 %"); ax.set_title("端到端 vs 先描述再纯文本作答（同一模型，全部旋转的逐题均值）"); ax.legend(frameon=False, fontsize=8, ncol=4)
+            xt.append(base); xl.append(cn)
+            if k == 0: ax.text(base + (len(cats) - 1) / 2, 103, NAME[t], ha="center", fontsize=9.5, color="#191919", fontweight="bold")
+    ax.set_xticks(xt); ax.set_xticklabels(xl, fontsize=8.5); ax.set_ylabel("准确率 %"); ax.set_title("端到端 vs 先描述再纯文本作答（同一模型，全部旋转的逐题均值；分组按原顺序定义）"); ax.set_ylim(0, 112); ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper left")
     ax = axes[1]; M = d.get("matrix_aware") or {}
     A = np.array([[(M.get(t, {}).get(s) or np.nan) * 100 for s in TAGS] for t in TAGS])
     im = ax.imshow(A, cmap="Blues", vmin=np.nanmin(A) - 5 if np.isfinite(A).any() else 0, vmax=np.nanmax(A) + 2 if np.isfinite(A).any() else 1)

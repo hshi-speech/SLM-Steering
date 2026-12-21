@@ -28,8 +28,9 @@ class Base:
         tok = self.processor.tokenizer
         eos = [tok.eos_token_id] if tok.eos_token_id is not None else []
         for s in ["<|im_end|>", "<|endoftext|>", "</s>"]:
-            i = tok.convert_tokens_to_ids(s)
-            if isinstance(i, int) and i >= 0 and i != tok.unk_token_id and i not in eos: eos.append(i)
+            try: i = tok.convert_tokens_to_ids(s)
+            except Exception: continue
+            if isinstance(i, int) and i >= 0 and i != getattr(tok, "unk_token_id", None) and i not in eos: eos.append(i)
         out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, num_beams=1, eos_token_id=eos,
                                   pad_token_id=tok.pad_token_id if tok.pad_token_id is not None else eos[0])
         gen = out[0, n_in:]

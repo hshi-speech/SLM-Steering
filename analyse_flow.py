@@ -89,6 +89,20 @@ def main(tag):
     if thr is not None:
         x = disp["LAST_audio_vs_mismatch"][:, win].mean(1)
         out["frac_below_fixed_median_last_disp"] = {c: float((x[cells == c] < thr).mean()) for c in CELLS if (cells == c).any()}
+    # ---- non-circular control: restrict to items whose answer does NOT change under mismatch (displacement then cannot be driven by a decision flip)
+    unch = ~changed_mm; out["mismatch_unchanged_control"] = {}
+    for key in ["LAST_audio_vs_mismatch", "TXT_audio_vs_mismatch", "AUD_audio_vs_mismatch"]:
+        x = disp[key][:, win].mean(1); out["mismatch_unchanged_control"][key] = {c: ci(x, np.flatnonzero((cells == c) & unch)) + [int(((cells == c) & unch).sum())] for c in CELLS if ((cells == c) & unch).sum() >= 5}
+    out["mismatch_unchanged_control"]["contrast_ignored_minus_fixed_LAST"] = None
+    ia, ib = np.flatnonzero((cells == "ignored") & unch), np.flatnonzero((cells == "audio_fixed") & unch)
+    if len(ia) >= 5 and len(ib) >= 5:
+        x = disp["LAST_audio_vs_mismatch"][:, win].mean(1); rng = np.random.default_rng(1); boots = []
+        for _ in range(4000): boots.append(x[rng.choice(ia, len(ia))].mean() - x[rng.choice(ib, len(ib))].mean())
+        out["mismatch_unchanged_control"]["contrast_ignored_minus_fixed_LAST"] = {"diff": float(x[ia].mean() - x[ib].mean()), "ci95": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))], "n": [len(ia), len(ib)]}
+    # early-layer displacement (first quarter of the network, before the decision forms) by cell
+    q1 = slice(0, max(1, L // 4)); out["early_layers_1idx"] = [1, max(1, L // 4)]
+    out["early_LAST_disp_mismatch_by_cell"] = {c: ci(disp["LAST_audio_vs_mismatch"][:, q1].mean(1), np.flatnonzero(cells == c)) for c in CELLS if (cells == c).any()}
+    out["early_TXT_disp_mismatch_by_cell"] = {c: ci(disp["TXT_audio_vs_mismatch"][:, q1].mean(1), np.flatnonzero(cells == c)) for c in CELLS if (cells == c).any()}
     # ---- by task
     out["by_task"] = {}
     for t in ["sound", "music", "speech"]:
@@ -104,6 +118,8 @@ def main(tag):
         print(f"  {k}: " + ", ".join(f"{c}={scal[k][c][0]:.3f}" for c in scal[k]))
     print("  AUC last-disp->changed", round(out["auc_last_disp_predicts_answer_change_under_mismatch"], 3), "att->changed", round(out["auc_att_last_predicts_answer_change_under_mismatch"], 3),
           "last-disp->correct", round(out["auc_last_disp_predicts_correct"], 3), "att->correct", round(out["auc_att_last_predicts_correct"], 3))
+    mc = out["mismatch_unchanged_control"]; print("  mismatch-unchanged control LAST disp:", {c: round(v[0], 3) for c, v in mc["LAST_audio_vs_mismatch"].items()}, "ignored-fixed:", mc["contrast_ignored_minus_fixed_LAST"])
+    print("  early layers", out["early_layers_1idx"], "LAST disp by cell:", {c: round(v[0], 3) for c, v in out["early_LAST_disp_mismatch_by_cell"].items()}, "TXT:", {c: round(v[0], 3) for c, v in out["early_TXT_disp_mismatch_by_cell"].items()})
     if "frac_below_fixed_median_last_disp" in out: print("  frac below fixed-median last disp:", {k: round(v, 3) for k, v in out["frac_below_fixed_median_last_disp"].items()})
 
 if __name__ == "__main__":
