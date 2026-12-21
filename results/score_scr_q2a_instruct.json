@@ -1,0 +1,383 @@
+{
+ "set": "scr_q2a_instruct",
+ "rows": 1000,
+ "items": 1000,
+ "unique_clips": 904,
+ "n_trig_main": 68,
+ "methods": {
+  "native": {
+   "acc": 62.9,
+   "delta_pp": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "trigger_rate": 0.0,
+   "n_flip": 0,
+   "wrong_to_right": 0,
+   "right_to_wrong": 0,
+   "wrong_to_wrong": 0,
+   "net": 0,
+   "precision_per_flip": null,
+   "by_task": {
+    "speech": 57.35735735735735,
+    "sound": 68.46846846846847,
+    "music": 62.874251497005986
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 62.9,
+     "n": 1000,
+     "mcnemar_p": 1.0,
+     "native_only": 0,
+     "method_only": 0
+    }
+   }
+  },
+  "main": {
+   "acc": 61.1,
+   "delta_pp": -1.8000000000000016,
+   "ci95": [
+    -3.067484662576687,
+    -0.6024096385542169
+   ],
+   "trigger_rate": 6.800000000000001,
+   "n_flip": 68,
+   "wrong_to_right": 11,
+   "right_to_wrong": 29,
+   "wrong_to_wrong": 28,
+   "net": -18,
+   "precision_per_flip": 0.16176470588235295,
+   "by_task": {
+    "speech": 56.15615615615616,
+    "sound": 66.06606606606607,
+    "music": 61.07784431137725
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 61.1,
+     "n": 1000,
+     "mcnemar_p": 0.006426576095691416,
+     "native_only": 29,
+     "method_only": 11
+    }
+   }
+  },
+  "majority_vote": {
+   "acc": 60.699999999999996,
+   "delta_pp": -2.200000000000002,
+   "ci95": [
+    -3.7736786826212536,
+    -0.7020887311232297
+   ],
+   "trigger_rate": 10.7,
+   "n_flip": 107,
+   "wrong_to_right": 21,
+   "right_to_wrong": 43,
+   "wrong_to_wrong": 43,
+   "net": -22,
+   "precision_per_flip": 0.19626168224299065,
+   "by_task": {
+    "speech": 55.25525525525525,
+    "sound": 66.06606606606607,
+    "music": 60.778443113772454
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 60.699999999999996,
+     "n": 1000,
+     "mcnemar_p": 0.008146902228698568,
+     "native_only": 43,
+     "method_only": 21
+    }
+   }
+  },
+  "consecutive_only": {
+   "acc": 36.6,
+   "delta_pp": -26.3,
+   "ci95": [
+    -29.62972391943878,
+    -23.12235585039824
+   ],
+   "trigger_rate": 46.400000000000006,
+   "n_flip": 464,
+   "wrong_to_right": 38,
+   "right_to_wrong": 301,
+   "wrong_to_wrong": 125,
+   "net": -263,
+   "precision_per_flip": 0.08189655172413793,
+   "by_task": {
+    "speech": 38.73873873873874,
+    "sound": 39.33933933933934,
+    "music": 31.736526946107784
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 36.6,
+     "n": 1000,
+     "mcnemar_p": 6.357355452041119e-52,
+     "native_only": 301,
+     "method_only": 38
+    }
+   }
+  },
+  "majority_only": {
+   "acc": 61.1,
+   "delta_pp": -1.8000000000000016,
+   "ci95": [
+    -3.067484662576687,
+    -0.6024096385542169
+   ],
+   "trigger_rate": 6.800000000000001,
+   "n_flip": 68,
+   "wrong_to_right": 11,
+   "right_to_wrong": 29,
+   "wrong_to_wrong": 28,
+   "net": -18,
+   "precision_per_flip": 0.16176470588235295,
+   "by_task": {
+    "speech": 56.15615615615616,
+    "sound": 66.06606606606607,
+    "music": 61.07784431137725
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 61.1,
+     "n": 1000,
+     "mcnemar_p": 0.006426576095691416,
+     "native_only": 29,
+     "method_only": 11
+    }
+   }
+  },
+  "silence_traj": {
+   "acc": 47.0,
+   "delta_pp": -15.900000000000002,
+   "ci95": [
+    -18.511252701393545,
+    -13.340017582391441
+   ],
+   "trigger_rate": 23.9,
+   "n_flip": 239,
+   "wrong_to_right": 17,
+   "right_to_wrong": 176,
+   "wrong_to_wrong": 46,
+   "net": -159,
+   "precision_per_flip": 0.07112970711297072,
+   "by_task": {
+    "speech": 41.14114114114114,
+    "sound": 48.94894894894895,
+    "music": 50.898203592814376
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 47.0,
+     "n": 1000,
+     "mcnemar_p": 1.7141367322960993e-34,
+     "native_only": 176,
+     "method_only": 17
+    }
+   }
+  },
+  "noise_traj": {
+   "acc": 45.5,
+   "delta_pp": -17.4,
+   "ci95": [
+    -19.939584607281027,
+    -14.767063334268569
+   ],
+   "trigger_rate": 25.8,
+   "n_flip": 258,
+   "wrong_to_right": 14,
+   "right_to_wrong": 188,
+   "wrong_to_wrong": 56,
+   "net": -174,
+   "precision_per_flip": 0.05426356589147287,
+   "by_task": {
+    "speech": 38.13813813813814,
+    "sound": 51.051051051051054,
+    "music": 47.30538922155689
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 45.5,
+     "n": 1000,
+     "mcnemar_p": 4.5765555747648874e-40,
+     "native_only": 188,
+     "method_only": 14
+    }
+   }
+  },
+  "reverse_traj": {
+   "acc": 53.900000000000006,
+   "delta_pp": -8.999999999999996,
+   "ci95": [
+    -11.1650848425597,
+    -6.872339002200157
+   ],
+   "trigger_rate": 17.599999999999998,
+   "n_flip": 176,
+   "wrong_to_right": 21,
+   "right_to_wrong": 111,
+   "wrong_to_wrong": 44,
+   "net": -90,
+   "precision_per_flip": 0.11931818181818182,
+   "by_task": {
+    "speech": 42.94294294294294,
+    "sound": 62.46246246246246,
+    "music": 56.287425149700596
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 53.900000000000006,
+     "n": 1000,
+     "mcnemar_p": 5.596933072265859e-16,
+     "native_only": 111,
+     "method_only": 21
+    }
+   }
+  },
+  "equal_trigger_margin": {
+   "acc": 61.7,
+   "delta_pp": -1.200000000000001,
+   "ci95": [
+    -2.49003984063745,
+    0.09910802775024777
+   ],
+   "trigger_rate": 6.800000000000001,
+   "n_flip": 68,
+   "wrong_to_right": 15,
+   "right_to_wrong": 27,
+   "wrong_to_wrong": 26,
+   "net": -12,
+   "precision_per_flip": 0.22058823529411764,
+   "by_task": {
+    "speech": 57.65765765765766,
+    "sound": 65.46546546546547,
+    "music": 61.97604790419161
+   },
+   "by_rotation": {
+    "0": {
+     "acc": 61.7,
+     "n": 1000,
+     "mcnemar_p": 0.08842954698775429,
+     "native_only": 27,
+     "method_only": 15
+    }
+   }
+  },
+  "equal_trigger_random": {
+   "acc_mean": 59.605999999999995,
+   "acc_sd": 0.5772036035923551,
+   "net_mean": -32.94,
+   "net_sd": 5.772036035923546,
+   "n_flip": 68,
+   "reps": 100
+  }
+ },
+ "main_vs": {
+  "majority_vote": {
+   "delta_pp": 0.40000000000000036,
+   "ci95": [
+    -0.5946481665014867,
+    1.3847675568743818
+   ]
+  },
+  "consecutive_only": {
+   "delta_pp": 24.5,
+   "ci95": [
+    21.54308617234469,
+    27.610516028611485
+   ]
+  },
+  "majority_only": {
+   "delta_pp": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "silence_traj": {
+   "delta_pp": 14.100000000000001,
+   "ci95": [
+    11.664837146850903,
+    16.601178605973033
+   ]
+  },
+  "equal_trigger_margin": {
+   "delta_pp": -0.6000000000000005,
+   "ci95": [
+    -2.1697324414715715,
+    0.9920881212465121
+   ]
+  },
+  "noise_traj": {
+   "delta_pp": 15.599999999999998,
+   "ci95": [
+    13.047591479618138,
+    18.163672654690618
+   ]
+  }
+ },
+ "consistency": {
+  "items_with_multiple_rotations": 0
+ },
+ "hist": {
+  "gold_pos": [
+   395,
+   271,
+   208,
+   126,
+   0,
+   0,
+   0,
+   0
+  ],
+  "native_pos": [
+   201,
+   231,
+   373,
+   189,
+   6,
+   0,
+   0,
+   0
+  ],
+  "main_pos": [
+   184,
+   246,
+   346,
+   221,
+   3,
+   0,
+   0,
+   0
+  ]
+ },
+ "overhead": {
+  "native": "1 forward",
+  "main": "1 forward + per-layer norm/lm_head readout of 8 letter rows at one position (<< 0.1% of a forward)",
+  "silence_traj / mismatch_traj": "2 forwards (diagnostic controls)"
+ },
+ "previous_round": {
+  "baseline_acc": 62.90000081062317,
+  "specialist_steering_K20_cv": {
+   "acc": 64.80000019073486,
+   "mcnemar_p": 0.034415913668175036,
+   "random_heads_cv_mean": 64.45499986410141,
+   "labels": "heads and beta chosen by 5-fold CV on MMAU labels",
+   "forwards": 2
+  },
+  "logit_contrastive_decoding_cv": {
+   "acc": 64.3999993801117,
+   "mcnemar_p": 0.09118649056701154,
+   "labels": "alpha chosen by 5-fold CV on MMAU labels",
+   "forwards": 2
+  },
+  "supervised_letter_calibration": {
+   "acc": 69.80000138282776,
+   "labels": "8-parameter ridge on letter logits, nested CV; SUPERVISED, not training-free",
+   "forwards": 1
+  }
+ }
+}
