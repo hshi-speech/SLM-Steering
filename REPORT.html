@@ -3,7 +3,7 @@ h1{font-size:22px}h2{font-size:18px;margin-top:36px;border-bottom:1px solid #ddd
 table{border-collapse:collapse;margin:10px 0;font-size:12.5px}th,td{border:1px solid #e3e3e3;padding:4px 7px;text-align:right;white-space:nowrap}th{background:#f6f6f6;font-weight:600}td:first-child,th:first-child{text-align:left}
 .note{color:#666;font-size:12px}.missing{color:#b00;font-weight:600}.box{background:#f7f9fc;border-left:4px solid #257de0;padding:10px 14px;margin:14px 0}.ex{background:#fafafa;border:1px solid #eee;padding:8px 10px;margin:8px 0;font-size:12.5px}code{font-family:'Noto Sans Mono CJK SC',monospace;font-size:12px;letter-spacing:1px}
 .warn{background:#fff6ec;border-left:4px solid #f47230;padding:10px 14px;margin:14px 0}</style></head><body>
-<h1>TFO-01｜模型答错时，能否从中间层找回有用的声学证据？</h1><p class='note'>生成时间 2026-12-21 17:19；预注册代码版本 e82b69edfd17，当前 43a1f17；MMAU test-mini 1000 题，P0 强作答指令；所有数字为原始值保留两位小数。本数据集已被反复用于探索，<b>本报告全部结果为探索性</b>，不据此宣称跨数据集泛化。</p>
+<h1>TFO-01｜模型答错时，能否从中间层找回有用的声学证据？</h1><p class='note'>生成时间 2026-12-21 17:19；预注册代码版本 e82b69edfd17，当前 effea39；MMAU test-mini 1000 题，P0 强作答指令；所有数字为原始值保留两位小数。本数据集已被反复用于探索，<b>本报告全部结果为探索性</b>，不据此宣称跨数据集泛化。</p>
 <div class='box'><h3 style='margin-top:0'>一句话说明</h3>
 <p><b>上一轮的问题。</b>audio−silence 专家层 steering 在 Qwen2-Audio 上的 +1.90 pp，选项旋转后只剩 +0.50 pp（p=0.59）；随机头和字母校准能解释大部分原始收益。正确性探针 AUC 0.80 只能说明模型知道哪些题可能错，不能说明该改成什么。</p>
 <p><b>本轮尝试。</b>检验一个可被否定的假设：部分错题在中间层（第 50%–90% 的 block）已经持续支持正确候选，只是末层转向了别的答案。若这种支持依赖当前音频、跟随选项内容、且推理时可识别，就用一条免训练规则纠错：末层第二名 b 若在窗口内严格多数层排第一、且至少连续 3 层排第一，则把答案从 a 改成 b。只用一次真实音频前向，不训练任何探针/门控/校准器，不用标签选层或阈值。主方法和全部阈值在看结果前已固定（config.json，git 预注册提交）。</p>
@@ -83,5 +83,5 @@ table{border-collapse:collapse;margin:10px 0;font-size:12.5px}th,td{border:1px s
 <h2>6. 未完成 / 限制</h2><ul><li>中间层 logit lens 是诊断性读出：中间层残差本不以 lm_head 为读出目标，“第一名”含大量字母先验（见 2.7 图中静音曲线）。本轮所有阴性结论限定在“最终位置 + 原生 norm/lm_head 字母读出 + 固定窗口 + 名次规则”这一读出方式内。</li><li>错配音频按任务域配对，未排除同一数据源内可能的内容相近片段；白噪声、时间反转仅在初筛集（旧缓存）作补充。</li><li>MMAU test-mini 已被本项目多轮使用，全部结果为探索性。</li></ul>
 <h2>7. 决策</h2>
 <p><b>判定。</b>主方法净收益：所有集合 95% CI 上界 ≤ +0.5 pp；稳定支持：错题中 gold 的稳定支持率不高于答对题中错误候选的假支持率（差 ≤ 5 pp）；音频特异性：b 正确组真实音频相对静音的 b 支持差 CI 上界小于 +5 pp，没有音频特异支持。</p>
-<p><b>结论与下一步。</b>按预先规定：稳定支持不超过对照 → <b>停止沿这一读出方式（最终位置字母 lens + 名次规则）调参</b>。净收益与低置信改答（等触发数·最小间隔）相当或更差，不能主张中间层对纠错有额外价值。诊断定位：(1) 候选覆盖：错题中 gold 为 b 的只占 43–46%（三模型 42.7、55.6、45.8），上限有限；(2) 误触发：触发的行里对→错多于错→对；(3) 位置依赖：窗口内的“支持”主要是层相关的字母先验（静音与错配音频轨迹产生同样甚至更多的 b 支持），跨排列时它跟随字母位置多于跟随选项内容（2.6 节）。若要继续“中间层证据”这条线，需要换读出对象（音频 token 段内、与选项内容对齐的表示），而不是在最终位置的字母 logits 上再找规则。</p>
+<p><b>结论与下一步。</b>按预先规定：稳定支持不超过对照 → <b>停止沿这一读出方式（最终位置字母 lens + 名次规则）调参</b>。净收益与低置信改答（等触发数·最小间隔）相当或更差，不能主张中间层对纠错有额外价值。诊断定位：(1) 候选覆盖：错题中 gold 为 b 的只占 43–56%（三模型 42.7、55.6、45.8），上限有限；(2) 误触发：触发的行里对→错多于错→对；(3) 位置依赖：窗口内的“支持”主要是层相关的字母先验（静音与错配音频轨迹产生同样甚至更多的 b 支持），跨排列时它跟随字母位置多于跟随选项内容（2.6 节）。若要继续“中间层证据”这条线，需要换读出对象（音频 token 段内、与选项内容对齐的表示），而不是在最终位置的字母 logits 上再找规则。</p>
 </body></html>
