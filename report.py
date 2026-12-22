@@ -204,11 +204,12 @@ rows = []
 for t in TAGS:
     m = ME[t]
     if not m: rows.append([NAMES[t], "未运行"] + ["—"] * 8); continue
-    w = m["window_mean"]; tw = m["tower_output_max_abs_diff_vs_B"]
+    w = m["window_mean"]; di = m.get("decoder_input_at_first_audio_span_vs_B", {}); d2_ = m.get("decoder_input_second_span_vs_first_span_L", {})
+    def rel(d): return "—" if not d or d.get("rel_fro") is None else f"{d['rel_fro']:.1e} (cos≥{d['min_cos']:.4f})"
     rows.append([NAMES[t], len(m["sample_items"]), f"{m['window_1idx'][0]}–{m['window_1idx'][1]}", f3(w["AUD1_F_vs_B"]), f3(w["AUD1_FN_vs_B"]), f3(w["AUD1_FQ_vs_B"]), f3(w["L_AUD2_vs_L_AUD1"]), f3(w["L_AUD2_vs_FQ_AUD1"]), f3(w["B_AUD1_item_vs_other_item"]), f3(w["LAST_F_vs_B"]), f3(w["LAST_FQ_vs_B"]), f3(w["LAST_L_vs_B"]), f3(w["B_LAST_item_vs_other_item"]),
-                 " / ".join(f"{k}:{(f'{v:.2e}' if v is not None else '—')}" for k, v in tw.items() if k != "B")])
-hd = ["模型", "题数", "窗口层", "音频段 F vs B", "音频段 FN vs B", "音频段 FQ vs B", "L 第二段 vs 第一段", "L 第二段 vs FQ 段", "参考：不同题音频段", "末位 F vs B", "末位 FQ vs B", "末位 L vs B", "参考：不同题末位", "音频塔输出 max|Δ| vs B"]
-both("<h3>机制线索：相同音频在不同前缀下的 decoder 表示（固定抽样）</h3>" + img("f5_mech.png") + table(hd, rows, "独立音频塔输出不含文本，各前缀下应完全相同（max|Δ| 列）；decoder 音频段状态的差异全部来自前缀。中心化余弦距离，减去 B 条件的逐层均值。"), md_table(hd, rows))
+                 " / ".join(f"{k}:{rel(v)}" for k, v in di.items()), rel(d2_)])
+hd = ["模型", "题数", "窗口层", "音频段 F vs B", "音频段 FN vs B", "音频段 FQ vs B", "L 第二段 vs 第一段", "L 第二段 vs FQ 段", "参考：不同题音频段", "末位 F vs B", "末位 FQ vs B", "末位 L vs B", "参考：不同题末位", "decoder 收到的音频嵌入 vs B（相对 F 范数差）", "L 第二段嵌入 vs 第一段"]
+both("<h3>机制线索：相同音频在不同前缀下的 decoder 表示（固定抽样）</h3>" + img("f5_mech.png") + table(hd, rows, "“decoder 收到的音频嵌入”= 冻结音频塔 + 投影后、散布到音频占位位置的 inputs_embeds，不含任何文本信息，各前缀下应相同（差异只能来自批内 bf16 数值噪声）；decoder 各层音频段状态的差异全部来自前缀。中心化余弦距离，减去 B 条件的逐层均值。"), md_table(hd, rows))
 # ============ 4 P2 ============
 sec("4. P2｜看过问题后重听")
 both(table(hd := ["模型", "条件", "顺序", "逐题准确率 %", "原顺序 r=0", "跨排列内容聚合", "Δ vs B (pp) [95% CI]", "修对 / 改错 / 错换错 / 净", "旋转内容一致率 %", "首 token 字母率 %", "音频编码次数", "decoder token 均值", "前向 ms", "峰值显存 GB", "sound / music / speech"], cond_table("P2")), md_table(hd, cond_table("P2")))
