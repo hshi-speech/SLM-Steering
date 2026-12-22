@@ -1,0 +1,253 @@
+{
+ "tag": "q2a_instruct",
+ "methods": [
+  "B",
+  "L",
+  "RR",
+  "FQ",
+  "main",
+  "abl_no_dS",
+  "abl_no_rank",
+  "abl_dS_only",
+  "abl_plus_2seg",
+  "abl_avg_only",
+  "avg_BL",
+  "cd_B",
+  "cd_L",
+  "pool_vote",
+  "pool_mean",
+  "debias_B",
+  "perm_agg_B",
+  "perm3_B",
+  "eq_lowG",
+  "eq_strong_dL",
+  "eq_random"
+ ],
+ "n_flip_main": 76,
+ "n_disagree_BL": 314,
+ "cost": {
+  "B": {
+   "forwards": 1,
+   "audio_segments": 1,
+   "conds": [
+    "B"
+   ],
+   "est_latency_ms_from_TFO03": 65.5469298362732,
+   "decoder_tokens": 453.44640161046806
+  },
+  "L": {
+   "forwards": 1,
+   "audio_segments": 2,
+   "conds": [
+    "L"
+   ],
+   "est_latency_ms_from_TFO03": 107.49821364879608,
+   "decoder_tokens": 838.3517866129844
+  },
+  "RR": {
+   "forwards": 1,
+   "audio_segments": 2,
+   "conds": [
+    "RR"
+   ],
+   "est_latency_ms_from_TFO03": 107.48530924320221,
+   "decoder_tokens": 838.3517866129844
+  },
+  "FQ": {
+   "forwards": 1,
+   "audio_segments": 1,
+   "conds": [
+    "FQ"
+   ],
+   "est_latency_ms_from_TFO03": 66.55970960855484,
+   "decoder_tokens": 467.83895319577255
+  },
+  "main": {
+   "forwards": 3,
+   "audio_segments": 4,
+   "conds": [
+    "B",
+    "L",
+    "B_S"
+   ],
+   "est_latency_ms_from_TFO03": 238.7409210205078,
+   "decoder_tokens": 1745.2445898339206
+  },
+  "abl_no_dS": {
+   "forwards": 2,
+   "audio_segments": 3,
+   "conds": [
+    "B",
+    "L"
+   ],
+   "est_latency_ms_from_TFO03": 173.04514348506927,
+   "decoder_tokens": 1291.7981882234524
+  },
+  "abl_no_rank": {
+   "forwards": 3,
+   "audio_segments": 4,
+   "conds": [
+    "B",
+    "L",
+    "B_S"
+   ],
+   "est_latency_ms_from_TFO03": 238.7409210205078,
+   "decoder_tokens": 1745.2445898339206
+  },
+  "abl_dS_only": {
+   "forwards": 3,
+   "audio_segments": 4,
+   "conds": [
+    "B",
+    "L",
+    "B_S"
+   ],
+   "est_latency_ms_from_TFO03": 238.7409210205078,
+   "decoder_tokens": 1745.2445898339206
+  },
+  "abl_plus_2seg": {
+   "forwards": 5,
+   "audio_segments": 8,
+   "conds": [
+    "B",
+    "L",
+    "B_S",
+    "LS",
+    "LM"
+   ],
+   "est_latency_ms_from_TFO03": 453.8363069295883,
+   "decoder_tokens": 3422.9511826874686
+  },
+  "abl_avg_only": {
+   "forwards": 2,
+   "audio_segments": 3,
+   "conds": [
+    "B",
+    "L"
+   ],
+   "est_latency_ms_from_TFO03": 173.04514348506927,
+   "decoder_tokens": 1291.7981882234524
+  },
+  "avg_BL": {
+   "forwards": 2,
+   "audio_segments": 3,
+   "conds": [
+    "B",
+    "L"
+   ],
+   "est_latency_ms_from_TFO03": 173.04514348506927,
+   "decoder_tokens": 1291.7981882234524
+  },
+  "cd_B": {
+   "forwards": 2,
+   "audio_segments": 2,
+   "conds": [
+    "B",
+    "B_S"
+   ],
+   "est_latency_ms_from_TFO03": 131.24270737171173,
+   "decoder_tokens": 906.8928032209361
+  },
+  "cd_L": {
+   "forwards": 2,
+   "audio_segments": 4,
+   "conds": [
+    "L",
+    "LS"
+   ],
+   "est_latency_ms_from_TFO03": 214.99472856521606,
+   "decoder_tokens": 1676.7035732259687
+  },
+  "pool_vote": {
+   "forwards": 8,
+   "audio_segments": 11,
+   "conds": [
+    "B",
+    "F",
+    "FQ",
+    "RQ",
+    "FN",
+    "L",
+    "RR",
+    "LN"
+   ],
+   "est_latency_ms_from_TFO03": 653.3640325069427,
+   "decoder_tokens": 4824.9693004529445
+  },
+  "pool_mean": {
+   "forwards": 8,
+   "audio_segments": 11,
+   "conds": [
+    "B",
+    "F",
+    "FQ",
+    "RQ",
+    "FN",
+    "L",
+    "RR",
+    "LN"
+   ],
+   "est_latency_ms_from_TFO03": 653.3640325069427,
+   "decoder_tokens": 4824.9693004529445
+  },
+  "debias_B": {
+   "forwards": 1,
+   "audio_segments": 1,
+   "conds": [
+    "B"
+   ],
+   "note": "+ one-off prior",
+   "est_latency_ms_from_TFO03": 65.5469298362732,
+   "decoder_tokens": 453.44640161046806
+  },
+  "perm_agg_B": {
+   "forwards": "K (4 for 948 items)",
+   "audio_segments": "K",
+   "conds": [
+    "B x K rotations"
+   ],
+   "est_latency_ms_from_TFO03": 262.1877193450928,
+   "decoder_tokens": 1813.7856064418722
+  },
+  "perm3_B": {
+   "forwards": 3,
+   "audio_segments": 3,
+   "conds": [
+    "B x 3 rotations"
+   ],
+   "est_latency_ms_from_TFO03": 196.64078950881958,
+   "decoder_tokens": 1360.3392048314042
+  },
+  "eq_lowG": {
+   "forwards": 2,
+   "audio_segments": 3,
+   "conds": [
+    "B",
+    "L"
+   ],
+   "est_latency_ms_from_TFO03": 173.04514348506927,
+   "decoder_tokens": 1291.7981882234524
+  },
+  "eq_strong_dL": {
+   "forwards": 2,
+   "audio_segments": 3,
+   "conds": [
+    "B",
+    "L"
+   ],
+   "est_latency_ms_from_TFO03": 173.04514348506927,
+   "decoder_tokens": 1291.7981882234524
+  },
+  "eq_random": {
+   "forwards": 2,
+   "audio_segments": 3,
+   "conds": [
+    "B",
+    "L"
+   ],
+   "est_latency_ms_from_TFO03": 173.04514348506927,
+   "decoder_tokens": 1291.7981882234524
+  }
+ },
+ "note": "offline scoring cost is not deployment cost; latencies are TFO-03 per-row forward means"
+}
