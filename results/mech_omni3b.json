@@ -135,14 +135,40 @@
   "FQ": 459.78333333333336,
   "L": 823.8916666666667
  },
- "tower_output_max_abs_diff_vs_B": {
-  "B": 0.0,
-  "F": 0.0,
-  "FN": 0.0,
-  "RQ": 0.0,
-  "FQ": 0.0,
-  "L": null
+ "decoder_input_at_first_audio_span_vs_B": {
+  "F": {
+   "max_abs": 0.0,
+   "rel_fro": 0.0,
+   "min_cos": 0.9999997615814209
+  },
+  "FN": {
+   "max_abs": 0.0,
+   "rel_fro": 0.0,
+   "min_cos": 0.9999997615814209
+  },
+  "RQ": {
+   "max_abs": 0.0,
+   "rel_fro": 0.0,
+   "min_cos": 0.9999997615814209
+  },
+  "FQ": {
+   "max_abs": 0.0,
+   "rel_fro": 0.0,
+   "min_cos": 0.9999997615814209
+  },
+  "L": {
+   "max_abs": 5.0859375,
+   "rel_fro": 0.116177499294281,
+   "min_cos": 0.25820642709732056
+  }
  },
+ "decoder_input_second_span_vs_first_span_L": {
+  "max_abs": 7.609375,
+  "rel_fro": 0.10068859905004501,
+  "min_cos": 0.28245294094085693
+ },
+ "decoder_input_abs_scale_max": 10.5,
+ "note": "decoder_input = inputs_embeds at the audio positions = frozen tower + projector output; max_abs over items of the max |\u0394|, rel_fro = max over items of ||\u0394||_F/||ref||_F, min_cos = min per-token cosine",
  "curves": {
   "AUD1_F_vs_B": [
    0.0009387523168697953,

@@ -73,7 +73,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.548,
+     "seconds": 0.5494,
      "letter_logits": [
       18.125,
       13.812,
@@ -111,7 +111,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.056,
+     "seconds": 0.0563,
      "letter_logits": [
       18.5,
       13.438,
@@ -187,7 +187,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.056,
+     "seconds": 0.0562,
      "letter_logits": [
       18.125,
       13.375,
@@ -225,7 +225,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0561,
+     "seconds": 0.0563,
      "letter_logits": [
       18.125,
       13.812,
@@ -263,7 +263,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0557,
+     "seconds": 0.0559,
      "letter_logits": [
       13.562,
       13.5,
@@ -301,7 +301,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0561,
+     "seconds": 0.0564,
      "letter_logits": [
       13.312,
       13.438,
@@ -385,7 +385,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0891,
+     "seconds": 0.0897,
      "letter_logits": [
       18.25,
       13.188,
@@ -431,7 +431,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0877,
+     "seconds": 0.0878,
      "letter_logits": [
       18.125,
       13.062,
@@ -477,7 +477,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0876,
+     "seconds": 0.088,
      "letter_logits": [
       18.375,
       13.438,
@@ -523,7 +523,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0875,
+     "seconds": 0.0881,
      "letter_logits": [
       14.812,
       13.5,
@@ -569,7 +569,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0876,
+     "seconds": 0.0879,
      "letter_logits": [
       15.438,
       11.688,
@@ -615,7 +615,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0877,
+     "seconds": 0.0879,
      "letter_logits": [
       15.25,
       13.625,
@@ -623,7 +623,8 @@
       15.5
      ]
     }
-   }
+   },
+   "B_text_contains_P0_exactly": true
   },
   {
    "item": 1,
@@ -662,7 +663,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0564,
+     "seconds": 0.0566,
      "letter_logits": [
       13.875,
       18.25,
@@ -700,7 +701,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0559,
+     "seconds": 0.0564,
      "letter_logits": [
       13.0,
       18.5,
@@ -738,7 +739,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0566,
+     "seconds": 0.0569,
      "letter_logits": [
       13.875,
       18.0,
@@ -776,7 +777,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0563,
+     "seconds": 0.0568,
      "letter_logits": [
       14.062,
       17.75,
@@ -814,7 +815,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0564,
+     "seconds": 0.0566,
      "letter_logits": [
       13.688,
       18.375,
@@ -928,7 +929,7 @@
      "pred": "D",
      "top1_is_letter": true,
      "top1_token": "D",
-     "seconds": 0.0567,
+     "seconds": 0.0562,
      "letter_logits": [
       13.688,
       14.0,
@@ -1020,7 +1021,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0884,
+     "seconds": 0.0879,
      "letter_logits": [
       13.812,
       17.25,
@@ -1066,7 +1067,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0879,
+     "seconds": 0.088,
      "letter_logits": [
       13.25,
       18.5,
@@ -1112,7 +1113,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0879,
+     "seconds": 0.0878,
      "letter_logits": [
       14.562,
       16.875,
@@ -1204,7 +1205,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0879,
+     "seconds": 0.088,
      "letter_logits": [
       14.75,
       16.875,
@@ -1212,7 +1213,8 @@
       16.375
      ]
     }
-   }
+   },
+   "B_text_contains_P0_exactly": true
   },
   {
    "item": 2,
@@ -1251,7 +1253,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0563,
+     "seconds": 0.0562,
      "letter_logits": [
       12.375,
       13.062,
@@ -1289,7 +1291,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0559,
+     "seconds": 0.0563,
      "letter_logits": [
       12.562,
       12.5,
@@ -1327,7 +1329,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0568,
+     "seconds": 0.0564,
      "letter_logits": [
       12.25,
       12.562,
@@ -1365,7 +1367,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0564,
+     "seconds": 0.0565,
      "letter_logits": [
       12.625,
       12.812,
@@ -1403,7 +1405,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0568,
+     "seconds": 0.0564,
      "letter_logits": [
       12.062,
       12.875,
@@ -1441,7 +1443,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0562,
+     "seconds": 0.0563,
      "letter_logits": [
       14.938,
       15.5,
@@ -1479,7 +1481,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0566,
+     "seconds": 0.0565,
      "letter_logits": [
       13.75,
       16.375,
@@ -1563,7 +1565,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.088,
+     "seconds": 0.0883,
      "letter_logits": [
       12.688,
       12.75,
@@ -1655,7 +1657,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0881,
+     "seconds": 0.088,
      "letter_logits": [
       12.125,
       12.812,
@@ -1701,7 +1703,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.088,
+     "seconds": 0.0882,
      "letter_logits": [
       14.312,
       16.25,
@@ -1793,7 +1795,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0882,
+     "seconds": 0.088,
      "letter_logits": [
       14.875,
       15.188,
@@ -1801,10 +1803,16 @@
       17.625
      ]
     }
-   }
+   },
+   "B_text_contains_P0_exactly": true
   }
  ],
  "cache_check": {
+  "B_text_contains_P0_exactly": [
+   true,
+   true,
+   true
+  ],
   "B_vs_TFO01_audio_max_abs_logit_diff": [
    0.125,
    0.0625,

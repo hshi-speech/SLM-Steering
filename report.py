@@ -68,7 +68,9 @@ def failing_links(t):
     if not d["L_beats_B"]: out.append("L 不优于 B")
     else:
         if not d["L_beats_FQ"]: out.append("L 优于 B 但不优于 FQ（第二次听没有额外价值）")
-        if not d["L_beats_RR"]: out.append("L 优于 B 但不优于 RR（增益来自重复音频/预算，而非问题时机）")
+        if not d["L_beats_RR"]:
+            ln = s["comparisons"].get("L-LN"); ln_txt = f"，且与 LN 持平（L−LN {d2(ln['delta_pp'])} {ci(ln['ci95'])}，中间文字是否为问题无关）" if ln and ln["ci95"][0] <= 0 <= ln["ci95"][1] else ""
+            out.append("L 优于 B 但不优于 RR（增益来自重复音频/预算，而非问题时机）" + ln_txt)
         if not d["L_beats_LS"]: out.append("L 不优于 LS（第二段真实音频无价值）")
     return "；".join(out) if out else "各环节均通过"
 decision_lines = [f"<b>{SHORT[t]}</b>：{failing_links(t)}" for t in TAGS]
@@ -77,15 +79,26 @@ anyL = any(SC[t] and SC[t]["decision"]["advance_relisten"] for t in TAGS); anyFQ
 if anyL: overall.append("至少一个模型满足重听推进条件（L 同时优于 B、FQ、RR 且第二段真实音频优于静音）。")
 elif anyFQ: overall.append("只有问题前置（FQ）在部分模型上有净收益；按预注册规则优先保留单音频方案，不推进重听。")
 else: overall.append("没有模型满足问题前置或重听的推进条件：停止模板搜索。")
+obs = []
+for t in TAGS:
+    s_ = SC[t]
+    if not s_: continue
+    c = s_["comparisons"]; cq = s_["count_questions"]
+    if "RR-B" in c and c["RR-B"]["ci95"][0] > 0: obs.append(f"{SHORT[t]}：重复音频本身有效，RR−B {d2(c['RR-B']['delta_pp'])} {ci(c['RR-B']['ci95'])}，LN−B {d2(c['LN-B']['delta_pp']) if 'LN-B' in c else '—'}，与问题位置无关")
+    if "L" in cq["delta_vs_B"] and cq["delta_vs_B"]["L"]["ci95"][1] < 0: obs.append(f"{SHORT[t]}：计数类题（{cq['n_items']} 题）在 L 下 {d2(cq['delta_vs_B']['L']['delta_pp'])} {ci(cq['delta_vs_B']['L']['ci95'])}，RR {d2(cq['delta_vs_B']['RR']['delta_pp'])}，重复播放让它多数")
+    if "LS-B" in c and c["LS-B"]["ci95"][1] < -2: obs.append(f"{SHORT[t]}：第二段换静音 LS−B {d2(c['LS-B']['delta_pp'])}、换错配 LM−B {d2(c['LM-B']['delta_pp']) if 'LM-B' in c else '—'}，模型把最后一段音频当主证据")
+    if "B_dup-B" in c: obs.append(f"{SHORT[t]}：双段批次编码的数值差异本身 B_dup−B {d2(c['B_dup-B']['delta_pp'])} {ci(c['B_dup-B']['ci95'])}；扣除后 L−B_dup {d2(c['L-B_dup']['delta_pp']) if 'L-B_dup' in c else '—'}，RR−B_dup {d2(c['RR-B_dup']['delta_pp']) if 'RR-B_dup' in c else '—'}")
+    if "F-B" in c and c["F-B"]["ci95"][1] < 0: obs.append(f"{SHORT[t]}：问题只放在音频前（F）{d2(c['F-B']['delta_pp'])} {ci(c['F-B']['ci95'])}，音频后必须有问题")
 overall.append("所有结果均为探索性，未在独立数据上验证。")
 both(f"""<div class='box'><h2 style='margin-top:0'>开头说明</h2>
 <p><b>上一轮问题。</b>TFO-01 用中间层字母排名纠错，三个模型分别下降 1.04 / 2.06 / 5.68 pp；TFO-02 发现真实音频与静音选中同一错误答案时，换音频引起的答案位置表示变化只有音频修正组的一半。相同的 top-1 仍可能掩盖正确候选获得的支持；三个模型的原模板都把音频放在问题前，因果 decoder 处理音频位置时还看不到问题。</p>
-<p><b>本轮尝试。</b>P0：离线复用 TFO-01 的真实 / 静音 / 错配 logits，在"同错组"里看正确候选的相对得分是否被真实音频抬高。P1：问题前置（F、FQ、RQ、FN 及 B/FQ/RQ 的静音版）。P2：看过问题后在同一上下文里再接收一次原音频（L）及 RR / LN / LS / LM / X N S Q O 对照。14 个条件 × 3,974 行 × 3 个模型，全部冻结、无标签、单次前向，预测先落盘再评分。</p>
+<p><b>本轮尝试。</b>P0：离线复用 TFO-01 的真实 / 静音 / 错配 logits，在"同错组"里看正确候选的相对得分是否被真实音频抬高。P1：问题前置（F、FQ、RQ、FN 及 B/FQ/RQ 的静音版）。P2：看过问题后在同一上下文里再接收一次原音频（L）及 RR / LN / LS / LM / X N S Q O 对照。14 个条件 + 1 个数值对照（B_dup）× 3,974 行 × 3 个模型，全部冻结、无标签、单次前向，预测先落盘再评分。</p>
 <p><b>关键数字。</b></p><ul>{''.join(f'<li>{l}</li>' for l in head_lines)}</ul>
 <p><b>失败集中在哪一环。</b></p><ul>{''.join(f'<li>{l}</li>' for l in decision_lines)}</ul>
+<p><b>补充观察。</b></p><ul>{''.join(f'<li>{l}</li>' for l in obs) or '<li>无</li>'}</ul>
 <p><b>下一步决定。</b>{' '.join(overall)}</p>
 <p class='note'>代码版本 {ver}（预注册提交 {prereg}）；生成时间 {now}；未运行条件：{'; '.join(f'{SHORT[t]}: ' + (', '.join(unrun[t]) if unrun[t] else '无') for t in TAGS)}。</p></div>""",
-     "## 开头说明\n\n**上一轮问题。** TFO-01 中间层纠错三模型分别 −1.04 / −2.06 / −5.68 pp；TFO-02 同错组的答案位置表示变化只有音频修正组的一半。\n\n**本轮尝试。** P0 离线支持度分析；P1 问题前置（B/F/FQ/RQ/FN + 静音版）；P2 带问题重听（L/RR/LN/LS/LM/XNSQO）。14 条件 × 3,974 行 × 3 模型，冻结、无标签、单次前向。\n\n**关键数字。**\n" + "\n".join("- " + l.replace("<b>", "**").replace("</b>", "**").replace("&gt;", ">") for l in head_lines) + "\n\n**失败集中在哪一环。**\n" + "\n".join("- " + l.replace("<b>", "**").replace("</b>", "**") for l in decision_lines) + f"\n\n**下一步决定。** {' '.join(overall)}\n\n代码版本 {ver}（预注册 {prereg}）；未运行：" + "; ".join(f"{SHORT[t]}: " + (", ".join(unrun[t]) if unrun[t] else "无") for t in TAGS) + "\n")
+     "## 开头说明\n\n**上一轮问题。** TFO-01 中间层纠错三模型分别 −1.04 / −2.06 / −5.68 pp；TFO-02 同错组的答案位置表示变化只有音频修正组的一半。\n\n**本轮尝试。** P0 离线支持度分析；P1 问题前置（B/F/FQ/RQ/FN + 静音版）；P2 带问题重听（L/RR/LN/LS/LM/XNSQO）。14 条件 + B_dup 数值对照 × 3,974 行 × 3 模型，冻结、无标签、单次前向。\n\n**关键数字。**\n" + "\n".join("- " + l.replace("<b>", "**").replace("</b>", "**").replace("&gt;", ">") for l in head_lines) + "\n\n**失败集中在哪一环。**\n" + "\n".join("- " + l.replace("<b>", "**").replace("</b>", "**") for l in decision_lines) + "\n\n**补充观察。**\n" + "\n".join("- " + l for l in obs) + f"\n\n**下一步决定。** {' '.join(overall)}\n\n代码版本 {ver}（预注册 {prereg}）；未运行：" + "; ".join(f"{SHORT[t]}: " + (", ".join(unrun[t]) if unrun[t] else "无") for t in TAGS) + "\n")
 # ============ 1 protocol / audit ============
 sec("1. 协议与缓存审计")
 if AUD:
@@ -118,6 +131,27 @@ for t in TAGS:
 hd = ["模型", "B vs TFO-01 真实 max|Δlogit|", "argmax 一致", "B_S vs TFO-01 静音 max|Δ|", "峰值显存 GB", "题干 token 中位 / 最大", "N 与 Q 的 token 差均值", "位置编码顺序", "mask 全 1 且无截断", "tokenizer 上限"]
 both("<h3>无标签小批次检查（3 题 × 14 条件）</h3>" + table(hd, rows, "注意力实现 sdpa（TFO-01 为 eager），差异为 bf16 噪声。") +
      "<details><summary>每个条件的实际 decoder token 结构（第 0 题）</summary>" + table(["模型", "条件", "顺序", "token 数", "音频 token", "音频段数", "run 结构", "位置编码", "原生首 token", "前向秒"], ex_rows) + "</details>", md_table(hd, rows))
+# encoder numeric difference between one- and two-segment inputs, and the B_dup control
+rows = []
+for t in TAGS:
+    for attn in ["sdpa", "eager"]:
+        dg = J(f"diag_encoder_{t}_{attn}")
+        if not dg: continue
+        v = list(dg["items"].values())
+        rows.append([NAMES[t], attn, len(v), f"{min(x['L_seg1_vs_B']['rel_fro'] for x in v):.3f}–{max(x['L_seg1_vs_B']['rel_fro'] for x in v):.3f}", f"{min(x['L_seg2_vs_L_seg1']['rel_fro'] for x in v):.3f}–{max(x['L_seg2_vs_L_seg1']['rel_fro'] for x in v):.3f}",
+                     f"{min(x['L_seg1_vs_B']['cos_min'] for x in v):.2f}", f"{np.mean([x['L_seg1_vs_B']['n_tok_cos_below_0.99'] for x in v]):.1f} / {v[0]['n_tok'][0]}", f"{max(x['B_repeat_vs_B']['rel_fro'] for x in v):.0e}" if "B_repeat_vs_B" in v[0] else "—"])
+hd = ["模型", "attention", "题数", "L 第一段 vs B（相对 F 范数差）", "L 第二段 vs 第一段", "逐 token 最小余弦", "余弦<0.99 的 token 数 / 段长", "B 重复运行 vs B"]
+rows2 = []
+for t in TAGS:
+    ec = J(f"embed_check_{t}"); sc = SC[t]; cm = sc["comparisons"].get("B_dup-B") if sc else None
+    if not ec: rows2.append([NAMES[t], "未运行"] + ["—"] * 7); continue
+    rows2.append([NAMES[t], f"{ec['path_reproduces_native_B']['max_abs_logit_diff']:.3f} / {100*ec['path_reproduces_native_B']['argmax_agree_rate']:.0f}%", f"{ec['dup_vs_single_embeddings']['rel_fro_mean']:.3f}（最大 {ec['dup_vs_single_embeddings']['rel_fro_max']:.3f}）", f"{ec['dup_vs_single_embeddings']['min_cos']:.2f}",
+                  p1(ec.get("B_dup_argmax_agree_with_B_all_rows")), f2(acc(t, "B_dup")), (f"{d2(cm['delta_pp'])} {ci(cm['ci95'])}" if cm else "—"), (f"{cm['wrong_to_right']} / {cm['right_to_wrong']}" if cm else "—"),
+                  " ; ".join(f"{n} {d2(sc['comparisons'][n]['delta_pp'])} {ci(sc['comparisons'][n]['ci95'])}" for n in ["L-B_dup", "RR-B_dup", "LN-B_dup", "LS-B_dup"] if sc and n in sc["comparisons"])])
+hd2 = ["模型", "嵌入插入路径复现原生 B：max|Δlogit| / argmax 一致（前 40 行）", "双段批次嵌入 vs 单段嵌入（相对 F 范数差，前 40 行）", "最小 token 余弦", "B_dup 与 B 预测一致率（全部行）", "B_dup 逐题准确率", "B_dup − B (pp) [CI]", "修对 / 改错", "双段条件相对 B_dup"]
+both("<h3>双段音频输入的编码数值差异与 B_dup 对照（独立标记：嵌入插入，非原生提示）</h3>" + table(hd, rows, "三个编码器都是确定性的（B 重复 = 0），但同一音频在“一段”与“两段”输入下得到的 decoder 音频嵌入相差百分之几（bf16；eager 与 sdpa 都有；Omni 把多段打包成一个序列，故第二段与第一段也略有差异）。所有单段条件共享 B 的嵌入；所有双段条件（L/RR/LN/LS/LM/XNSQO）共享双段嵌入。")
+     + table(hd2, rows2, "B_dup = B 的提示 + 双段批次中第一段的嵌入，由 pre-hook 截取后拼入 B 的 inputs_embeds，再跑语言模型；用 B 自己的嵌入走同一路径必须复现 B 的 logits（第二列）。B_dup − B 就是数值差异本身对准确率的影响；双段条件相对 B_dup 的差值是扣除该影响后的效应。预注册的主比较仍以 B 为基线。"),
+     "\n**双段批次编码数值差异 / B_dup 对照**\n\n" + md_table(hd, rows) + "\n" + md_table(hd2, rows2))
 # ============ 2 P0 ============
 sec("2. P0｜答案没变，正确候选有没有获得支持？")
 both(img("f1_p0.png"), "![P0](figs/f1_p0.png)")
@@ -213,7 +247,7 @@ both("<h3>机制线索：相同音频在不同前缀下的 decoder 表示（固�
 # ============ 4 P2 ============
 sec("4. P2｜看过问题后重听")
 both(table(hd := ["模型", "条件", "顺序", "逐题准确率 %", "原顺序 r=0", "跨排列内容聚合", "Δ vs B (pp) [95% CI]", "修对 / 改错 / 错换错 / 净", "旋转内容一致率 %", "首 token 字母率 %", "音频编码次数", "decoder token 均值", "前向 ms", "峰值显存 GB", "sound / music / speech"], cond_table("P2")), md_table(hd, cond_table("P2")))
-both("<h3>首要比较 L−FQ、L−RR；同时报告 L−B、L−RQ、L−LN、L−LS、L−LM</h3>" + table(hdc, comp_table(["L-FQ", "L-RR", "L-B", "L-RQ", "L-LN", "L-LS", "L-LM", "XNSQO-B", "L-XNSQO", "LS-XNSQO"])), "\n**P2 比较**\n\n" + md_table(hdc, comp_table(["L-FQ", "L-RR", "L-B", "L-RQ", "L-LN", "L-LS", "L-LM"])))
+both("<h3>首要比较 L−FQ、L−RR；同时报告 L−B、L−RQ、L−LN、L−LS、L−LM</h3>" + table(hdc, comp_table(["L-FQ", "L-RR", "L-B", "L-RQ", "L-LN", "L-LS", "L-LM", "XNSQO-B", "L-XNSQO", "LS-XNSQO", "B_dup-B", "L-B_dup", "RR-B_dup", "LN-B_dup", "LS-B_dup"])), "\n**P2 比较**\n\n" + md_table(hdc, comp_table(["L-FQ", "L-RR", "L-B", "L-RQ", "L-LN", "L-LS", "L-LM"])))
 both(img("f2_gain.png") + img("f3_fixbreak.png"), "![gain](figs/f2_gain.png)\n\n![fixbreak](figs/f3_fixbreak.png)")
 rows = []
 for t in TAGS:

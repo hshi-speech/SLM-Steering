@@ -49,7 +49,7 @@ for tag in CFG["models_run_order"]:
     out["models"][tag] = d
     print(tag, "aligned", align, {c: round(v["per_item_mean"], 2) for c, v in d["acc"].items()}, "letter-rate", {c: round(v, 4) for c, v in d["first_token_letter_rate"].items()})
     print("   debias:", {k: (round(v.get("delta_pp", 0), 2) if isinstance(v, dict) and "delta_pp" in v else v) for k, v in deb.items()})
-out["debias_resolution"] = ("TFO-02 reports two different label-free priors for Qwen2-Audio: +2.18 pp is the prior estimated from the SILENCE run (full set; 50/100-item subsets give +2.18/+2.19), "
-                            "+1.20 pp is the prior estimated from the REAL-AUDIO run (full set; 20/100-item subsets give +1.20). Same samples (all 1000 items x K rotations), same aggregation (per-item mean over rotations), same code path. "
-                            "Both are reproduced here from the cache; the recomputed values are in models.<tag>.debias_check.")
+out["debias_resolution"] = ("TFO-02 对 Qwen2-Audio 报告的是两个不同的无标签先验：+2.18 pp 是用静音运行估计的先验（全集；50/100 题子集为 +2.18/+2.19），+1.20 pp 是用真实音频运行估计的先验（全集；20/100 题子集为 +1.20）。"
+                            "样本相同（1000 题 × 全部 K 个旋转）、聚合相同（逐题对旋转取均值再对题取均值）、代码路径相同；两表的标签都正确，差异来自先验的估计条件而非样本或聚合。本轮从缓存重新计算，两者均复现（见 models.<tag>.debias_check）。"
+                            "按 K 对齐（仅用 K=4 行估计先验、再按各行 K 个有效字母归一）得到 +2.40 / +1.34，结论不变。")
 json.dump(out, open(os.path.join(ROOT, "results", "audit.json"), "w"), indent=1, ensure_ascii=False)

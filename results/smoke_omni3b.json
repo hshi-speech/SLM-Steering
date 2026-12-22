@@ -73,7 +73,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.4885,
+     "seconds": 0.4783,
      "letter_logits": [
       23.5,
       18.625,
@@ -111,7 +111,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0284,
+     "seconds": 0.0288,
      "letter_logits": [
       23.625,
       18.625,
@@ -149,7 +149,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0299,
+     "seconds": 0.031,
      "letter_logits": [
       23.25,
       19.0,
@@ -187,7 +187,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0286,
+     "seconds": 0.0288,
      "letter_logits": [
       23.5,
       18.75,
@@ -225,7 +225,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0288,
+     "seconds": 0.0291,
      "letter_logits": [
       23.5,
       18.75,
@@ -263,7 +263,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0285,
+     "seconds": 0.0284,
      "letter_logits": [
       20.75,
       20.625,
@@ -301,7 +301,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0288,
+     "seconds": 0.029,
      "letter_logits": [
       21.0,
       21.0,
@@ -385,7 +385,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0412,
+     "seconds": 0.041,
      "letter_logits": [
       23.625,
       18.25,
@@ -431,7 +431,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0396,
+     "seconds": 0.0392,
      "letter_logits": [
       23.375,
       18.625,
@@ -477,7 +477,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0392,
+     "seconds": 0.0396,
      "letter_logits": [
       23.75,
       18.375,
@@ -523,7 +523,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.039,
+     "seconds": 0.0398,
      "letter_logits": [
       22.875,
       18.75,
@@ -569,7 +569,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0394,
+     "seconds": 0.0397,
      "letter_logits": [
       22.375,
       19.25,
@@ -615,7 +615,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0392,
+     "seconds": 0.0398,
      "letter_logits": [
       23.25,
       18.75,
@@ -623,7 +623,8 @@
       19.375
      ]
     }
-   }
+   },
+   "B_text_contains_P0_exactly": true
   },
   {
    "item": 1,
@@ -662,7 +663,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.029,
+     "seconds": 0.0288,
      "letter_logits": [
       21.625,
       21.0,
@@ -738,7 +739,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0291,
+     "seconds": 0.0293,
      "letter_logits": [
       21.25,
       20.875,
@@ -776,7 +777,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0292,
+     "seconds": 0.0296,
      "letter_logits": [
       21.625,
       20.75,
@@ -814,7 +815,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.029,
+     "seconds": 0.0293,
      "letter_logits": [
       22.25,
       20.375,
@@ -852,7 +853,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0289,
+     "seconds": 0.029,
      "letter_logits": [
       19.25,
       21.125,
@@ -890,7 +891,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.029,
+     "seconds": 0.0292,
      "letter_logits": [
       19.25,
       21.0,
@@ -928,7 +929,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0288,
+     "seconds": 0.029,
      "letter_logits": [
       19.375,
       21.0,
@@ -974,7 +975,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0395,
+     "seconds": 0.0398,
      "letter_logits": [
       19.875,
       21.25,
@@ -1020,7 +1021,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0392,
+     "seconds": 0.0393,
      "letter_logits": [
       21.375,
       21.0,
@@ -1066,7 +1067,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0393,
+     "seconds": 0.0392,
      "letter_logits": [
       21.125,
       21.25,
@@ -1112,7 +1113,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0398,
+     "seconds": 0.0394,
      "letter_logits": [
       21.0,
       20.5,
@@ -1158,7 +1159,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0391,
+     "seconds": 0.0396,
      "letter_logits": [
       21.125,
       20.375,
@@ -1204,7 +1205,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0392,
+     "seconds": 0.0396,
      "letter_logits": [
       21.5,
       20.75,
@@ -1212,7 +1213,8 @@
       17.875
      ]
     }
-   }
+   },
+   "B_text_contains_P0_exactly": true
   },
   {
    "item": 2,
@@ -1251,7 +1253,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0285,
+     "seconds": 0.0293,
      "letter_logits": [
       21.25,
       19.875,
@@ -1289,7 +1291,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0289,
+     "seconds": 0.0286,
      "letter_logits": [
       21.5,
       18.75,
@@ -1327,7 +1329,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0291,
+     "seconds": 0.0293,
      "letter_logits": [
       21.375,
       19.125,
@@ -1365,7 +1367,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0291,
+     "seconds": 0.029,
      "letter_logits": [
       21.375,
       19.5,
@@ -1403,7 +1405,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0287,
+     "seconds": 0.0293,
      "letter_logits": [
       21.125,
       19.75,
@@ -1441,7 +1443,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0289,
+     "seconds": 0.0291,
      "letter_logits": [
       22.5,
       18.25,
@@ -1479,7 +1481,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0288,
+     "seconds": 0.0292,
      "letter_logits": [
       22.125,
       18.0,
@@ -1563,7 +1565,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0392,
+     "seconds": 0.0399,
      "letter_logits": [
       21.375,
       19.125,
@@ -1609,7 +1611,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0392,
+     "seconds": 0.0398,
      "letter_logits": [
       21.375,
       19.0,
@@ -1655,7 +1657,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.039,
+     "seconds": 0.0395,
      "letter_logits": [
       21.375,
       19.0,
@@ -1701,7 +1703,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.039,
+     "seconds": 0.0393,
      "letter_logits": [
       21.5,
       18.875,
@@ -1747,7 +1749,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0391,
+     "seconds": 0.0395,
      "letter_logits": [
       21.0,
       18.375,
@@ -1793,7 +1795,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0391,
+     "seconds": 0.04,
      "letter_logits": [
       21.75,
       18.875,
@@ -1801,10 +1803,16 @@
       18.875
      ]
     }
-   }
+   },
+   "B_text_contains_P0_exactly": true
   }
  ],
  "cache_check": {
+  "B_text_contains_P0_exactly": [
+   true,
+   true,
+   true
+  ],
   "B_vs_TFO01_audio_max_abs_logit_diff": [
    0.125,
    0.0,

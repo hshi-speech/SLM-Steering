@@ -7,7 +7,7 @@ from tfo3.common import CFG, items, rows_for, masked_argmax, logsoftmax_valid, p
 from tfo3.stats import cluster_bootstrap_diff, cluster_signflip_p, holm, mcnemar_exact
 
 NB = 10000; NP = 10000
-COMPS = ["FQ-B", "FQ-RQ", "FQ-FN", "F-B", "L-FQ", "L-RR", "L-B", "L-RQ", "L-LN", "L-LS", "L-LM", "RQ-B", "FN-B", "RR-B", "LN-B", "LS-B", "LM-B", "XNSQO-B", "L-XNSQO", "LS-XNSQO", "B_S-B", "FQ_S-FQ", "RQ_S-RQ", "FQ_S-B_S", "RQ_S-B_S", "FQ_S-RQ_S"]
+COMPS = ["B_dup-B", "L-B_dup", "RR-B_dup", "LN-B_dup", "LS-B_dup", "FQ-B", "FQ-RQ", "FQ-FN", "F-B", "L-FQ", "L-RR", "L-B", "L-RQ", "L-LN", "L-LS", "L-LM", "RQ-B", "FN-B", "RR-B", "LN-B", "LS-B", "LM-B", "XNSQO-B", "L-XNSQO", "LS-XNSQO", "B_S-B", "FQ_S-FQ", "RQ_S-RQ", "FQ_S-B_S", "RQ_S-B_S", "FQ_S-RQ_S"]
 HOLM = CFG["main_comparisons"]["holm_family_per_model"]
 COUNT_RE = re.compile(r"how many|number of|count|how often|how many times", re.I)
 
