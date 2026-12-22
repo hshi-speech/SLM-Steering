@@ -26,7 +26,9 @@ M = CFG["methods"]
 LAB = {"B_eager": "B（eager 注意力复跑）", "mata_main": "MATA 主：α=0.1，中间层按比例", "mata_a005": "MATA α=0.05", "mata_a02": "MATA α=0.2", "mata_lit": "MATA α=0.1，字面第 10–20 层", "mata_sil": "MATA 主 + 静音输入（基线 B_S）", "aad_a05": "AAD α=0.5（离线）", "aad_a10": "AAD α=1.0（离线；= 2z_B − z_B_S）",
        "tcd_main": "TCD 论文默认（S 自适应 W、λ，门控，正差）", "tcd_W8": "TCD W=8 ms，λ=1.5", "tcd_W30": "TCD W=30 ms，λ=1.5", "tcd_nogate": "TCD 无门控", "tcd_signed": "TCD 有符号差", "blur_only": "仅慢路径（模糊音频）作答",
        "vti_enc_a05_p075": "VTI 编码器全层 α=0.5 遮蔽 0.75（主）", "vti_enc_a02_p075": "VTI 编码器 α=0.2", "vti_enc_a10_p075": "VTI 编码器 α=1.0", "vti_enc_a05_p050": "VTI 编码器 α=0.5 遮蔽 0.5", "vti_proj_a05_p075": "VTI 投影层 α=0.5", "vti_proj_a02_p075": "VTI 投影层 α=0.2",
-       "crop_XC_rel": "裁剪 XC：X Q Xcrop Q O（相对注意力，主）", "crop_C_rel": "裁剪 C：仅 Xcrop Q O", "crop_C_rand": "随机窗 C（对照）", "sink_neutralize": "sink 中和（LLM 输入高范数音频 token → 均值）",
+       "vti_enc_a01_p075": "VTI 编码器 α=0.1（事后补充）",
+       "crop_XC_rel": "裁剪 XC：X Q Xcrop Q O（相对注意力，主）", "crop_C_rel": "裁剪 C：仅 Xcrop Q O", "crop_C_rand": "随机窗 C（对照）", "sink_neutralize": "sink 中和（LLM 输入高范数音频 token → 均值；预注册位点）",
+       "sink_enc_last": "sink 中和·编码器末层输出（事后补充；离群帧 → 相邻帧均值）", "sink_enc_all": "sink 中和·编码器每层输出（事后补充）",
        "prompt_vote5": "5 提示程序投票（主）", "prompt_mean5": "5 提示程序均值 logprob", "prompt_elim": "提示：排除法", "prompt_acoustic": "提示：声学专家", "prompt_counterfactual": "提示：反事实", "prompt_P3": "提示：P3 格式"}
 MAINS = [("MATA", "mata_main", "mata_sil"), ("AAD", "aad_a10", None), ("TCD", "tcd_main", None), ("VTI-audio", "vti_enc_a05_p075", None), ("crop", "crop_XC_rel", None), ("sink", "sink_neutralize", None), ("prompt_vote", "prompt_vote5", None)]
 DEC_KEY = {"mata_main": "mata_main", "aad_a10": "aad_a1", "tcd_main": "tcd_main", "vti_enc_a05_p075": "vti_main", "crop_XC_rel": "crop_XC_rel", "sink_neutralize": "sink_neutralize", "prompt_vote5": "prompt_vote5"}
@@ -53,6 +55,7 @@ verdict = (f"{n_tot} 个“方法 × 模型”主比较中 {n_rep} 个满足受�
 both(f"""<div class='box'><h2 style='margin-top:0'>开头说明</h2>
 <p><b>上一轮。</b>TFO-01～04 证明：语言模型侧的 steering、中间层纠正、问题前置 / 重听、声学仲裁规则都没有超出字母先验校正和普通置信度的净收益；唯一稳定有效的是选项排列聚合。文献里却有多篇免训练方法在 MMAU 上报告了 +1.5～+5.4 pp，它们大多用生成式评测、原始选项顺序、在 test-mini 上调超参。本轮把它们放到同一个受控协议下复现。</p>
 <p><b>这轮做法。</b>七类方法、同一份 3,974 行（全部循环排列）、首 token 字母 logits、逐题等权：MATA（最后 token 对音频段的 pre-softmax 分数 ×(1+α)，α=0.1，中间层）、AAD（有/无音频对比解码，离线）、TCD（Hann 窗时间模糊慢路径 + 门控正差更新，论文默认超参）、VTI-audio（50 段无标签音频 × 20 个随机遮蔽副本的平均位移方向，加到编码器各层）、注意力引导的时间裁剪重编码（XC）、编码器 sink 中和、5 提示程序投票。每个变体都报告：原始 Δ、静音先验去偏后 Δ、静音答错子集 Δ、MATA 的静音输入对照，以及三排列 B 聚合这条等预算基线。主变体预先固定，21 个主比较一起 Holm。</p>
+<p><b>事后补充（非预注册，Omni-3B 结果出来后加，标“事后”）。</b>(1) VTI 编码器 α=0.1：α=0.2 已为负、α≥0.5 崩溃，补上论文网格的下端；(2) 编码器内部的 sink 中和（末层 / 逐层）：预注册的 LLM 输入位点在 Omni 上找不到任何离群 token（范数被 LayerNorm 归一化），而编码器后段每个注意力分块都有一个约 20 倍范数的帧。这两项不进 Holm，只作探索性报告。</p>
 <p><b>结果。</b></p><ul>{''.join(f'<li>{l}</li>' for l in lines)}</ul>
 <p><b>判定。</b>{verdict}</p>
 <p class='note'>代码 {ver}（预注册 {prereg}）；生成 {now}；全部为探索性结果。</p></div>""",
@@ -92,13 +95,13 @@ rows = []
 for t in TAGS:
     s = SC[t]; r = s["variants"].get("tcd_main") if s else None
     if r: rows.append([SHORT[t], f2(r.get("gate_mean")), f"{100*r.get('gate_zero_frac', 0):.1f}", f2(r.get("lambda_mean")), f"{100*r.get('omega_letter_frac', 0):.1f}", f2(r.get("r_last4_mean")), f2(r.get("H_mean"))])
-both("<h3>2.3 TCD（arXiv 2604.15383）</h3><p class='note'>论文：Qwen2-Audio 62.3→63.8，Qwen2.5-Omni 71.5→73.2；高斯噪声负样本反而降到 59.9。我们：Hann 窗 W∈[8,30] ms 由编码器稳定度 S 决定、RMS 保持、重新编码；d⁺=relu(z−z̃) 只作用于 Top16(z)∪Top8(z̃) 内的字母；门控 g=min(2·r·H^0.5, 1)；λ∈[0.3,1.5] 由 S 决定。注意：RMS 保持会把稳态音调原样放回、把瞬态抹平，模糊音频的 clip 比例见 prep。</p>" + table(HD, var_rows(["tcd_main", "tcd_W8", "tcd_W30", "tcd_nogate", "tcd_signed", "blur_only"])) + table(["模型", "门控均值", "门控为 0 的行 %", "λ 均值", "字母落在候选集 Ω 的比例 %", "末 4 层音频注意力比 r 均值", "top-5 归一化熵均值"], rows), "\n### TCD\n" + md_table(HD[:9], [r[:9] for r in var_rows(["tcd_main", "blur_only"])]))
+both("<h3>2.3 TCD（arXiv 2604.15383）</h3><p class='note'>论文：Qwen2-Audio 62.3→63.8，Qwen2.5-Omni 71.5→73.2；高斯噪声负样本反而降到 59.9。我们：Hann 窗 W∈[8,30] ms 由编码器稳定度 S 决定、RMS 保持、重新编码；d⁺=relu(z−z̃) 只作用于 Top16(z)∪Top8(z̃) 内的字母；门控 g=min(2·r·H^0.5, 1)；λ∈[0.3,1.5] 由 S 决定。注意：RMS 保持会把稳态音调原样放回、把瞬态抹平。W=8–30 ms 的 Hann 窗相当于 ~70–250 Hz 的低通，“仅慢路径作答”这一行显示慢路径保留了多少可用信息——若它接近 B_S（静音），TCD 在此就等价于一个带门控的 AAD。</p>" + table(HD, var_rows(["tcd_main", "tcd_W8", "tcd_W30", "tcd_nogate", "tcd_signed", "blur_only"])) + table(["模型", "门控均值", "门控为 0 的行 %", "λ 均值", "字母落在候选集 Ω 的比例 %", "末 4 层音频注意力比 r 均值", "top-5 归一化熵均值"], rows), "\n### TCD\n" + md_table(HD[:9], [r[:9] for r in var_rows(["tcd_main", "blur_only"])]))
 rows = []
 for t in TAGS:
     for p_ in ["075", "050"]:
         c = J(f"vti_calib_{t}_p{p_}")
         if c: rows.append([SHORT[t], c["ratio"], c["n"], c["m"], f"{np.mean([e['explained'] for e in c['enc']]):.2f}（{min(e['explained'] for e in c['enc']):.2f}–{max(e['explained'] for e in c['enc']):.2f}）", f"{np.mean([e['mean_shift_norm'] for e in c['enc']]):.2f}", f"{c['proj']['explained']:.2f} / {c['proj']['mean_shift_norm']:.2f}"])
-both("<h3>2.4 VTI-audio（arXiv 2410.15778 视觉侧的音频改编）</h3><p class='note'>论文（视觉）：随机遮蔽副本平均 − 原图 的逐层逐位置位移，50 张图做 PCA 第一主方向，α 网格 0.1–1.0，LLaVA POPE 79.8→86.5。我们：波形上零化 100 ms 片段（遮蔽率 0.75 / 0.5），每层取时间均值位移，50 段音频 PCA 第一主方向（方向按平均位移范数缩放，α=1 即加一个平均位移），加到编码器每层所有位置；另一变体加到投影层输出。校准音频在 1000 题内（无标签），另报排除校准题的数字。</p>" + table(HD, var_rows(["vti_enc_a05_p075", "vti_enc_a02_p075", "vti_enc_a10_p075", "vti_enc_a05_p050", "vti_proj_a05_p075", "vti_proj_a02_p075"])) + table(["模型", "遮蔽率", "校准段数", "副本数", "编码器各层 PC1 解释方差（均值，范围）", "平均位移范数（层均）", "投影层 PC1 解释方差 / 位移范数"], rows), "\n### VTI-audio\n" + md_table(HD[:9], [r[:9] for r in var_rows(["vti_enc_a05_p075", "vti_proj_a05_p075"])]))
+both("<h3>2.4 VTI-audio（arXiv 2410.15778 视觉侧的音频改编）</h3><p class='note'>论文（视觉）：随机遮蔽副本平均 − 原图 的逐层逐位置位移，50 张图做 PCA 第一主方向，α 网格 0.1–1.0，LLaVA POPE 79.8→86.5。我们：波形上零化 100 ms 片段（遮蔽率 0.75 / 0.5），每层取时间均值位移，50 段音频 PCA 第一主方向（方向按平均位移范数缩放，α=1 即加一个平均位移），加到编码器每层所有位置；另一变体加到投影层输出。校准音频在 1000 题内（无标签），另报排除校准题的数字。</p>" + table(HD, var_rows(["vti_enc_a05_p075", "vti_enc_a02_p075", "vti_enc_a01_p075", "vti_enc_a10_p075", "vti_enc_a05_p050", "vti_proj_a05_p075", "vti_proj_a02_p075"])) + table(["模型", "遮蔽率", "校准段数", "副本数", "编码器各层 PC1 解释方差（均值，范围）", "平均位移范数（层均）", "投影层 PC1 解释方差 / 位移范数"], rows), "\n### VTI-audio\n" + md_table(HD[:9], [r[:9] for r in var_rows(["vti_enc_a05_p075", "vti_proj_a05_p075"])]))
 rows = []
 for t in TAGS:
     s = SC[t]
@@ -107,11 +110,20 @@ for t in TAGS:
         r = s["variants"].get(v)
         if r: rows.append([SHORT[t], LAB[v], r.get("n_items_whole_clip"), d2(r.get("delta_cropped_items_only"))])
 both("<h3>2.5 注意力引导的时间裁剪（arXiv 2502.17422 的时间域改编）</h3><p class='note'>显著度 = B 的末 token 对各音频 token 的注意力（TFO-01 窗口层、各头均值）除以通用提示（“Describe the audio.”）下的同一量，1 s 平滑；窗长 max(3 s, 0.3×时长)，以峰值为中心。对照：同长随机窗。</p>" + table(HD, var_rows(["crop_XC_rel", "crop_C_rel", "crop_C_rand"])) + table(["模型", "变体", "窗 = 整段的题数", "仅在被裁剪的题上的 Δ"], rows), "\n### 裁剪\n" + md_table(HD[:9], [r[:9] for r in var_rows(["crop_XC_rel", "crop_C_rand"])]))
-rows = []
+rows = []; rows_e = []
 for t in TAGS:
     s = SC[t]; r = s["variants"].get("sink_neutralize") if s else None
-    if r: rows.append([SHORT[t], f"{r.get('rows_with_outliers_pct', 0):.1f}", f2(r.get("mean_outlier_tokens")), f2(r.get("mean_audio_tokens"))])
-both("<h3>2.6 编码器 sink 诊断与中和（arXiv 2506.08010 的诊断改编）</h3>" + table(HD, var_rows(["sink_neutralize"])) + table(["模型", "含高范数音频 token 的行 %", "每行高范数 token 数（均值）", "每行音频 token 数"], rows, "判据：LLM 输入处音频嵌入范数 > 行内中位数 × 5。"), "\n### sink\n" + md_table(HD[:9], [r[:9] for r in var_rows(["sink_neutralize"])]))
+    if r: rows.append([SHORT[t], f"{r.get('rows_with_outliers_pct', 0):.1f}", f2(r.get("mean_outlier_tokens")), f2(r.get("mean_audio_tokens")), f2(r.get("llm_input_max_over_median_mean"))])
+    d = s.get("enc_sink_diag") if s else None
+    if d:
+        em = d["emergence_layer"]; rows_e.append([SHORT[t], f"{d['enc_layers']}", (f"第 {em + 1} 层" if em is not None else "无"), f2(d["last_layer_max_over_median_mean"]), f"{d['last_layer_rows_with_outliers_pct']:.1f}", f2(d["last_layer_mean_n_out5"]), f"{d['T_median']:.0f}", ", ".join(f"{p}（{c}）" for p, c in d["argmax_mod100_top"][:4]), " / ".join(f"{x:.2f}" for x in d["argmax_rel_pct_10_50_90"])])
+    for v in ["sink_enc_last", "sink_enc_all"]:
+        r = s["variants"].get(v) if s else None
+        if r: rows.append([SHORT[t] + "·" + ("末层" if v.endswith("last") else "逐层"), f"{r.get('rows_with_outliers_pct', 0):.1f}", f2(r.get("mean_outlier_frames_last_layer")) + f"（全层累计 {f2(r.get('mean_outlier_frames_total'))}，命中 {f2(r.get('mean_layers_hit'))} 层）", f2(r.get("mean_frames")), "—"])
+both("<h3>2.6 编码器 sink 诊断与中和（arXiv 2506.08010 的诊断改编）</h3><p class='note'>预注册位点是 LLM 输入（投影后的音频嵌入）。诊断表明巨量激活帧出现在编码器后段，但编码器末尾的 LayerNorm（Omni：池化 → ln_post → 投影；Qwen2-Audio / Voxtral：layer_norm → 投影）把范数归一化了，所以 LLM 输入处按范数找不到它们，预注册变体在无离群 token 的模型上恰好等于 B。事后补充（非预注册、Omni 结果出来后加的）：在编码器内部中和——末层输出一次（编码器内部仍保留 sink 供注意力“停靠”，只是 LLM 看不到它们）或每层输出都做；离群帧用相邻非离群帧的均值替换。</p>"
+     + table(["模型", "编码器层数", "巨量激活出现层（>50% 题）", "末层 最大/中位数 范数比（题均）", "末层含离群帧的题 %", "末层离群帧数（题均）", "帧数中位数", "末层最大范数帧位置 mod 100（题数）", "相对位置 10/50/90 分位"], rows_e, "来自 B_eager 捕获的逐层范数统计（r=0 行）。Omni 编码器按 100 帧分块注意力，位置 mod 100 集中说明每块一个 sink。")
+     + table(HD, var_rows(["sink_neutralize", "sink_enc_last", "sink_enc_all"])) + table(["模型 / 位点", "含离群帧（token）的行 %", "每行离群数（均值）", "每行帧（token）数", "LLM 输入 最大/中位数 范数比"], rows, "判据：范数 > 行内中位数 × 5。"), "\n### sink\n" + md_table(HD[:9], [r[:9] for r in var_rows(["sink_neutralize", "sink_enc_last", "sink_enc_all"])]))
+both(img("f5_enc_sink.png"), "![enc sink](figs/f5_enc_sink.png)")
 rows = []
 for t in TAGS:
     s = SC[t]

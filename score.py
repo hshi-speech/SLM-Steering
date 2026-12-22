@@ -82,7 +82,7 @@ def main(tag):
                 evaluate("tcd_nogate", zE + lam[:, None] * dpos * in_omega, cost={"forwards": 2, "note": "g = 1"}); evaluate("tcd_signed", zE + (lam * gate)[:, None] * (zE - zt) * in_omega, cost={"forwards": 2, "note": "signed difference"})
                 evaluate("blur_only", zt, cost=mk_cost("blur_S", note="the slow-path view alone"))
     # ---- VTI-audio
-    for v in ["vti_enc_a05_p075", "vti_enc_a02_p075", "vti_enc_a10_p075", "vti_enc_a05_p050", "vti_proj_a05_p075", "vti_proj_a02_p075"]:
+    for v in ["vti_enc_a05_p075", "vti_enc_a02_p075", "vti_enc_a01_p075", "vti_enc_a10_p075", "vti_enc_a05_p050", "vti_proj_a05_p075", "vti_proj_a02_p075"]:
         z = load_var(v)
         if z is None: continue
         pth = os.path.join(ROOT, "cache", f"vti_dirs_{tag}_p{v.split('_p')[1]}.npz"); ci_ = set(np.load(pth)["calib_items"].tolist()) if os.path.exists(pth) else set()
@@ -99,7 +99,22 @@ def main(tag):
     # ---- sink
     z = load_var("sink_neutralize")
     if z is not None:
-        st = [s for s in z["SINK"] if isinstance(s, dict)]; evaluate("sink_neutralize", z["LOG"].astype(float), extra={"rows_with_outliers_pct": float(np.mean([s["n_out"] > 0 for s in st]) * 100), "mean_outlier_tokens": float(np.mean([s["n_out"] for s in st])), "mean_audio_tokens": float(np.mean([s["n"] for s in st]))}, cost=mk_cost("sink_neutralize"))
+        st = [s for s in z["SINK"] if isinstance(s, dict)]; evaluate("sink_neutralize", z["LOG"].astype(float), extra={"rows_with_outliers_pct": float(np.mean([s["n_out"] > 0 for s in st]) * 100), "mean_outlier_tokens": float(np.mean([s["n_out"] for s in st])), "mean_audio_tokens": float(np.mean([s["n"] for s in st])), "llm_input_max_over_median_mean": float(np.mean([s["max"] / max(s["median"], 1e-6) for s in st]))}, cost=mk_cost("sink_neutralize"))
+    for v in ["sink_enc_last", "sink_enc_all"]:  # post hoc: neutralisation inside the encoder
+        z = load_var(v)
+        if z is None: continue
+        st = [s for s in z["SINK"] if isinstance(s, dict)]; fl = [s["first_layer_hit"] for s in st if s.get("first_layer_hit") is not None]
+        evaluate(v, z["LOG"].astype(float), extra={"posthoc": True, "rows_with_outliers_pct": float(np.mean([s["n_out_total"] > 0 for s in st]) * 100), "mean_outlier_frames_last_layer": float(np.mean([s["n_out"] for s in st])), "mean_outlier_frames_total": float(np.mean([s["n_out_total"] for s in st])),
+                                                   "mean_layers_hit": float(np.mean([s["layers_hit"] for s in st])), "first_layer_hit_median": (float(np.median(fl)) if fl else None), "mean_frames": float(np.mean([s["n"] for s in st]))}, cost=mk_cost(v))
+    # ---- encoder sink diagnostic from the B_eager capture (per layer: max/median norm ratio, outlier frames, positions)
+    if BE is not None and "ENC" in BE.files:
+        ENC = BE["ENC"]; rr_ = BE["rows_r"]; rows0 = [i for i in range(len(ENC)) if rr_[i] == 0 and ENC[i] is not None]
+        if rows0:
+            Lenc = len(ENC[rows0[0]]); ratio = np.array([[e["max"] / max(e["median"], 1e-6) for e in ENC[i]] for i in rows0]); nout = np.array([[e["n_out5"] for e in ENC[i]] for i in rows0]); T = np.array([ENC[i][0]["T"] for i in rows0])
+            layers = [{"layer": l, "max_over_median_mean": float(ratio[:, l].mean()), "rows_with_outliers_pct": float((nout[:, l] > 0).mean() * 100), "mean_n_out5": float(nout[:, l].mean())} for l in range(Lenc)]
+            hit = [l for l in range(Lenc) if (nout[:, l] > 0).mean() > 0.5]; am = np.array([ENC[i][Lenc - 1]["argmax"] for i in rows0]); vals, cnt = np.unique(am % 100, return_counts=True); top = np.argsort(-cnt)[:5]
+            out["enc_sink_diag"] = {"enc_layers": Lenc, "emergence_layer": (hit[0] if hit else None), "T_median": float(np.median(T)), "layers": layers, "argmax_mod100_top": [[int(vals[j]), int(cnt[j])] for j in top], "argmax_rel_pct_10_50_90": [float(x) for x in np.percentile(am / np.maximum(T, 1), [10, 50, 90])],
+                                    "last_layer_max_over_median_mean": float(ratio[:, -1].mean()), "last_layer_rows_with_outliers_pct": float((nout[:, -1] > 0).mean() * 100), "last_layer_mean_n_out5": float(nout[:, -1].mean())}
     # ---- prompt-program vote (letters)
     progs = {"B": zB}
     for v in ["prompt_elim", "prompt_acoustic", "prompt_counterfactual", "prompt_P3"]:

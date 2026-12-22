@@ -1,0 +1,471 @@
+{
+ "omni3b/B_eager": {
+  "rows": 3974,
+  "attn": "eager",
+  "mean_forward_sec": 0.05146092176437378,
+  "wall_min": 5.919328204790751,
+  "peak_mem_GB": 10.824404992,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "eager",
+   "capture": true
+  },
+  "finished": "2026-12-22 18:59:33",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/G_eager": {
+  "rows": 1000,
+  "attn": "eager",
+  "mean_forward_sec": 0.04810117185115814,
+  "wall_min": 1.4108160456021628,
+  "peak_mem_GB": 10.677933568,
+  "mean_tokens": 383.126,
+  "mean_audio_tokens": 358.126,
+  "first_token_letter_rate": 0.0,
+  "spec": {
+   "seg": "G",
+   "attn": "eager",
+   "capture": true,
+   "r0_only": true
+  },
+  "finished": "2026-12-22 19:00:57",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Describe the audio.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/mata_main": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.04586312174797058,
+  "wall_min": 5.414828105767568,
+  "peak_mem_GB": 10.089415168,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 19:07:36",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/mata_sil": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.045708853751420975,
+  "wall_min": 5.376746348539988,
+  "peak_mem_GB": 10.089415168,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "prop"
+   },
+   "wav": "silence"
+  },
+  "finished": "2026-12-22 19:12:59",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/mata_a005": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.04573150351643562,
+  "wall_min": 5.3786501804987585,
+  "peak_mem_GB": 10.089415168,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.05,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 19:18:21",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/mata_a02": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.045742906630039215,
+  "wall_min": 5.385051957766215,
+  "peak_mem_GB": 10.089415168,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.2,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 19:23:44",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/mata_lit": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.04574139043688774,
+  "wall_min": 5.402897238731384,
+  "peak_mem_GB": 10.089415168,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "lit"
+   }
+  },
+  "finished": "2026-12-22 19:29:09",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/blur_S": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03521448001265526,
+  "wall_min": 5.145129712422689,
+  "peak_mem_GB": 9.789097984,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "wav": "blur_S"
+  },
+  "finished": "2026-12-22 19:34:26",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/blur_8": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03509069234132767,
+  "wall_min": 4.859818251927694,
+  "peak_mem_GB": 9.789097984,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "wav": "blur",
+   "W": 8
+  },
+  "finished": "2026-12-22 19:39:18",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/blur_30": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.035092998296022415,
+  "wall_min": 5.170611786842346,
+  "peak_mem_GB": 9.789097984,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "wav": "blur",
+   "W": 30
+  },
+  "finished": "2026-12-22 19:44:28",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/crop_XC_rel": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.0411793477833271,
+  "wall_min": 7.301560191313426,
+  "peak_mem_GB": 9.891502592,
+  "mean_tokens": 577.9484146955209,
+  "mean_audio_tokens": 476.62229491696024,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "XC",
+   "crop": "rel"
+  },
+  "finished": "2026-12-22 19:51:46",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/crop_C_rel": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.022454267367720604,
+  "wall_min": 3.8272623817125955,
+  "peak_mem_GB": 9.601405952,
+  "mean_tokens": 198.44715651736286,
+  "mean_audio_tokens": 113.51358832410669,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "C",
+   "crop": "rel"
+  },
+  "finished": "2026-12-22 19:55:36",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/crop_C_rand": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.022450052201747894,
+  "wall_min": 3.8373700936635333,
+  "peak_mem_GB": 9.601405952,
+  "mean_tokens": 198.5045294413689,
+  "mean_audio_tokens": 113.57096124811274,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "C",
+   "crop": "rand"
+  },
+  "finished": "2026-12-22 19:59:26",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/sink_neutralize": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.035306669771671295,
+  "wall_min": 4.7277950604756676,
+  "peak_mem_GB": 9.789097984,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "sink": true
+  },
+  "finished": "2026-12-22 20:04:10",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/prompt_elim": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03567370027303696,
+  "wall_min": 4.744389049212137,
+  "peak_mem_GB": 9.79517696,
+  "mean_tokens": 468.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "elim"
+  },
+  "finished": "2026-12-22 20:08:55",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nCompare each option with the audio evidence and eliminate the options that are not supported by what you hear. Answer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/prompt_acoustic": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.035676706582307816,
+  "wall_min": 4.755991180737813,
+  "peak_mem_GB": 9.79517696,
+  "mean_tokens": 468.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "acoustic"
+  },
+  "finished": "2026-12-22 20:13:40",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nFocus on acoustic cues such as timbre, rhythm, pitch, intensity, repetition and source identity. Answer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/prompt_counterfactual": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03577858954668045,
+  "wall_min": 4.761515788237253,
+  "peak_mem_GB": 9.796696576,
+  "mean_tokens": 473.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "counterfactual"
+  },
+  "finished": "2026-12-22 20:18:26",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nFor each option, consider what you would need to hear for it to be true, and check whether you actually heard it. Answer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/prompt_P3": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.034939784556627274,
+  "wall_min": 4.696262764930725,
+  "peak_mem_GB": 9.78849024,
+  "mean_tokens": 446.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "P3"
+  },
+  "finished": "2026-12-22 20:23:07",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nRespond with only the letter of the correct option.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/vti_enc_a05_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03554023802280426,
+  "wall_min": 4.789749868710836,
+  "peak_mem_GB": 9.789261824,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.5,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 20:30:26",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/vti_enc_a02_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03541387990117073,
+  "wall_min": 4.749121836821238,
+  "peak_mem_GB": 9.789425664,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.2,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 20:35:11",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/vti_enc_a10_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.035385340452194214,
+  "wall_min": 4.727777421474457,
+  "peak_mem_GB": 9.789425664,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 1.0,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 20:39:55",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/vti_enc_a05_p050": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03541504964232445,
+  "wall_min": 4.7393541971842446,
+  "peak_mem_GB": 9.789425664,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.5,
+    "p": 0.5
+   }
+  },
+  "finished": "2026-12-22 20:44:39",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/vti_proj_a05_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03520471975207329,
+  "wall_min": 4.721038778622945,
+  "peak_mem_GB": 9.789270016,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "proj",
+    "alpha": 0.5,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 20:49:22",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/vti_proj_a02_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.035231951624155045,
+  "wall_min": 4.734079686800639,
+  "peak_mem_GB": 9.789270016,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "proj",
+    "alpha": 0.2,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 20:54:06",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/B_eager": {
+  "rows": 3974,
+  "attn": "eager",
+  "mean_forward_sec": 0.08833437412977219,
+  "wall_min": 6.230407377084096,
+  "peak_mem_GB": 18.738953728,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "eager",
+   "capture": true
+  },
+  "finished": "2026-12-22 21:00:36",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/G_eager": {
+  "rows": 1000,
+  "attn": "eager",
+  "mean_forward_sec": 0.0817050039768219,
+  "wall_min": 1.4339808622996013,
+  "peak_mem_GB": 18.349302272,
+  "mean_tokens": 388.549,
+  "mean_audio_tokens": 357.549,
+  "first_token_letter_rate": 0.011,
+  "spec": {
+   "seg": "G",
+   "attn": "eager",
+   "capture": true,
+   "r0_only": true
+  },
+  "finished": "2026-12-22 21:02:02",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nDescribe the audio.<|im_end|>\n<|im_start|>assistant\n"
+ }
+}

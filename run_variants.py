@@ -3,7 +3,7 @@ import sys, os, json, time, argparse, numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tfo5.common import CFG, items, pairing, table, load_audio, rows_for, masked_argmax, build_QO, LETTERS, load_model, ROOT, window_layers, mata_layers, valid_audio_tokens
 from tfo5.audio_ops import blur, crop
-from tfo5.interventions import MATA, install_mata, EncoderAdd, EncoderCapture, InputEmbedHook, audio_positions, attention_stats
+from tfo5.interventions import MATA, install_mata, EncoderAdd, EncoderCapture, EncoderNeutralize, InputEmbedHook, audio_positions, attention_stats
 
 INSTR = {"P0": "Answer with the option's letter from the given choices directly.",
          "elim": "Compare each option with the audio evidence and eliminate the options that are not supported by what you hear. Answer with the option's letter from the given choices directly.",
@@ -20,6 +20,9 @@ VARIANTS = {
     "vti_enc_a05_p050": {"seg": "B", "vti": {"site": "enc", "alpha": 0.5, "p": 0.5}}, "vti_proj_a05_p075": {"seg": "B", "vti": {"site": "proj", "alpha": 0.5, "p": 0.75}}, "vti_proj_a02_p075": {"seg": "B", "vti": {"site": "proj", "alpha": 0.2, "p": 0.75}},
     "crop_C_rel": {"seg": "C", "crop": "rel"}, "crop_XC_rel": {"seg": "XC", "crop": "rel"}, "crop_C_rand": {"seg": "C", "crop": "rand"},
     "sink_neutralize": {"seg": "B", "sink": True},
+    # post-hoc additions (2026-12-22, after the Omni-3B results; see config.json "posthoc_additions")
+    "sink_enc_last": {"seg": "B", "sink_enc": "last", "posthoc": True}, "sink_enc_all": {"seg": "B", "sink_enc": "all", "posthoc": True},
+    "vti_enc_a01_p075": {"seg": "B", "vti": {"site": "enc", "alpha": 0.1, "p": 0.75}, "posthoc": True},
     "prompt_elim": {"seg": "B", "prompt": "elim"}, "prompt_acoustic": {"seg": "B", "prompt": "acoustic"}, "prompt_counterfactual": {"seg": "B", "prompt": "counterfactual"}, "prompt_P3": {"seg": "B", "prompt": "P3"},
 }
 ap = argparse.ArgumentParser(); ap.add_argument("--tag", required=True); ap.add_argument("--variants", required=True); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--ckpt", type=int, default=500)
@@ -52,6 +55,8 @@ for vname in variants:
         if V["vti"]["site"] == "enc": hooks.append(EncoderAdd(ad, d["enc"], V["vti"]["alpha"]))
         else: emb_hook = InputEmbedHook(ad, fam, "add", direction=d["proj"], alpha=V["vti"]["alpha"])
     if V.get("sink"): emb_hook = InputEmbedHook(ad, fam, "sink_neutralize")
+    enc_neut = None
+    if V.get("sink_enc"): enc_neut = EncoderNeutralize(ad, V["sink_enc"]); hooks.append(enc_neut)
     if "mata" in V:
         MATA.enabled = True; MATA.alpha = V["mata"]["alpha"]; MATA.layers = set(mata_layers(L, literal=(V["mata"]["layers"] == "lit")))
     else: MATA.enabled = False
@@ -81,9 +86,11 @@ for vname in variants:
         inp = ad.inputs(seg); inp = ad.to_cuda(inp); ids = inp["input_ids"]; apos = audio_positions(ids, ad.audio_token_id)
         if "mata" in V: MATA.audio_pos = apos
         if emb_hook is not None: emb_hook.audio_pos = apos
+        if enc_neut is not None: enc_neut.begin()
         torch.cuda.synchronize(); ts = time.time()
         with torch.inference_mode(): out = ad.model(**inp, use_cache=False, return_dict=True, output_attentions=bool(V.get("capture")))
         torch.cuda.synchronize(); SEC[ri] = time.time() - ts
+        if enc_neut is not None: SINK[ri] = enc_neut.finish()
         lg = out.logits[0, -1].float(); LOG[ri] = lg[lid_t].cpu().numpy(); TOP1[ri] = int(lg.argmax()); NTOK[ri] = (ids.numel(), int(apos.numel()))
         tv, ti = torch.topk(lg, 16); TOPK_ID[ri] = ti.cpu().numpy(); TOPK_LG[ri] = tv.cpu().numpy()
         if V.get("capture"):

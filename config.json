@@ -33,5 +33,9 @@
   "main_variants_for_holm": ["mata_main", "aad_a1", "tcd_main", "vti_main", "crop_XC_rel", "sink_neutralize", "prompt_vote5"],
   "decision": "a method is 'replicated under control' if it beats B (CI lo > 0) after debias, keeps a positive delta on the silence-wrong subset, its silence-input control does not show the same gain, and it is not dominated by perm3_B at equal or lower cost",
   "seeds": {"calib": 0, "mask": 1, "crop_rand": 2, "bootstrap": 0, "randomisation": 1},
+  "posthoc_additions": {"date": "2026-12-22 (after the Omni-3B results, before Qwen2-Audio / Voxtral finished)", "excluded_from_holm": true,
+    "variants": {"vti_enc_a01_p075": "VTI encoder site, alpha 0.1 (paper grid lower end): alpha 0.2 was already negative and alpha >= 0.5 collapsed on Omni-3B",
+                 "sink_enc_last": "neutralise outlier frames (norm > 5 x median) at the output of the LAST encoder layer only; replacement = mean of the nearest non-outlier neighbours in time; motivated by the diagnosis that massive activations exist in the late encoder layers but are normalised away (LayerNorm) before the LLM input, so the pre-registered site found nothing",
+                 "sink_enc_all": "same rule at the output of every encoder layer (register-removal analogue)"}},
   "no_fabrication": "unrun variants are marked 未运行"
 }

@@ -1,0 +1,30 @@
+{
+ "omni3b/mata_main": {
+  "p": 0.6351,
+  "p_holm": 1.0
+ },
+ "omni3b/aad_a1": {
+  "p": 0.2583,
+  "p_holm": 1.0
+ },
+ "omni3b/tcd_main": {
+  "p": 0.3518,
+  "p_holm": 1.0
+ },
+ "omni3b/vti_main": {
+  "p": 0.0,
+  "p_holm": 0.0
+ },
+ "omni3b/crop_XC_rel": {
+  "p": 0.0236,
+  "p_holm": 0.1416
+ },
+ "omni3b/sink_neutralize": {
+  "p": 1.0,
+  "p_holm": 1.0
+ },
+ "omni3b/prompt_vote5": {
+  "p": 0.3726,
+  "p_holm": 1.0
+ }
+}

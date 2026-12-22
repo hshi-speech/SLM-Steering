@@ -58,6 +58,48 @@ class EncoderAdd:
         for h in self.handles: h.remove()
 
 
+def neutralize_frames(h, k=5.0):
+    """h: (T, d) float tensor. Frames with norm > k x median are replaced by the mean of their nearest non-outlier neighbours
+    (previous / next in time; one side if the other is missing; mean of all non-outliers if none). Returns (h_new, n_out, positions)."""
+    nrm = h.norm(dim=-1); med = nrm.median(); out = nrm > k * med
+    if not out.any() or out.all(): return h, 0, []
+    T = h.shape[0]; idx = torch.arange(T, device=h.device); good = ~out
+    pg = torch.cummax(torch.where(good, idx, torch.full_like(idx, -1)), 0).values
+    ng = torch.flip(torch.cummin(torch.flip(torch.where(good, idx, torch.full_like(idx, T)), [0]), 0).values, [0])
+    pos = torch.nonzero(out).flatten(); a = pg[pos]; b = ng[pos]; ha = a >= 0; hb = b < T
+    rep = torch.zeros(len(pos), h.shape[1], dtype=h.dtype, device=h.device); gmean = h[good].mean(0)
+    rep[ha & hb] = 0.5 * (h[a[ha & hb]] + h[b[ha & hb]]); rep[ha & ~hb] = h[a[ha & ~hb]]; rep[~ha & hb] = h[b[~ha & hb]]; rep[~ha & ~hb] = gmean
+    h2 = h.clone(); h2[pos] = rep
+    return h2, int(len(pos)), pos.tolist()
+
+
+class EncoderNeutralize:
+    """Replaces high-norm ('sink') frames inside the audio encoder: site 'last' = output of the final encoder layer only (the
+    sinks keep serving as attention sinks inside the encoder, the LLM never sees them); site 'all' = output of every layer."""
+    def __init__(self, ad, site="last", k=5.0):
+        self.handles = []; self.k = k; self.site = site; self.stats = None; self._acc = {}
+        layers = list(ad.audio_tower.layers); sel = [len(layers) - 1] if site == "last" else list(range(len(layers)))
+        for i in sel: self.handles.append(layers[i].register_forward_hook(self._mk(i)))
+        self.n_layers = len(layers)
+    def _mk(self, i):
+        def hook(mod, inp, out):
+            h0 = out[0] if isinstance(out, tuple) else out; shp = h0.shape; h = h0.reshape(-1, shp[-1]).float()
+            h2, n, pos = neutralize_frames(h, self.k)
+            self._acc[i] = {"n_out": n, "n": int(h.shape[0]), "median": float(h.norm(dim=-1).median()), "max": float(h.norm(dim=-1).max()), "pos": pos[:32]}
+            if n == 0: return None
+            h2 = h2.to(h0.dtype).reshape(shp)
+            return (h2,) + tuple(out[1:]) if isinstance(out, tuple) else h2
+        return hook
+    def begin(self): self._acc = {}
+    def finish(self):
+        last = self._acc.get(self.n_layers - 1, {"n_out": 0, "n": 0, "median": 0.0, "max": 0.0, "pos": []})
+        self.stats = dict(last); self.stats["layers_hit"] = int(sum(1 for v in self._acc.values() if v["n_out"] > 0)); self.stats["n_out_total"] = int(sum(v["n_out"] for v in self._acc.values()))
+        self.stats["first_layer_hit"] = min([i for i, v in self._acc.items() if v["n_out"] > 0], default=None)
+        return self.stats
+    def remove(self):
+        for h in self.handles: h.remove()
+
+
 class EncoderCapture:
     """Captures per-layer encoder outputs as (T, d) float32 CPU tensors (time-mean and norm stats computed by the caller)."""
     def __init__(self, ad, reduce="stats"):
