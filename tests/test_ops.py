@@ -4,7 +4,7 @@ from tfo5.audio_ops import blur, crop, mask_segments
 from tfo5.common import mata_layers, window_layers, valid_audio_tokens
 
 def test_blur_preserves_rms_and_smooths():
-    rng = np.random.default_rng(0); w = rng.standard_normal(16000 * 3).astype(np.float32)
+    rng = np.random.default_rng(0); w = (0.1 * rng.standard_normal(16000 * 3)).astype(np.float32)   # realistic amplitude, no clipping
     b = blur(w, 20); assert abs(np.sqrt((b ** 2).mean()) - np.sqrt((w ** 2).mean())) < 1e-3
     # high-frequency content removed: correlation with a 1 kHz tone drops
     # spectral centroid drops (broadband energy smeared); output stays in [-1, 1]
