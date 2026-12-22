@@ -37,18 +37,21 @@ def classify(t):
     oracle_gain = pl["oracle_gain_pp"]; below_controls = pl["oracle_B_or_P_item"] < min(c["oracle_rotations_of_B"]["n_rotations"]["2"], c["oracle_B_or_random_option"]["expected"])
     sel = {m: s["methods"][m]["retained_oracle_fraction"] for m in ["main", "abl_no_dS", "abl_no_rank", "abl_dS_only", "abl_avg_only", "avg_BL"]}
     best_m = max(sel, key=lambda m: sel[m] if sel[m] is not None else -9); best_ci_pos = cm.get(f"{best_m}-B", {}).get("ci95", [0])[0] > 0 if best_m != "B" else False
-    conv = max(sl[k]["auroc_fix_vs_break"] or 0 for k in ["d_P (L margin for b)", "-G (B gap)", "-rank_b_B", "-margin2_B", "entropy_B", "conf_diff (p_P(b) - p_B(a))", "avg_pref (d_P + d_B)", "support_other (pool minus B,P)", "consensus_all"])
+    CONV = ["d_P (L margin for b)", "-G (B gap)", "-rank_b_B", "-margin2_B", "entropy_B", "conf_diff (p_P(b) - p_B(a))", "avg_pref (d_P + d_B)", "support_other (pool minus B,P)", "consensus_all", "prior_only (log prior a - log prior b)"]
+    conv = max(sl[k]["auroc_fix_vs_break"] or 0 for k in CONV if k in sl); conv_name = max((k for k in CONV if k in sl), key=lambda k: sl[k]["auroc_fix_vs_break"] or 0)
     a_dS = sl["dS (d_B - d_B_S)"]["auroc_fix_vs_break"] or 0
+    wp = g["paths"]["L"].get("within_letter_pair_auroc", {}); a_dS_wp = wp.get("dS (d_B - d_B_S)"); prior_auroc = sl.get("prior_only (log prior a - log prior b)", {}).get("auroc_fix_vs_break")
     cov25 = sl["dS (d_B - d_B_S)"]["coverage"]["0.25"]["delta_acc_item_pp"]; cov25_conv = max(sl[k]["coverage"]["0.25"]["delta_acc_item_pp"] for k in ["avg_pref (d_P + d_B)", "d_P (L margin for b)", "-G (B gap)", "support_other (pool minus B,P)"])
-    sig_level = (a_dS >= TH["signal_informative_if_auroc_at_least"]) and (a_dS - conv >= 0.05) and (mt["perm_p_cluster_swap"] is not None and mt["perm_p_cluster_swap"] < 0.05) and (cov25 > cov25_conv)
+    sig_level = (a_dS >= TH["signal_informative_if_auroc_at_least"]) and (a_dS - conv >= 0.05) and (mt["perm_p_cluster_swap"] is not None and mt["perm_p_cluster_swap"] < 0.05) and (cov25 > cov25_conv) and (a_dS_wp is None or a_dS_wp >= TH["signal_informative_if_auroc_at_least"])
     rule_level = cm["main-abl_no_dS"]["ci95"][0] > 0
     beats_B = cm["main-B"]["ci95"][0] > 0; competitive = (cm["main-perm3_B"]["ci95"][1] >= 0) and (cm["main-avg_BL"]["ci95"][1] >= 0)
     if oracle_gain < TH["coverage_insufficient_if_oracle_gain_pp_below"]: cat = "候选覆盖不足"
     elif not (sel[best_m] is not None and sel[best_m] >= TH["unselectable_if_retained_fraction_below"] and best_ci_pos) and not sig_level: cat = "有互补但无法可靠选择"
     elif rule_level and sig_level: cat = "声学支持有独立增益"
     elif sig_level: cat = "诊断信号存在（ΔS 有独立区分力），但冻结规则未转化为超过普通置信度的净收益"
+    elif prior_auroc is not None and prior_auroc >= a_dS: cat = "收益可由字母先验校正解释（仅看字母先验的信号不弱于 ΔS；同字母对内 ΔS 残余弱）"
     else: cat = "收益可由普通置信度 / 投票解释"
-    return {"category": cat, "oracle_gain_pp": oracle_gain, "oracle_below_equal_path_controls": bool(below_controls), "best_selector": best_m, "best_retained_fraction": sel[best_m], "best_selector_ci_positive": bool(best_ci_pos),
+    return {"category": cat, "best_conventional_signal": conv_name, "auroc_prior_only": prior_auroc, "auroc_dS_within_letter_pair": a_dS_wp, "auroc_neg_dS_within_letter_pair": wp.get("d_B_S alone (neg control)"), "auroc_dB_within_letter_pair": wp.get("-G (B gap)"), "oracle_gain_pp": oracle_gain, "oracle_below_equal_path_controls": bool(below_controls), "best_selector": best_m, "best_retained_fraction": sel[best_m], "best_selector_ci_positive": bool(best_ci_pos),
             "auroc_dS": a_dS, "auroc_best_conventional": conv, "matched_perm_p": mt["perm_p_cluster_swap"], "matched_diff": mt["weighted_mean_u_diff_pos_minus_nonpos"], "cov25_dS_pp": cov25, "cov25_best_conventional_pp": cov25_conv,
             "signal_level_independent": bool(sig_level), "rule_level_independent": bool(rule_level), "main_beats_B": bool(beats_B), "main_competitive_equal_budget": bool(competitive),
             "main_delta": cm["main-B"]["delta_pp"], "main_vs_no_dS": cm["main-abl_no_dS"]["delta_pp"], "main_vs_avg": cm["main-avg_BL"]["delta_pp"], "main_vs_perm3": cm["main-perm3_B"]["delta_pp"]}
@@ -152,6 +155,16 @@ for t in TAGS:
             x = cv[str(c)]; return f"{x['net']:+d} / {x['delta_acc_item_pp']:+.2f}" if "net" in x else f"{x['net_mean']:+.1f}±{x['net_sd']:.1f} / {x['delta_acc_mean']:+.2f}"
         rows.append([SHORT[t], name, v.get("family", ""), v.get("extra_forwards", ""), f3(v.get("auroc_fix_vs_break")), f3(v.get("auprc_fix_all")), cc(0.1), cc(0.25), cc(0.5), cc(1.0)])
 hd = ["模型", "信号（高 = 倾向接受 b）", "类别", "额外前向", "AUROC 修对 vs 改错", "AUPRC 修对（全部分歧行）", "覆盖 10%：净行数 / ΔAcc pp", "25%", "50%", "100%"]
+rows_wp = []
+for t in TAGS:
+    g = SG[t]
+    if not g: continue
+    r = g["paths"]["L"]; wp = r.get("within_letter_pair_auroc", {}); sl = r["signals"]
+    for name in ["prior_only (log prior a - log prior b)", "d_B_S alone (neg control)", "dS (d_B - d_B_S)", "-G (B gap)", "avg_pref (d_P + d_B)", "cd_B (2d_B - d_B_S)", "support_other (pool minus B,P)"]:
+        if name in sl: rows_wp.append([SHORT[t], name, f3(sl[name]["auroc_fix_vs_break"]), f3(wp.get(name))])
+both("<h3>字母先验控制：全部分歧行 vs 同一 (a, b) 字母对内的 AUROC</h3>" + table(["模型", "信号", "AUROC（全部修对/改错行）", "AUROC（同字母对内，按修对×改错数加权）"], rows_wp,
+     "prior_only 只用静音先验里 a、b 两个字母的概率比，不看这道题的任何 logit；它在 Qwen2-Audio 上高于 ΔS，说明 B/L 分歧行上“改成 b 是否正确”主要由 b 是不是被低估的字母决定（= 上一轮的字母先验校正）。同字母对内比较把先验完全固定，剩下的才是逐题的声学/置信度信息。d_B_S alone 的全行 AUROC 低于 0.5 是因为其方向与 ΔS 相反（在 ΔS 中带负号）。"),
+     "\n**字母先验控制**\n\n" + md_table(["模型", "信号", "AUROC（全部）", "AUROC（同字母对内）"], rows_wp))
 both(table(hd, rows, "分歧行 = argmax B ≠ argmax L；两者都错的行保留在分母里。负对照单独分数（d_{B_S} 等）的 AUROC 低于 0.5 是因为 ΔS = d_B − d_{B_S} 里它带负号；要看的是它本身有没有信息（接近 0.5 以外都算有）。"), md_table(hd, [r for r in rows if r[1].split(" ")[0] in ("dS", "d2S", "d2M", "d_P", "-G", "avg_pref", "support_other", "cd_B", "d_B_S", "random")]))
 rows = []
 for t in TAGS:
@@ -269,7 +282,8 @@ for t in TAGS:
     dm.append(f"- **{NAMES[t]}**：{cl['category']}。oracle(B∪L) 增益 {d2(cl['oracle_gain_pp'])} pp{'（低于 2 个选项旋转 / 随机第二路径的对照）' if cl['oracle_below_equal_path_controls'] else ''}；最佳无标签 B/L 选择器 {cl['best_selector']} 保留 {f3(cl['best_retained_fraction'])}；AUROC ΔS {f3(cl['auroc_dS'])} vs 常规 {f3(cl['auroc_best_conventional'])}，匹配差 {d2(cl['matched_diff'])}（p={pv(cl['matched_perm_p'])}）；主规则 vs B {d2(cl['main_delta'])}，vs 无 ΔS {d2(cl['main_vs_no_dS'])}，vs B/L 平均 {d2(cl['main_vs_avg'])}，vs 三排列 B {d2(cl['main_vs_perm3'])} pp。")
 dm.append("\n## 推进条件\n仅当主规则超过 B 和无声学消融、与等预算基线有竞争力且跨族同向，才建议独立数据验证。\n")
 dm.append(f"结论：{'满足' if recommend else '不满足'}。{dec_txt}\n")
-dm.append("\n## 缺口\n- 覆盖：L 相对 B 新增的候选几乎都是 B 的第二名；同一提示换两个选项旋转的候选覆盖已高于 B∪L，说明“再听一次”不是扩大候选的有效方式。\n- 选择：分歧行上 ΔS 在 Qwen2-Audio 上有独立区分力（Voxtral 弱、Omni 无），但冻结规则把它与排名 / 平均偏好做合取后，净收益与去掉 ΔS 的版本持平或更差；真正把 ΔS 用起来需要重新设计规则，而不是在本数据上调阈值。\n- 等预算：三次选项排列的 B 内容聚合（3 个前向、无需静音或重听）在三个模型上都优于主规则，是任何后续方法必须先打败的基线。\n")
+dm.append("\n## 与上一轮“字母先验校正”结论的关系\n" + "\n".join(f"- {NAMES[t]}：仅用字母先验的信号 AUROC {f3(CL[t]['auroc_prior_only'])}，ΔS 全行 {f3(CL[t]['auroc_dS'])}，同字母对内 ΔS {f3(CL[t]['auroc_dS_within_letter_pair'])}、−d_S {f3(CL[t]['auroc_neg_dS_within_letter_pair'])}、d_B {f3(CL[t]['auroc_dB_within_letter_pair'])}。" for t in TAGS if CL[t]) + "\nΔS = d_B − d_S 里的 −d_S 一项在逐题层面就是静音先验校正；把字母对固定后，ΔS 的残余区分力只剩 0.55–0.61，与上一轮“收益主要是字母先验校正”的结论一致。\n")
+dm.append("\n## 缺口\n- 覆盖：L 相对 B 新增的候选几乎都是 B 的第二名；同一提示换两个选项旋转的候选覆盖已高于 B∪L，说明“再听一次”不是扩大候选的有效方式。\n- 选择：分歧行上 ΔS 的区分力在 Qwen2-Audio 上大部分来自字母先验（仅先验 0.76 > ΔS 0.68；同字母对内 ΔS 0.61），逐题声学残余弱；冻结规则把 ΔS 与排名 / 平均偏好做合取后，净收益与去掉 ΔS 的版本持平或更差。\n- 等预算：三次选项排列的 B 内容聚合（3 个前向、无需静音或重听）在三个模型上都优于主规则，是任何后续方法必须先打败的基线。\n")
 open(os.path.join(ROOT, "DECISION.md"), "w").write("\n".join(dm))
 json.dump({"classification": CL, "recommend_independent_validation": recommend}, open(os.path.join(R_, "decision.json"), "w"), indent=1, ensure_ascii=False)
 print("REPORT.html", len(html) // 1024, "KB;", {t: (CL[t]["category"] if CL[t] else None) for t in TAGS}, "recommend:", recommend)

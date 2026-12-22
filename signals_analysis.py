@@ -36,7 +36,8 @@ def main(tag):
             "cons_P_item (b content over rotations)": (q["cons_P_item"][idx], "K-1 rotations of P", "consensus"), "-cons_B_item (a content over rotations)": (-q["cons_B_item"][idx], "K-1 rotations of B", "consensus"),
             "cd_B (2d_B - d_B_S)": (q["cd_B"][idx], "B_S", "contrast"), "cd_P (2d_P - d_PS)": (q["cd_P"][idx] if np.ndim(q["cd_P"]) else np.full(n, np.nan), "LS/FQ_S", "contrast"),
             "d_B_S alone (neg control)": (q["d_B_S"][idx], "B_S", "negative_control"), "d_LS alone": (q["d_LS"][idx], "LS", "negative_control"), "d_LM alone": (q["d_LM"][idx], "LM", "negative_control"), "d_S alone (TFO-01)": (q["d_S"][idx], "S", "negative_control"),
-            "d_B_dup - d_B (numeric)": ((q["d_B_dup"] - q["d_B"])[idx], "B_dup", "negative_control")}
+            "d_B_dup - d_B (numeric)": ((q["d_B_dup"] - q["d_B"])[idx], "B_dup", "negative_control"),
+            "prior_only (log prior a - log prior b)": ((np.log(D.prior)[q["a"]] - np.log(D.prior)[q["b"]])[idx], "none (one-off label-free prior)", "conventional")}
         rng = np.random.default_rng(7); rand = rng.random((200, n))
         def cov_curve(s):
             s = np.asarray(s, float); fin = np.isfinite(s); res = {}
@@ -59,7 +60,17 @@ def main(tag):
             for c in COV: nets[str(c)].append(cc[str(c)]["net"]); dacc[str(c)].append(cc[str(c)]["delta_acc_item_pp"])
         for c in COV: rc[str(c)] = {"net_mean": float(np.mean(nets[str(c)])), "net_sd": float(np.std(nets[str(c)])), "delta_acc_mean": float(np.mean(dacc[str(c)])), "delta_acc_sd": float(np.std(dacc[str(c)]))}
         S["random (200 orders)"] = {"family": "reference", "coverage": rc, "auroc_fix_vs_break": 0.5}
-        res = {"n_disagree_rows": n, "n_items": int(len(np.unique(item[idx]))), "u_counts": {"fix": int((u == 1).sum()), "break": int((u == -1).sum()), "ww": int((u == 0).sum())}, "u_counts_item_weighted_pct": {"fix": wmean((u == 1).astype(float), w) * 100, "break": wmean((u == -1).astype(float), w) * 100, "ww": wmean((u == 0).astype(float), w) * 100},
+        # within-letter-pair AUROC: the letter prior is held fixed exactly (same a and b letters), weighted by fix x break pairs
+        def within_pair(v):
+            v = np.asarray(v, float); num = 0.0; den = 0.0; yy = (u == 1); mm = (u != 0) & np.isfinite(v)
+            for pa in range(8):
+                for pb in range(8):
+                    m_ = mm & (q["a"][idx] == pa) & (q["b"][idx] == pb)
+                    if yy[m_].sum() and (~yy[m_]).sum():
+                        w_ = yy[m_].sum() * (~yy[m_]).sum(); num += w_ * auroc(v[m_], yy[m_]); den += w_
+            return (num / den) if den else None
+        wp = {name: within_pair(v) for name, (v, _, _) in sig.items()}
+        res = {"n_disagree_rows": n, "n_items": int(len(np.unique(item[idx]))), "within_letter_pair_auroc": wp, "u_counts": {"fix": int((u == 1).sum()), "break": int((u == -1).sum()), "ww": int((u == 0).sum())}, "u_counts_item_weighted_pct": {"fix": wmean((u == 1).astype(float), w) * 100, "break": wmean((u == -1).astype(float), w) * 100, "ww": wmean((u == 0).astype(float), w) * 100},
                "signals": S}
         # direction agreement and content-following
         dS = q["dS"][idx]; dS01 = q["dS01"][idx]; dM01 = q["dM01"][idx]; d2S = q["d2S"][idx]; d2M = q["d2M"][idx]

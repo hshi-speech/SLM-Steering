@@ -4,6 +4,32 @@
   "L": {
    "n_disagree_rows": 652,
    "n_items": 418,
+   "within_letter_pair_auroc": {
+    "dS (d_B - d_B_S)": 0.5913124708080336,
+    "d2S (d_P - d_PS)": 0.49731433909388134,
+    "d2M (d_L - d_LM)": 0.4834189631013545,
+    "dS01 (d_X - d_S, TFO-01)": 0.5931807566557683,
+    "dM01 (d_X - d_M, TFO-01)": 0.5734469873890705,
+    "d_P (L margin for b)": 0.5824381130312938,
+    "-G (B gap)": 0.5335123773937412,
+    "-rank_b_B": 0.49848201774871553,
+    "-margin2_B": 0.5500934142923868,
+    "entropy_B": 0.5648061653432975,
+    "conf_diff (p_P(b) - p_B(a))": 0.6212050443717889,
+    "avg_pref (d_P + d_B)": 0.5871088276506305,
+    "support_other (pool minus B,P)": 0.5542970574497899,
+    "consensus_all": 0.5542970574497899,
+    "cons_P_item (b content over rotations)": 0.6492293320878094,
+    "-cons_B_item (a content over rotations)": 0.5826716487622606,
+    "cd_B (2d_B - d_B_S)": 0.5993694535263895,
+    "cd_P (2d_P - d_PS)": 0.5339794488556749,
+    "d_B_S alone (neg control)": 0.43589444184960296,
+    "d_LS alone": 0.5563988790284914,
+    "d_LM alone": 0.541219056515647,
+    "d_S alone (TFO-01)": 0.4424334423166745,
+    "d_B_dup - d_B (numeric)": 0.49427837459131246,
+    "prior_only (log prior a - log prior b)": 0.5
+   },
    "u_counts": {
     "fix": 262,
     "break": 181,
@@ -1165,6 +1191,56 @@
      },
      "spearman_with_dS": null
     },
+    "prior_only (log prior a - log prior b)": {
+     "family": "conventional",
+     "extra_forwards": "none (one-off label-free prior)",
+     "n_finite": 652,
+     "auroc_fix_vs_break": 0.5577580026148201,
+     "auprc_fix_all": 0.4494670605763933,
+     "coverage": {
+      "0.1": {
+       "n": 65,
+       "fix": 33,
+       "break": 15,
+       "ww": 17,
+       "net": 18,
+       "delta_acc_item_pp": 0.4450000000000065,
+       "ww_rate": 0.26153846153846155,
+       "mean_u": 0.27692307692307694
+      },
+      "0.25": {
+       "n": 163,
+       "fix": 73,
+       "break": 40,
+       "ww": 50,
+       "net": 33,
+       "delta_acc_item_pp": 0.8200000000000096,
+       "ww_rate": 0.3067484662576687,
+       "mean_u": 0.20245398773006135
+      },
+      "0.5": {
+       "n": 326,
+       "fix": 149,
+       "break": 88,
+       "ww": 89,
+       "net": 61,
+       "delta_acc_item_pp": 1.7400000000000082,
+       "ww_rate": 0.27300613496932513,
+       "mean_u": 0.18711656441717792
+      },
+      "1.0": {
+       "n": 652,
+       "fix": 262,
+       "break": 181,
+       "ww": 209,
+       "net": 81,
+       "delta_acc_item_pp": 2.27750000000001,
+       "ww_rate": 0.3205521472392638,
+       "mean_u": 0.12423312883435583
+      }
+     },
+     "spearman_with_dS": null
+    },
     "random (200 orders)": {
      "family": "reference",
      "coverage": {
@@ -1848,6 +1924,32 @@
   "RR": {
    "n_disagree_rows": 556,
    "n_items": 393,
+   "within_letter_pair_auroc": {
+    "dS (d_B - d_B_S)": 0.6290479274611399,
+    "d2S (d_P - d_PS)": null,
+    "d2M (d_L - d_LM)": null,
+    "dS01 (d_X - d_S, TFO-01)": 0.6345531088082902,
+    "dM01 (d_X - d_M, TFO-01)": 0.6245142487046632,
+    "d_P (L margin for b)": 0.5757772020725389,
+    "-G (B gap)": 0.5053432642487047,
+    "-rank_b_B": 0.48283678756476683,
+    "-margin2_B": 0.5137629533678757,
+    "entropy_B": 0.5132772020725389,
+    "conf_diff (p_P(b) - p_B(a))": 0.6201424870466321,
+    "avg_pref (d_P + d_B)": 0.5843588082901554,
+    "support_other (pool minus B,P)": 0.5424222797927462,
+    "consensus_all": 0.5424222797927462,
+    "cons_P_item (b content over rotations)": 0.6921955958549223,
+    "-cons_B_item (a content over rotations)": 0.6267810880829016,
+    "cd_B (2d_B - d_B_S)": 0.6086463730569949,
+    "cd_P (2d_P - d_PS)": null,
+    "d_B_S alone (neg control)": 0.37645725388601037,
+    "d_LS alone": 0.5280116580310881,
+    "d_LM alone": 0.49158031088082904,
+    "d_S alone (TFO-01)": 0.38358160621761656,
+    "d_B_dup - d_B (numeric)": 0.5,
+    "prior_only (log prior a - log prior b)": 0.5
+   },
    "u_counts": {
     "fix": 240,
     "break": 146,
@@ -3009,6 +3111,56 @@
      },
      "spearman_with_dS": null
     },
+    "prior_only (log prior a - log prior b)": {
+     "family": "conventional",
+     "extra_forwards": "none (one-off label-free prior)",
+     "n_finite": 556,
+     "auroc_fix_vs_break": 0.560074200913242,
+     "auprc_fix_all": 0.5019526371783177,
+     "coverage": {
+      "0.1": {
+       "n": 56,
+       "fix": 29,
+       "break": 18,
+       "ww": 9,
+       "net": 11,
+       "delta_acc_item_pp": 0.23250000000001325,
+       "ww_rate": 0.16071428571428573,
+       "mean_u": 0.19642857142857142
+      },
+      "0.25": {
+       "n": 139,
+       "fix": 69,
+       "break": 36,
+       "ww": 34,
+       "net": 33,
+       "delta_acc_item_pp": 0.7875000000000076,
+       "ww_rate": 0.2446043165467626,
+       "mean_u": 0.23741007194244604
+      },
+      "0.5": {
+       "n": 278,
+       "fix": 139,
+       "break": 67,
+       "ww": 72,
+       "net": 72,
+       "delta_acc_item_pp": 1.8450000000000077,
+       "ww_rate": 0.2589928057553957,
+       "mean_u": 0.2589928057553957
+      },
+      "1.0": {
+       "n": 556,
+       "fix": 240,
+       "break": 146,
+       "ww": 170,
+       "net": 94,
+       "delta_acc_item_pp": 2.43000000000001,
+       "ww_rate": 0.3057553956834532,
+       "mean_u": 0.16906474820143885
+      }
+     },
+     "spearman_with_dS": null
+    },
     "random (200 orders)": {
      "family": "reference",
      "coverage": {
@@ -3488,6 +3640,32 @@
   "FQ": {
    "n_disagree_rows": 725,
    "n_items": 442,
+   "within_letter_pair_auroc": {
+    "dS (d_B - d_B_S)": 0.6035742496050553,
+    "d2S (d_P - d_PS)": 0.5884676145339652,
+    "d2M (d_L - d_LM)": null,
+    "dS01 (d_X - d_S, TFO-01)": 0.6037717219589257,
+    "dM01 (d_X - d_M, TFO-01)": 0.5957740916271722,
+    "d_P (L margin for b)": 0.5370260663507109,
+    "-G (B gap)": 0.5837282780410743,
+    "-rank_b_B": 0.5317930489731437,
+    "-margin2_B": 0.5848143759873617,
+    "entropy_B": 0.564672195892575,
+    "conf_diff (p_P(b) - p_B(a))": 0.6177922590837283,
+    "avg_pref (d_P + d_B)": 0.5937993680884676,
+    "support_other (pool minus B,P)": 0.6374407582938388,
+    "consensus_all": 0.6374407582938388,
+    "cons_P_item (b content over rotations)": 0.5914296998420221,
+    "-cons_B_item (a content over rotations)": 0.5983412322274881,
+    "cd_B (2d_B - d_B_S)": 0.6328001579778831,
+    "cd_P (2d_P - d_PS)": 0.5743483412322274,
+    "d_B_S alone (neg control)": 0.4484597156398104,
+    "d_LS alone": 0.6540284360189573,
+    "d_LM alone": 0.6002172195892576,
+    "d_S alone (TFO-01)": 0.44776856240126384,
+    "d_B_dup - d_B (numeric)": 0.490521327014218,
+    "prior_only (log prior a - log prior b)": 0.5
+   },
    "u_counts": {
     "fix": 240,
     "break": 246,
@@ -4635,6 +4813,56 @@
        "delta_acc_item_pp": -0.29249999999999554,
        "ww_rate": 0.36187845303867405,
        "mean_u": -0.03591160220994475
+      },
+      "1.0": {
+       "n": 725,
+       "fix": 240,
+       "break": 246,
+       "ww": 239,
+       "net": -6,
+       "delta_acc_item_pp": 0.0400000000000178,
+       "ww_rate": 0.3296551724137931,
+       "mean_u": -0.008275862068965517
+      }
+     },
+     "spearman_with_dS": null
+    },
+    "prior_only (log prior a - log prior b)": {
+     "family": "conventional",
+     "extra_forwards": "none (one-off label-free prior)",
+     "n_finite": 725,
+     "auroc_fix_vs_break": 0.5768970189701897,
+     "auprc_fix_all": 0.39036643643640084,
+     "coverage": {
+      "0.1": {
+       "n": 72,
+       "fix": 31,
+       "break": 20,
+       "ww": 21,
+       "net": 11,
+       "delta_acc_item_pp": 0.27250000000000885,
+       "ww_rate": 0.2916666666666667,
+       "mean_u": 0.1527777777777778
+      },
+      "0.25": {
+       "n": 181,
+       "fix": 76,
+       "break": 51,
+       "ww": 54,
+       "net": 25,
+       "delta_acc_item_pp": 0.6725000000000092,
+       "ww_rate": 0.2983425414364641,
+       "mean_u": 0.13812154696132597
+      },
+      "0.5": {
+       "n": 362,
+       "fix": 138,
+       "break": 114,
+       "ww": 110,
+       "net": 24,
+       "delta_acc_item_pp": 0.7975000000000065,
+       "ww_rate": 0.30386740331491713,
+       "mean_u": 0.06629834254143646
       },
       "1.0": {
        "n": 725,
