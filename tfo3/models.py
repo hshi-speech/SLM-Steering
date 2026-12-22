@@ -87,10 +87,13 @@ class Voxtral(Base):
         self.tmpdir = tempfile.mkdtemp(prefix="voxtral3_", dir=SCRATCH)
 
     def inputs(self, segments):
+        # The Mistral chat template joins adjacent text content items with a blank line, so adjacent text segments are
+        # merged into ONE text item first; B then renders exactly as the TFO-01 P0 prompt (checked in smoke.py).
         parts = render_text_parts(segments); content = []; n = 0
         for k, v in parts:
             if k == "audio":
                 path = os.path.join(self.tmpdir, f"seg{n}.wav"); sf.write(path, v, SR); content.append({"type": "audio", "path": path}); n += 1
+            elif content and content[-1]["type"] == "text": content[-1]["text"] += v
             else: content.append({"type": "text", "text": v})
         return self.processor.apply_chat_template([{"role": "user", "content": content}], return_tensors="pt")
 

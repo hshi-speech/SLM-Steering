@@ -44,7 +44,7 @@ COL = {"F": BLUE, "FQ": BLUE, "RQ": GRAY, "FN": GRAY, "L": ORANGE, "RR": GRAY, "
 def f2_gain():
     S = {t: load(f"score_{t}.json") for t in TAGS}; S = {t: s for t, s in S.items() if s and "B" in s["conditions"]}
     if not S: return
-    fig, axes = plt.subplots(1, len(S), figsize=(5.2 * len(S), 5.2), squeeze=False)
+    fig, axes = plt.subplots(1, len(S), figsize=(max(5.6 * len(S), 9), 5.6), squeeze=False)
     for j, (t, s) in enumerate(S.items()):
         ax = axes[0, j]; ys, labels = [], []
         for k, c in enumerate(ORDER):
@@ -57,7 +57,7 @@ def f2_gain():
         ax.axvline(0, color="#333333", lw=1); ax.set_yticks(ys); ax.set_yticklabels(labels, fontsize=9); ax.invert_yaxis()
         ax.set_xlabel("相对 B（X Q O）的逐题准确率变化 (pp)，95% 簇 bootstrap CI"); ax.set_title(f"{NAME[t]}：B = {s['conditions']['B']['acc_item']:.2f}%")
         xl = ax.get_xlim(); ax.set_xlim(min(xl[0], -1), max(xl[1] + 1.2, 1))
-    fig.suptitle("P1/P2：各条件相对原生基线的净收益（蓝=问题前置，橙=带问题重听，灰=对照，黄/青=第二段静音/错配）", fontsize=11.5)
+    fig.suptitle("P1/P2：各条件相对原生基线 B 的净收益\n蓝 = 问题前置，橙 = 带问题重听，灰 = 对照，黄 / 青 = 第二段为静音 / 错配", fontsize=10.5)
     fig.tight_layout(); fig.savefig(os.path.join(FIG, "f2_gain.png"), dpi=150); plt.close(fig)
 
 def f3_fixbreak():

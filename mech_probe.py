@@ -34,9 +34,10 @@ for ii in sample:
         H = torch.stack([hs[j] for j in range(L)]).float()  # (L, T, d)
         S[c]["AUD1"].append(H[:, a1].mean(1).cpu().numpy()); S[c]["LAST"].append(H[:, -1].cpu().numpy())
         S[c]["AUD2"].append(H[:, a2].mean(1).cpu().numpy() if a2 is not None else None); ntok[c].append(int(ids.numel()))
-        ty = tower["y"]; ty0 = ty[0] if ty.dim() == 3 else ty  # first audio segment's tower output
-        if c == "B": ref_tower = ty0.clone()
-        tower_diff[c].append(float((ty0 - ref_tower).abs().max()) if ref_tower is not None and ty0.shape == ref_tower.shape else None)
+        ty = tower["y"]; ty = ty.reshape(-1, ty.shape[-1])  # (tokens over all segments, d); the first segment comes first
+        if c == "B": ref_tower = ty.clone()
+        ty0 = ty[:ref_tower.shape[0]] if ref_tower is not None else None  # first segment = first len(ref) rows
+        tower_diff[c].append(float((ty0 - ref_tower).abs().max()) if ty0 is not None and ty0.shape == ref_tower.shape else None)
 def arr(c, k): return np.stack(S[c][k])  # (n, L, d)
 def cdist(A, Bm, center):
     A = A - center[None]; Bm = Bm - center[None]

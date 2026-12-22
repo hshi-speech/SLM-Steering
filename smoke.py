@@ -52,11 +52,13 @@ for rw in rows0:
                              "text_decoded": text_tokens, "pred": LETTERS[pred], "top1_is_letter": top1 in lset, "top1_token": tok.convert_ids_to_tokens([top1])[0], "seconds": round(dt, 4),
                              "letter_logits": [round(float(x), 3) for x in lg[:rw["K"]]]}
         if cond == "B":
+            from tfo3.common import build_QO
+            Q_, O_ = build_QO(m["question"], shown); ex["B_text_contains_P0_exactly"] = (Q_ + "\n" + O_) in text_tokens
             ref = P["LOG"]["audio"][rw["row"]]; dB.append(float(np.abs(lg[:rw["K"]] - ref[:rw["K"]]).max())); agree.append(pred == masked_argmax(ref, rw["K"]))
         if cond == "B_S":
             ref = P["LOG"]["silence"][rw["row"]]; dS.append(float(np.abs(lg[:rw["K"]] - ref[:rw["K"]]).max()))
     out["examples"].append(ex)
-out["cache_check"] = {"B_vs_TFO01_audio_max_abs_logit_diff": dB, "B_argmax_agree": agree, "B_S_vs_TFO01_silence_max_abs_logit_diff": dS, "attn_impl": "sdpa (TFO-01 used eager)"}
+out["cache_check"] = {"B_text_contains_P0_exactly": [e.get("B_text_contains_P0_exactly") for e in out["examples"]], "B_vs_TFO01_audio_max_abs_logit_diff": dB, "B_argmax_agree": agree, "B_S_vs_TFO01_silence_max_abs_logit_diff": dS, "attn_impl": "sdpa (TFO-01 used eager)"}
 out["peak_mem_GB"] = torch.cuda.max_memory_allocated() / 1e9
 json.dump(out, open(os.path.join(ROOT, "results", f"smoke_{tag}.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps({"qlen": out["question_token_length"], "bank": out["n_bank_token_lengths"], "cache_check": out["cache_check"], "peak_GB": out["peak_mem_GB"]}, indent=1))
