@@ -29,7 +29,7 @@
 
 **下一步决定。** 没有模型满足问题前置或重听的推进条件：停止模板搜索。 所有结果均为探索性，未在独立数据上验证。
 
-代码版本 2800e3c（预注册 8c8d645）；未运行：Omni-3B: 无; Qwen2-Audio: 无; Voxtral: 无
+代码版本 9e7dd12（预注册 8c8d645）；未运行：Omni-3B: 无; Qwen2-Audio: 无; Voxtral: 无
 
 
 ## 1. 协议与缓存审计
@@ -172,19 +172,19 @@
 | Omni-3B | RQ minus RQ_S | +21.43 | [+18.89, +24.05] |  |
 | Omni-3B | DiD (FQ-FQ_S) - (B-B_S) | -0.48 | [-2.15, +1.22] |  |
 | Omni-3B | DiD (RQ-RQ_S) - (B-B_S) | +0.08 | [-0.96, +1.09] |  |
-| Omni-3B | interaction (L-LS) - (LN-XNSQO) | +0.33 | [-0.59, +1.26] | value of the second real segment with vs without the question before it |
+| Omni-3B | interaction (L-LS) - (LN-XNSQO) | +0.33 | [-0.59, +1.26] | 第二段真实音频的价值：前面有问题（L−LS）vs 前面是中性文字（LN−XNSQO） |
 | Qwen2-Audio | B minus B_S | +22.33 | [+20.04, +24.58] |  |
 | Qwen2-Audio | FQ minus FQ_S | +23.05 | [+20.70, +25.36] |  |
 | Qwen2-Audio | RQ minus RQ_S | +22.33 | [+20.08, +24.62] |  |
 | Qwen2-Audio | DiD (FQ-FQ_S) - (B-B_S) | +0.72 | [-0.26, +1.72] |  |
 | Qwen2-Audio | DiD (RQ-RQ_S) - (B-B_S) | -0.00 | [-0.88, +0.87] |  |
-| Qwen2-Audio | interaction (L-LS) - (LN-XNSQO) | +1.94 | [+0.94, +2.93] | value of the second real segment with vs without the question before it |
+| Qwen2-Audio | interaction (L-LS) - (LN-XNSQO) | +1.94 | [+0.94, +2.93] | 第二段真实音频的价值：前面有问题（L−LS）vs 前面是中性文字（LN−XNSQO） |
 | Voxtral | B minus B_S | +14.25 | [+12.12, +16.40] |  |
 | Voxtral | FQ minus FQ_S | +13.78 | [+11.74, +15.84] |  |
 | Voxtral | RQ minus RQ_S | +14.41 | [+12.31, +16.56] |  |
 | Voxtral | DiD (FQ-FQ_S) - (B-B_S) | -0.47 | [-2.11, +1.19] |  |
 | Voxtral | DiD (RQ-RQ_S) - (B-B_S) | +0.16 | [-1.07, +1.37] |  |
-| Voxtral | interaction (L-LS) - (LN-XNSQO) | -0.74 | [-1.86, +0.40] | value of the second real segment with vs without the question before it |
+| Voxtral | interaction (L-LS) - (LN-XNSQO) | -0.74 | [-1.86, +0.40] | 第二段真实音频的价值：前面有问题（L−LS）vs 前面是中性文字（LN−XNSQO） |
 
 | 模型 | 题数 | 窗口层 | 音频段 F vs B | 音频段 FN vs B | 音频段 FQ vs B | L 第二段 vs 第一段 | L 第二段 vs FQ 段 | 参考：不同题音频段 | 末位 F vs B | 末位 FQ vs B | 末位 L vs B | 参考：不同题末位 | decoder 收到的音频嵌入 vs B（相对 F 范数差） | L 第二段嵌入 vs 第一段 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

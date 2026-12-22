@@ -230,7 +230,7 @@ rows = []
 for t in TAGS:
     s = SC[t]
     if not s: continue
-    for k, v in s["real_vs_silence"].items(): rows.append([SHORT[t], k, d2(v["delta_pp"]), ci(v["ci95"]), v.get("note", "")])
+    for k, v in s["real_vs_silence"].items(): rows.append([SHORT[t], k, d2(v["delta_pp"]), ci(v["ci95"]), {"value of the second real segment with vs without the question before it": "第二段真实音频的价值：前面有问题（L−LS）vs 前面是中性文字（LN−XNSQO）"}.get(v.get("note", ""), v.get("note", ""))])
 hd = ["模型", "量", "Δpp", "95% CI", "说明"]
 both("<h3>真实 vs 静音：问题前置的增益是否也出现在无声条件？</h3>" + table(hd, rows, "DiD = (FQ − FQ_S) − (B − B_S)：问题前置带来的“真实音频收益”相对基线的变化；为正表示前置让模型从真实音频中多拿到了东西，而不是文字本身更好答。") + table(hdc, comp_table(["B_S-B", "FQ_S-FQ", "RQ_S-RQ", "FQ_S-B_S", "RQ_S-B_S", "FQ_S-RQ_S"])), "\n**真实 vs 静音**\n\n" + md_table(hd, rows))
 # mechanism
