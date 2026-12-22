@@ -1,0 +1,1817 @@
+{
+ "tag": "omni3b",
+ "model": "Qwen/Qwen2.5-Omni-3B",
+ "n_bank_token_lengths": [
+  5,
+  6,
+  7,
+  8,
+  12,
+  15,
+  19,
+  25,
+  35,
+  42,
+  50,
+  68,
+  80,
+  91
+ ],
+ "question_token_length": {
+  "min": 4,
+  "p50": 13.0,
+  "mean": 14.22,
+  "p90": 21.0,
+  "max": 48
+ },
+ "neutral_pick_abs_diff_mean": 0.955,
+ "model_max_length": 32768,
+ "examples": [
+  {
+   "item": 0,
+   "dur": 10.0,
+   "question_tokens": 14,
+   "neutral": "Listen carefully to the following audio clip and pay attention to everything you hear.",
+   "neutral_tokens": 15,
+   "conds": {
+    "B": {
+     "n_tokens": 322,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.4759,
+     "letter_logits": [
+      23.5,
+      18.625,
+      18.75,
+      19.25
+     ]
+    },
+    "F": {
+     "n_tokens": 322,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       29
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       43
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the speaking voice.\n<|audio_bos|><|audio_eos|>Please choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0288,
+     "letter_logits": [
+      23.625,
+      18.625,
+      18.25,
+      18.25
+     ]
+    },
+    "FQ": {
+     "n_tokens": 336,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       29
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the speaking voice.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0302,
+     "letter_logits": [
+      23.25,
+      19.0,
+      18.625,
+      18.75
+     ]
+    },
+    "RQ": {
+     "n_tokens": 336,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       71
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0289,
+     "letter_logits": [
+      23.5,
+      18.75,
+      18.75,
+      19.0
+     ]
+    },
+    "FN": {
+     "n_tokens": 337,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       30
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nListen carefully to the following audio clip and pay attention to everything you hear.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.029,
+     "letter_logits": [
+      23.5,
+      18.75,
+      18.625,
+      19.125
+     ]
+    },
+    "B_S": {
+     "n_tokens": 322,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0289,
+     "letter_logits": [
+      20.75,
+      20.625,
+      18.875,
+      20.125
+     ]
+    },
+    "FQ_S": {
+     "n_tokens": 336,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       29
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the speaking voice.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0292,
+     "letter_logits": [
+      21.0,
+      21.0,
+      18.375,
+      19.375
+     ]
+    },
+    "RQ_S": {
+     "n_tokens": 336,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       71
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0291,
+     "letter_logits": [
+      20.875,
+      20.625,
+      18.75,
+      20.125
+     ]
+    },
+    "L": {
+     "n_tokens": 588,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       16
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0408,
+     "letter_logits": [
+      23.625,
+      18.25,
+      18.5,
+      18.375
+     ]
+    },
+    "RR": {
+     "n_tokens": 588,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       2
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       71
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|><|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0394,
+     "letter_logits": [
+      23.375,
+      18.625,
+      18.625,
+      18.75
+     ]
+    },
+    "LN": {
+     "n_tokens": 589,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       17
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip and pay attention to everything you hear.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0398,
+     "letter_logits": [
+      23.75,
+      18.5,
+      18.625,
+      19.0
+     ]
+    },
+    "LS": {
+     "n_tokens": 588,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       16
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.04,
+     "letter_logits": [
+      22.875,
+      18.75,
+      18.5,
+      19.0
+     ]
+    },
+    "LM": {
+     "n_tokens": 588,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       16
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0396,
+     "letter_logits": [
+      22.375,
+      19.25,
+      18.625,
+      19.0
+     ]
+    },
+    "XNSQO": {
+     "n_tokens": 589,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       17
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       57
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip and pay attention to everything you hear.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0399,
+     "letter_logits": [
+      23.25,
+      18.75,
+      18.5,
+      19.375
+     ]
+    }
+   }
+  },
+  {
+   "item": 1,
+   "dur": 10.0,
+   "question_tokens": 13,
+   "neutral": "Listen carefully to the following audio clip from beginning to end.",
+   "neutral_tokens": 12,
+   "conds": {
+    "B": {
+     "n_tokens": 326,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0293,
+     "letter_logits": [
+      21.625,
+      21.0,
+      20.375,
+      17.875
+     ]
+    },
+    "F": {
+     "n_tokens": 326,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       28
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       48
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the speech.\n<|audio_bos|><|audio_eos|>Please choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "C",
+     "top1_is_letter": true,
+     "top1_token": "C",
+     "seconds": 0.029,
+     "letter_logits": [
+      20.5,
+      21.125,
+      21.375,
+      17.125
+     ]
+    },
+    "FQ": {
+     "n_tokens": 339,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       28
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the speech.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0295,
+     "letter_logits": [
+      21.25,
+      20.875,
+      20.5,
+      18.0
+     ]
+    },
+    "RQ": {
+     "n_tokens": 339,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       74
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nBased on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0291,
+     "letter_logits": [
+      21.625,
+      20.75,
+      20.125,
+      18.125
+     ]
+    },
+    "FN": {
+     "n_tokens": 338,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       27
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nListen carefully to the following audio clip from beginning to end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0295,
+     "letter_logits": [
+      22.25,
+      20.375,
+      19.75,
+      17.875
+     ]
+    },
+    "B_S": {
+     "n_tokens": 326,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "B",
+     "top1_is_letter": true,
+     "top1_token": "B",
+     "seconds": 0.0291,
+     "letter_logits": [
+      19.25,
+      21.125,
+      21.125,
+      17.625
+     ]
+    },
+    "FQ_S": {
+     "n_tokens": 339,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       28
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the speech.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "C",
+     "top1_is_letter": true,
+     "top1_token": "C",
+     "seconds": 0.0293,
+     "letter_logits": [
+      19.25,
+      21.0,
+      21.25,
+      17.5
+     ]
+    },
+    "RQ_S": {
+     "n_tokens": 339,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       74
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nBased on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "B",
+     "top1_is_letter": true,
+     "top1_token": "B",
+     "seconds": 0.029,
+     "letter_logits": [
+      19.375,
+      21.0,
+      21.0,
+      17.5
+     ]
+    },
+    "L": {
+     "n_tokens": 591,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "B",
+     "top1_is_letter": true,
+     "top1_token": "B",
+     "seconds": 0.0397,
+     "letter_logits": [
+      19.875,
+      21.25,
+      21.125,
+      17.25
+     ]
+    },
+    "RR": {
+     "n_tokens": 591,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       2
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       74
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|><|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nBased on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0396,
+     "letter_logits": [
+      21.375,
+      21.0,
+      20.125,
+      17.875
+     ]
+    },
+    "LN": {
+     "n_tokens": 590,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       14
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip from beginning to end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "B",
+     "top1_is_letter": true,
+     "top1_token": "B",
+     "seconds": 0.0397,
+     "letter_logits": [
+      21.125,
+      21.25,
+      20.625,
+      17.5
+     ]
+    },
+    "LS": {
+     "n_tokens": 591,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0395,
+     "letter_logits": [
+      21.0,
+      20.5,
+      20.375,
+      18.125
+     ]
+    },
+    "LM": {
+     "n_tokens": 591,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0394,
+     "letter_logits": [
+      21.125,
+      20.375,
+      20.125,
+      18.25
+     ]
+    },
+    "XNSQO": {
+     "n_tokens": 590,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       14
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       61
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip from beginning to end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speech.\nPlease choose the answer from the following options:\nA. A child\nB. A woman\nC. An adult man\nD. A teenager\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0395,
+     "letter_logits": [
+      21.5,
+      20.75,
+      20.5,
+      17.875
+     ]
+    }
+   }
+  },
+  {
+   "item": 2,
+   "dur": 10.0,
+   "question_tokens": 13,
+   "neutral": "Listen carefully to the following audio clip from beginning to end.",
+   "neutral_tokens": 12,
+   "conds": {
+    "B": {
+     "n_tokens": 324,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0287,
+     "letter_logits": [
+      21.25,
+      19.875,
+      19.75,
+      19.375
+     ]
+    },
+    "F": {
+     "n_tokens": 324,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       28
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       46
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the music.\n<|audio_bos|><|audio_eos|>Please choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0289,
+     "letter_logits": [
+      21.5,
+      18.75,
+      20.125,
+      19.625
+     ]
+    },
+    "FQ": {
+     "n_tokens": 337,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       28
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the music.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0292,
+     "letter_logits": [
+      21.375,
+      19.125,
+      19.75,
+      19.0
+     ]
+    },
+    "RQ": {
+     "n_tokens": 337,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       72
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nBased on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0289,
+     "letter_logits": [
+      21.375,
+      19.5,
+      19.75,
+      19.0
+     ]
+    },
+    "FN": {
+     "n_tokens": 336,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       27
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nListen carefully to the following audio clip from beginning to end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0291,
+     "letter_logits": [
+      21.125,
+      19.75,
+      20.0,
+      19.25
+     ]
+    },
+    "B_S": {
+     "n_tokens": 324,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0287,
+     "letter_logits": [
+      22.5,
+      18.25,
+      18.875,
+      19.25
+     ]
+    },
+    "FQ_S": {
+     "n_tokens": 337,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       28
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nBased on the given audio, identify the source of the music.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0291,
+     "letter_logits": [
+      22.125,
+      18.0,
+      19.125,
+      19.125
+     ]
+    },
+    "RQ_S": {
+     "n_tokens": 337,
+     "n_audio_tokens": 250,
+     "n_audio_segments": 1,
+     "input_features_shape": [
+      1,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       72
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nBased on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0292,
+     "letter_logits": [
+      22.5,
+      18.0,
+      19.0,
+      18.875
+     ]
+    },
+    "L": {
+     "n_tokens": 589,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0394,
+     "letter_logits": [
+      21.375,
+      19.125,
+      19.625,
+      19.0
+     ]
+    },
+    "RR": {
+     "n_tokens": 589,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       2
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       72
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|><|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nBased on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0395,
+     "letter_logits": [
+      21.375,
+      19.0,
+      19.875,
+      18.75
+     ]
+    },
+    "LN": {
+     "n_tokens": 588,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       14
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip from beginning to end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0398,
+     "letter_logits": [
+      21.375,
+      19.0,
+      19.875,
+      18.75
+     ]
+    },
+    "LS": {
+     "n_tokens": 589,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0395,
+     "letter_logits": [
+      21.5,
+      18.875,
+      19.5,
+      19.0
+     ]
+    },
+    "LM": {
+     "n_tokens": 589,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0398,
+     "letter_logits": [
+      21.0,
+      18.375,
+      19.625,
+      20.875
+     ]
+    },
+    "XNSQO": {
+     "n_tokens": 588,
+     "n_audio_tokens": 500,
+     "n_audio_segments": 2,
+     "input_features_shape": [
+      2,
+      128,
+      30000
+     ],
+     "attention_mask_all_ones": true,
+     "position_ids": "3-D M-RoPE, all axes equal and sequential",
+     "truncated": false,
+     "runs": [
+      [
+       "text",
+       15
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       14
+      ],
+      [
+       "AUDIO",
+       250
+      ],
+      [
+       "text",
+       59
+      ]
+     ],
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip from beginning to end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the music.\nPlease choose the answer from the following options:\nA. Radio\nB. Fire truck\nC. Construction site\nD. Airplane\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "pred": "A",
+     "top1_is_letter": true,
+     "top1_token": "A",
+     "seconds": 0.0395,
+     "letter_logits": [
+      21.75,
+      18.875,
+      19.5,
+      18.875
+     ]
+    }
+   }
+  }
+ ],
+ "cache_check": {
+  "B_vs_TFO01_audio_max_abs_logit_diff": [
+   0.125,
+   0.0,
+   0.125
+  ],
+  "B_argmax_agree": [
+   true,
+   true,
+   true
+  ],
+  "B_S_vs_TFO01_silence_max_abs_logit_diff": [
+   0.125,
+   0.125,
+   0.125
+  ],
+  "attn_impl": "sdpa (TFO-01 used eager)"
+ },
+ "peak_mem_GB": 9.691428352
+}
