@@ -299,9 +299,9 @@
     3.076923076923077
    ],
    "acc_r0": 53.0,
-   "changed_rows": 1504,
-   "wrong_to_right": 201,
-   "right_to_wrong": 1030,
+   "changed_rows": 137,
+   "wrong_to_right": 45,
+   "right_to_wrong": 34,
    "by_task": {
     "sound": 56.86936936936937,
     "music": 51.721556886227546,
@@ -834,6 +834,60 @@
    "delta_excl_calib": -1.2078947368421078,
    "n_excl": 950
   },
+  "vti_enc_a01_p075": {
+   "acc_item": 73.53,
+   "delta_vs_B": -0.28250000000000774,
+   "ci95": [
+    -1.0810240331239336,
+    0.524885545020189
+   ],
+   "p_signflip": 0.5019,
+   "acc_item_debiased": 73.765,
+   "delta_debiased": -0.18500000000000183,
+   "ci95_debiased": [
+    -0.9950238877654237,
+    0.618727850486603
+   ],
+   "acc_sw_r0": 17.516339869281047,
+   "delta_sw_r0": 0.8169934640522875,
+   "ci95_sw_r0": [
+    -1.788249278315505,
+    3.5256410256410255
+   ],
+   "acc_sw_stable": 4.615384615384616,
+   "delta_sw_stable": 4.615384615384616,
+   "ci95_sw_stable": [
+    1.153846153846154,
+    9.230769230769232
+   ],
+   "acc_r0": 73.4,
+   "changed_rows": 206,
+   "wrong_to_right": 74,
+   "right_to_wrong": 86,
+   "by_task": {
+    "sound": 79.27927927927928,
+    "music": 68.33832335329342,
+    "speech": 72.98798798798799
+   },
+   "letter_marginal_K4": [
+    0.269,
+    0.2408,
+    0.2447,
+    0.2455
+   ],
+   "base": "B",
+   "cost": {
+    "forwards": 1,
+    "audio_segments": 1,
+    "ms_per_row": 35.39746627211571,
+    "attn": "sdpa",
+    "letter_rate": 1.0,
+    "note": "1 forward + one-off calibration (50 clips x 20 masked copies)"
+   },
+   "acc_item_excl_calib": 73.18421052631578,
+   "delta_excl_calib": -0.31842105263157894,
+   "n_excl": 950
+  },
   "vti_enc_a10_p075": {
    "acc_item": 52.53,
    "delta_vs_B": -21.282500000000006,
@@ -1263,6 +1317,122 @@
    "mean_outlier_tokens": 0.0,
    "mean_audio_tokens": 363.10870659285354,
    "llm_input_max_over_median_mean": 1.631859869693319
+  },
+  "sink_enc_last": {
+   "acc_item": 73.88,
+   "delta_vs_B": 0.06749999999998701,
+   "ci95": [
+    -0.2431672595670674,
+    0.3729848670789283
+   ],
+   "p_signflip": 0.6756,
+   "acc_item_debiased": 73.82000000000001,
+   "delta_debiased": -0.12999999999999678,
+   "ci95_debiased": [
+    -0.4474034693787655,
+    0.18481518481518738
+   ],
+   "acc_sw_r0": 17.091503267973856,
+   "delta_sw_r0": 0.39215686274509665,
+   "ci95_sw_r0": [
+    -0.6774193548387102,
+    1.3725490196078396
+   ],
+   "acc_sw_stable": 0.38461538461538464,
+   "delta_sw_stable": 0.38461538461538464,
+   "ci95_sw_stable": [
+    0.0,
+    1.153846153846154
+   ],
+   "acc_r0": 73.6,
+   "changed_rows": 54,
+   "wrong_to_right": 23,
+   "right_to_wrong": 18,
+   "by_task": {
+    "sound": 80.48048048048048,
+    "music": 68.41317365269461,
+    "speech": 72.76276276276276
+   },
+   "letter_marginal_K4": [
+    0.2698,
+    0.2466,
+    0.2397,
+    0.2439
+   ],
+   "base": "B",
+   "cost": {
+    "forwards": 1,
+    "audio_segments": 1,
+    "ms_per_row": 35.87980940937996,
+    "attn": "sdpa",
+    "letter_rate": 1.0,
+    "note": ""
+   },
+   "posthoc": true,
+   "rows_with_outliers_pct": 98.54051333668848,
+   "mean_outlier_frames_last_layer": 6.763965777554102,
+   "mean_outlier_frames_total": 6.763965777554102,
+   "mean_layers_hit": 0.9854051333668847,
+   "first_layer_hit_median": 31.0,
+   "mean_frames": 726.5221439355813
+  },
+  "sink_enc_all": {
+   "acc_item": 73.575,
+   "delta_vs_B": -0.2375000000000016,
+   "ci95": [
+    -0.904927491642484,
+    0.4287863590772408
+   ],
+   "p_signflip": 0.5061,
+   "acc_item_debiased": 73.8,
+   "delta_debiased": -0.15000000000000568,
+   "ci95_debiased": [
+    -0.8390814524043246,
+    0.537698007805527
+   ],
+   "acc_sw_r0": 16.69934640522876,
+   "delta_sw_r0": 0.0,
+   "ci95_sw_r0": [
+    -1.7000000000000004,
+    1.74342105263158
+   ],
+   "acc_sw_stable": 0.38461538461538464,
+   "delta_sw_stable": 0.38461538461538464,
+   "ci95_sw_stable": [
+    0.0,
+    1.153846153846154
+   ],
+   "acc_r0": 74.2,
+   "changed_rows": 155,
+   "wrong_to_right": 55,
+   "right_to_wrong": 65,
+   "by_task": {
+    "sound": 79.8048048048048,
+    "music": 68.562874251497,
+    "speech": 72.37237237237237
+   },
+   "letter_marginal_K4": [
+    0.2714,
+    0.2442,
+    0.2397,
+    0.2447
+   ],
+   "base": "B",
+   "cost": {
+    "forwards": 1,
+    "audio_segments": 1,
+    "ms_per_row": 39.99461978673935,
+    "attn": "sdpa",
+    "letter_rate": 1.0,
+    "note": ""
+   },
+   "posthoc": true,
+   "rows_with_outliers_pct": 99.89934574735783,
+   "mean_outlier_frames_last_layer": 0.030447911424257675,
+   "mean_outlier_frames_total": 7.203321590337191,
+   "mean_layers_hit": 1.0244086562657273,
+   "first_layer_hit_median": 20.0,
+   "mean_frames": 726.5221439355813
   },
   "prompt_elim": {
    "acc_item": 73.315,

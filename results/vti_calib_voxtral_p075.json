@@ -1,0 +1,258 @@
+{
+ "tag": "voxtral",
+ "ratio": 0.75,
+ "m": 20,
+ "n": 50,
+ "calib_items": [
+  276,
+  852,
+  137,
+  262,
+  819,
+  900,
+  888,
+  608,
+  813,
+  921,
+  946,
+  99,
+  154,
+  342,
+  741,
+  831,
+  770,
+  624,
+  841,
+  465,
+  951,
+  558,
+  742,
+  546,
+  130,
+  840,
+  211,
+  51,
+  790,
+  368,
+  135,
+  157,
+  219,
+  712,
+  810,
+  530,
+  788,
+  761,
+  666,
+  621,
+  975,
+  281,
+  749,
+  933,
+  217,
+  672,
+  526,
+  337,
+  578,
+  115
+ ],
+ "enc": [
+  {
+   "layer": 0,
+   "explained": 0.7462606430053711,
+   "cos_pc1_mean": 0.9944664835929871,
+   "mean_shift_norm": 1.6847424507141113
+  },
+  {
+   "layer": 1,
+   "explained": 0.6696767807006836,
+   "cos_pc1_mean": 0.9941704869270325,
+   "mean_shift_norm": 1.4780868291854858
+  },
+  {
+   "layer": 2,
+   "explained": 0.6468950510025024,
+   "cos_pc1_mean": 0.9939934611320496,
+   "mean_shift_norm": 1.4877805709838867
+  },
+  {
+   "layer": 3,
+   "explained": 0.6239903569221497,
+   "cos_pc1_mean": 0.9949495196342468,
+   "mean_shift_norm": 1.4388747215270996
+  },
+  {
+   "layer": 4,
+   "explained": 0.6154546737670898,
+   "cos_pc1_mean": 0.9949160814285278,
+   "mean_shift_norm": 1.3953158855438232
+  },
+  {
+   "layer": 5,
+   "explained": 0.600605845451355,
+   "cos_pc1_mean": 0.9961614012718201,
+   "mean_shift_norm": 1.379878044128418
+  },
+  {
+   "layer": 6,
+   "explained": 0.5802254676818848,
+   "cos_pc1_mean": 0.9964900612831116,
+   "mean_shift_norm": 1.2803186178207397
+  },
+  {
+   "layer": 7,
+   "explained": 0.5857923626899719,
+   "cos_pc1_mean": 0.997599184513092,
+   "mean_shift_norm": 1.3042874336242676
+  },
+  {
+   "layer": 8,
+   "explained": 0.5871401429176331,
+   "cos_pc1_mean": 0.9973931312561035,
+   "mean_shift_norm": 1.2573026418685913
+  },
+  {
+   "layer": 9,
+   "explained": 0.5766074061393738,
+   "cos_pc1_mean": 0.9975097179412842,
+   "mean_shift_norm": 1.2180956602096558
+  },
+  {
+   "layer": 10,
+   "explained": 0.5924876928329468,
+   "cos_pc1_mean": 0.997990608215332,
+   "mean_shift_norm": 1.2045563459396362
+  },
+  {
+   "layer": 11,
+   "explained": 0.5852293968200684,
+   "cos_pc1_mean": 0.998557448387146,
+   "mean_shift_norm": 1.3054215908050537
+  },
+  {
+   "layer": 12,
+   "explained": 0.582850456237793,
+   "cos_pc1_mean": 0.9983578324317932,
+   "mean_shift_norm": 1.2543132305145264
+  },
+  {
+   "layer": 13,
+   "explained": 0.6011179089546204,
+   "cos_pc1_mean": 0.9983130097389221,
+   "mean_shift_norm": 1.2267918586730957
+  },
+  {
+   "layer": 14,
+   "explained": 0.6424129605293274,
+   "cos_pc1_mean": 0.998682975769043,
+   "mean_shift_norm": 1.2839497327804565
+  },
+  {
+   "layer": 15,
+   "explained": 0.6407110691070557,
+   "cos_pc1_mean": 0.9982635974884033,
+   "mean_shift_norm": 1.1741230487823486
+  },
+  {
+   "layer": 16,
+   "explained": 0.5814353823661804,
+   "cos_pc1_mean": 0.9980067014694214,
+   "mean_shift_norm": 1.129597544670105
+  },
+  {
+   "layer": 17,
+   "explained": 0.6123039722442627,
+   "cos_pc1_mean": 0.998335063457489,
+   "mean_shift_norm": 1.1922255754470825
+  },
+  {
+   "layer": 18,
+   "explained": 0.5755690336227417,
+   "cos_pc1_mean": 0.9975530505180359,
+   "mean_shift_norm": 1.1222456693649292
+  },
+  {
+   "layer": 19,
+   "explained": 0.554412305355072,
+   "cos_pc1_mean": 0.9972421526908875,
+   "mean_shift_norm": 1.0595812797546387
+  },
+  {
+   "layer": 20,
+   "explained": 0.7392457127571106,
+   "cos_pc1_mean": 0.9867488145828247,
+   "mean_shift_norm": 2.03853702545166
+  },
+  {
+   "layer": 21,
+   "explained": 0.7379525303840637,
+   "cos_pc1_mean": 0.9884302616119385,
+   "mean_shift_norm": 2.0349090099334717
+  },
+  {
+   "layer": 22,
+   "explained": 0.7517611980438232,
+   "cos_pc1_mean": 0.9875338673591614,
+   "mean_shift_norm": 1.9376962184906006
+  },
+  {
+   "layer": 23,
+   "explained": 0.7400240898132324,
+   "cos_pc1_mean": 0.9858444929122925,
+   "mean_shift_norm": 1.8682109117507935
+  },
+  {
+   "layer": 24,
+   "explained": 0.761400580406189,
+   "cos_pc1_mean": 0.9866313934326172,
+   "mean_shift_norm": 1.8171106576919556
+  },
+  {
+   "layer": 25,
+   "explained": 0.7591371536254883,
+   "cos_pc1_mean": 0.986384928226471,
+   "mean_shift_norm": 1.7944326400756836
+  },
+  {
+   "layer": 26,
+   "explained": 0.7561876773834229,
+   "cos_pc1_mean": 0.9858965873718262,
+   "mean_shift_norm": 1.7823258638381958
+  },
+  {
+   "layer": 27,
+   "explained": 0.7433329224586487,
+   "cos_pc1_mean": 0.9853902459144592,
+   "mean_shift_norm": 1.7705140113830566
+  },
+  {
+   "layer": 28,
+   "explained": 0.7219907641410828,
+   "cos_pc1_mean": 0.9832344651222229,
+   "mean_shift_norm": 1.7517253160476685
+  },
+  {
+   "layer": 29,
+   "explained": 0.6945821642875671,
+   "cos_pc1_mean": 0.9838853478431702,
+   "mean_shift_norm": 1.810564637184143
+  },
+  {
+   "layer": 30,
+   "explained": 0.6230170726776123,
+   "cos_pc1_mean": 0.9814454913139343,
+   "mean_shift_norm": 1.830030918121338
+  },
+  {
+   "layer": 31,
+   "explained": 0.541999876499176,
+   "cos_pc1_mean": 0.9728096127510071,
+   "mean_shift_norm": 1.82444167137146
+  }
+ ],
+ "proj": {
+  "explained": 0.5898885726928711,
+  "cos_pc1_mean": 0.9150917530059814,
+  "mean_shift_norm": 0.9270399808883667
+ },
+ "note": "direction = PC1 across clips of (mean over masked copies - original) of the time-mean state, scaled by the mean shift norm so alpha=1 adds one mean-shift; sign aligned with the mean shift"
+}

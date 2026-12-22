@@ -467,5 +467,1003 @@
   },
   "finished": "2026-12-22 21:02:02",
   "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nDescribe the audio.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/mata_main": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.08294833451509476,
+  "wall_min": 5.794731899102529,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 21:09:08",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/mata_sil": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.08297961205244064,
+  "wall_min": 5.718301951885223,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9992450931051837,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "prop"
+   },
+   "wav": "silence"
+  },
+  "finished": "2026-12-22 21:14:51",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/mata_a005": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.08301183581352234,
+  "wall_min": 5.718540807565053,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.05,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 21:20:35",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/mata_a02": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.08306427299976349,
+  "wall_min": 5.719026339054108,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9997483643683945,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.2,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 21:26:18",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/mata_lit": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.08297684788703918,
+  "wall_min": 5.714945741494497,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "lit"
+   }
+  },
+  "finished": "2026-12-22 21:32:01",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/blur_S": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06479241698980331,
+  "wall_min": 4.931710096200307,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9992450931051837,
+  "spec": {
+   "seg": "B",
+   "wav": "blur_S"
+  },
+  "finished": "2026-12-22 21:37:06",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/blur_8": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06527189910411835,
+  "wall_min": 4.687933270136515,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9992450931051837,
+  "spec": {
+   "seg": "B",
+   "wav": "blur",
+   "W": 8
+  },
+  "finished": "2026-12-22 21:41:48",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/blur_30": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06466396898031235,
+  "wall_min": 4.879884727795919,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9992450931051837,
+  "spec": {
+   "seg": "B",
+   "wav": "blur",
+   "W": 30
+  },
+  "finished": "2026-12-22 21:46:40",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/crop_XC_rel": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.08891662955284119,
+  "wall_min": 6.194672393798828,
+  "peak_mem_GB": 17.230829056,
+  "mean_tokens": 589.3777050830398,
+  "mean_audio_tokens": 476.0515853044791,
+  "first_token_letter_rate": 0.9992450931051837,
+  "spec": {
+   "seg": "XC",
+   "crop": "rel"
+  },
+  "finished": "2026-12-22 21:52:52",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/crop_C_rel": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.045340921729803085,
+  "wall_min": 3.195045602321625,
+  "peak_mem_GB": 16.95958784,
+  "mean_tokens": 204.4723200805234,
+  "mean_audio_tokens": 113.53875188726724,
+  "first_token_letter_rate": 0.9997483643683945,
+  "spec": {
+   "seg": "C",
+   "crop": "rel"
+  },
+  "finished": "2026-12-22 21:56:04",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/crop_C_rand": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04533996805548668,
+  "wall_min": 3.1971244772275287,
+  "peak_mem_GB": 16.95958784,
+  "mean_tokens": 204.5045294413689,
+  "mean_audio_tokens": 113.57096124811274,
+  "first_token_letter_rate": 0.9997483643683945,
+  "spec": {
+   "seg": "C",
+   "crop": "rand"
+  },
+  "finished": "2026-12-22 21:59:16",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/sink_neutralize": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.065947987139225,
+  "wall_min": 4.581252419948578,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "sink": true
+  },
+  "finished": "2026-12-22 22:03:50",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/prompt_elim": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06691979616880417,
+  "wall_min": 4.644593664010366,
+  "peak_mem_GB": 17.140817408,
+  "mean_tokens": 473.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "elim"
+  },
+  "finished": "2026-12-22 22:08:29",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nCompare each option with the audio evidence and eliminate the options that are not supported by what you hear. Answer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/prompt_acoustic": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06695150583982468,
+  "wall_min": 4.6600542068481445,
+  "peak_mem_GB": 17.140817408,
+  "mean_tokens": 473.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "acoustic"
+  },
+  "finished": "2026-12-22 22:13:09",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nFocus on acoustic cues such as timbre, rhythm, pitch, intensity, repetition and source identity. Answer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/prompt_counterfactual": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.0672081708908081,
+  "wall_min": 4.669614056746165,
+  "peak_mem_GB": 17.142459392,
+  "mean_tokens": 478.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "counterfactual"
+  },
+  "finished": "2026-12-22 22:17:49",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nFor each option, consider what you would need to hear for it to be true, and check whether you actually heard it. Answer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/prompt_P3": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06567192077636719,
+  "wall_min": 4.555714333057404,
+  "peak_mem_GB": 17.133590528,
+  "mean_tokens": 451.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "P3"
+  },
+  "finished": "2026-12-22 22:22:22",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nRespond with only the letter of the correct option.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/vti_enc_a05_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06592193990945816,
+  "wall_min": 4.657020970185598,
+  "peak_mem_GB": 17.135058432,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9987418218419728,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.5,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 22:29:45",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/vti_enc_a02_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06604394316673279,
+  "wall_min": 4.584389034907023,
+  "peak_mem_GB": 17.135222272,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9994967287367891,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.2,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 22:34:20",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/vti_enc_a10_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06597183644771576,
+  "wall_min": 4.580661578973134,
+  "peak_mem_GB": 17.135222272,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9635128334172118,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 1.0,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 22:38:55",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/vti_enc_a05_p050": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.0660189539194107,
+  "wall_min": 4.58330058256785,
+  "peak_mem_GB": 17.135222272,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9994967287367891,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.5,
+    "p": 0.5
+   }
+  },
+  "finished": "2026-12-22 22:43:30",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/vti_proj_a05_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06580355018377304,
+  "wall_min": 4.569714224338531,
+  "peak_mem_GB": 17.135074816,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "proj",
+    "alpha": 0.5,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 22:48:04",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/vti_proj_a02_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06578490138053894,
+  "wall_min": 4.573694368203481,
+  "peak_mem_GB": 17.135074816,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "proj",
+    "alpha": 0.2,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-22 22:52:38",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "voxtral/B_eager": {
+  "rows": 3974,
+  "attn": "eager",
+  "mean_forward_sec": 0.064912810921669,
+  "wall_min": 5.405075617631277,
+  "peak_mem_GB": 11.055645696,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "eager",
+   "capture": true
+  },
+  "finished": "2026-12-22 22:58:18",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/G_eager": {
+  "rows": 1000,
+  "attn": "eager",
+  "mean_forward_sec": 0.06178417056798935,
+  "wall_min": 1.368424165248871,
+  "peak_mem_GB": 10.71300608,
+  "mean_tokens": 408.75,
+  "mean_audio_tokens": 399.75,
+  "first_token_letter_rate": 0.0,
+  "spec": {
+   "seg": "G",
+   "attn": "eager",
+   "capture": true,
+   "r0_only": true
+  },
+  "finished": "2026-12-22 22:59:40",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Describe the audio.[/INST]"
+ },
+ "voxtral/mata_main": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.05723017454147339,
+  "wall_min": 4.620085044701894,
+  "peak_mem_GB": 9.954945024,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 23:05:29",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/mata_sil": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.05713196098804474,
+  "wall_min": 4.56589720249176,
+  "peak_mem_GB": 9.954945024,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.9994967287367891,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "prop"
+   },
+   "wav": "silence"
+  },
+  "finished": "2026-12-22 23:10:03",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/mata_a005": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.057145558297634125,
+  "wall_min": 4.576534640789032,
+  "peak_mem_GB": 9.954945024,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.05,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 23:14:38",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/mata_a02": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.057140469551086426,
+  "wall_min": 4.513488638401031,
+  "peak_mem_GB": 9.954945024,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.2,
+    "layers": "prop"
+   }
+  },
+  "finished": "2026-12-22 23:19:09",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/mata_lit": {
+  "rows": 3974,
+  "attn": "mata",
+  "mean_forward_sec": 0.05719557777047157,
+  "wall_min": 4.578213969866435,
+  "peak_mem_GB": 9.954945024,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "attn": "mata",
+   "mata": {
+    "alpha": 0.1,
+    "layers": "lit"
+   }
+  },
+  "finished": "2026-12-22 23:23:43",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/blur_S": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04355794936418533,
+  "wall_min": 4.061135427157084,
+  "peak_mem_GB": 9.635613696,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.9992450931051837,
+  "spec": {
+   "seg": "B",
+   "wav": "blur_S"
+  },
+  "finished": "2026-12-22 23:27:55",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/blur_8": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04348219186067581,
+  "wall_min": 3.6929688731829327,
+  "peak_mem_GB": 9.635613696,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.9997483643683945,
+  "spec": {
+   "seg": "B",
+   "wav": "blur",
+   "W": 8
+  },
+  "finished": "2026-12-22 23:31:37",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/blur_30": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04345574975013733,
+  "wall_min": 3.898677198092143,
+  "peak_mem_GB": 9.635613696,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.9992450931051837,
+  "spec": {
+   "seg": "B",
+   "wav": "blur",
+   "W": 30
+  },
+  "finished": "2026-12-22 23:35:30",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/crop_XC_rel": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06943175196647644,
+  "wall_min": 6.128227881590525,
+  "peak_mem_GB": 9.744779776,
+  "mean_tokens": 858.9675390035229,
+  "mean_audio_tokens": 775.1950176144942,
+  "first_token_letter_rate": 0.9984901862103673,
+  "spec": {
+   "seg": "XC",
+   "crop": "rel"
+  },
+  "finished": "2026-12-22 23:41:38",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\n[BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/crop_C_rel": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04181911051273346,
+  "wall_min": 3.238696793715159,
+  "peak_mem_GB": 9.537569792,
+  "mean_tokens": 443.34071464519377,
+  "mean_audio_tokens": 375.0,
+  "first_token_letter_rate": 0.9997483643683945,
+  "spec": {
+   "seg": "C",
+   "crop": "rel"
+  },
+  "finished": "2026-12-22 23:44:52",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/crop_C_rand": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04182334989309311,
+  "wall_min": 3.242014451821645,
+  "peak_mem_GB": 9.537569792,
+  "mean_tokens": 443.34071464519377,
+  "mean_audio_tokens": 375.0,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "C",
+   "crop": "rand"
+  },
+  "finished": "2026-12-22 23:48:07",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/sink_neutralize": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04365352913737297,
+  "wall_min": 3.5469595829645795,
+  "peak_mem_GB": 9.635613696,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "sink": true
+  },
+  "finished": "2026-12-22 23:51:40",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/prompt_elim": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.046585503965616226,
+  "wall_min": 3.744255288441976,
+  "peak_mem_GB": 9.64005376,
+  "mean_tokens": 488.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.7083543029693005,
+  "spec": {
+   "seg": "B",
+   "prompt": "elim"
+  },
+  "finished": "2026-12-22 23:55:24",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nCompare each option with the audio evidence and eliminate the options that are not supported by what you hear. Answer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/prompt_acoustic": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.046463605016469955,
+  "wall_min": 3.7362781802813214,
+  "peak_mem_GB": 9.639779328,
+  "mean_tokens": 487.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.9972320080523402,
+  "spec": {
+   "seg": "B",
+   "prompt": "acoustic"
+  },
+  "finished": "2026-12-22 23:59:09",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nFocus on acoustic cues such as timbre, rhythm, pitch, intensity, repetition and source identity. Answer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/prompt_counterfactual": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.046845950186252594,
+  "wall_min": 3.7591552257537844,
+  "peak_mem_GB": 9.64142592,
+  "mean_tokens": 493.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.9235027679919476,
+  "spec": {
+   "seg": "B",
+   "prompt": "counterfactual"
+  },
+  "finished": "2026-12-23 00:02:54",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nFor each option, consider what you would need to hear for it to be true, and check whether you actually heard it. Answer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/prompt_P3": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04343409091234207,
+  "wall_min": 3.481425134340922,
+  "peak_mem_GB": 9.634290688,
+  "mean_tokens": 467.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "prompt": "P3"
+  },
+  "finished": "2026-12-23 00:06:23",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nRespond with only the letter of the correct option.[/INST]"
+ },
+ "voxtral/vti_enc_a05_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04383857175707817,
+  "wall_min": 3.593304665883382,
+  "peak_mem_GB": 9.635777536,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.5,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-23 00:11:55",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/vti_enc_a02_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04372754693031311,
+  "wall_min": 3.5012818137804667,
+  "peak_mem_GB": 9.635941376,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.2,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-23 00:15:25",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/vti_enc_a10_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.0437292642891407,
+  "wall_min": 3.5067750573158265,
+  "peak_mem_GB": 9.635941376,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.9977352793155511,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 1.0,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-23 00:18:56",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/vti_enc_a05_p050": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.043721459805965424,
+  "wall_min": 3.5057918866475424,
+  "peak_mem_GB": 9.635941376,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.5,
+    "p": 0.5
+   }
+  },
+  "finished": "2026-12-23 00:22:26",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/vti_proj_a05_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04351359233260155,
+  "wall_min": 3.4849859277407327,
+  "peak_mem_GB": 9.635789824,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "proj",
+    "alpha": 0.5,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-23 00:25:55",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/vti_proj_a02_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.04350984841585159,
+  "wall_min": 3.487952160835266,
+  "peak_mem_GB": 9.635789824,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "proj",
+    "alpha": 0.2,
+    "p": 0.75
+   }
+  },
+  "finished": "2026-12-23 00:29:24",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "omni3b/sink_enc_last": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03587980940937996,
+  "wall_min": 4.750151371955871,
+  "peak_mem_GB": 9.789097984,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "sink_enc": "last",
+   "posthoc": true
+  },
+  "finished": "2026-12-23 00:34:33",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/sink_enc_all": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03999461978673935,
+  "wall_min": 4.986615725358328,
+  "peak_mem_GB": 9.789097984,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "sink_enc": "all",
+   "posthoc": true
+  },
+  "finished": "2026-12-23 00:39:32",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "omni3b/vti_enc_a01_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.03539746627211571,
+  "wall_min": 4.670979758103688,
+  "peak_mem_GB": 9.789261824,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.1,
+    "p": 0.75
+   },
+   "posthoc": true
+  },
+  "finished": "2026-12-23 00:44:13",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/sink_enc_last": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06612913310527802,
+  "wall_min": 4.673690835634868,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "sink_enc": "last",
+   "posthoc": true
+  },
+  "finished": "2026-12-23 00:49:03",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/sink_enc_all": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.06985404342412949,
+  "wall_min": 4.840435405572255,
+  "peak_mem_GB": 17.134894592,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "sink_enc": "all",
+   "posthoc": true
+  },
+  "finished": "2026-12-23 00:53:53",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "q2a_instruct/vti_enc_a01_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.065993532538414,
+  "wall_min": 4.582564806938171,
+  "peak_mem_GB": 17.135058432,
+  "mean_tokens": 453.44640161046806,
+  "mean_audio_tokens": 362.5128334172119,
+  "first_token_letter_rate": 0.9994967287367891,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.1,
+    "p": 0.75
+   },
+   "posthoc": true
+  },
+  "finished": "2026-12-23 00:58:28",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nAudio 1: <|audio_bos|><|audio_eos|>\nBased on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "voxtral/sink_enc_last": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.044308099895715714,
+  "wall_min": 3.689547046025594,
+  "peak_mem_GB": 9.636617216,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "sink_enc": "last",
+   "posthoc": true
+  },
+  "finished": "2026-12-23 01:02:18",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/sink_enc_all": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.048318468034267426,
+  "wall_min": 3.860845669110616,
+  "peak_mem_GB": 9.635613696,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 0.9997483643683945,
+  "spec": {
+   "seg": "B",
+   "sink_enc": "all",
+   "posthoc": true
+  },
+  "finished": "2026-12-23 01:06:09",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
+ },
+ "voxtral/vti_enc_a01_p075": {
+  "rows": 3974,
+  "attn": "sdpa",
+  "mean_forward_sec": 0.043704405426979065,
+  "wall_min": 3.5595311721165976,
+  "peak_mem_GB": 9.635777536,
+  "mean_tokens": 468.53573225968796,
+  "mean_audio_tokens": 400.1950176144942,
+  "first_token_letter_rate": 1.0,
+  "spec": {
+   "seg": "B",
+   "vti": {
+    "site": "enc",
+    "alpha": 0.1,
+    "p": 0.75
+   },
+   "posthoc": true
+  },
+  "finished": "2026-12-23 01:09:43",
+  "example_text_row0": "<s>[INST][BEGIN_AUDIO]Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.[/INST]"
  }
 }
