@@ -30,14 +30,15 @@ def main(tag):
         rr = np.flatnonzero(item == i); same_wrong = (pB[rr] == pS[rr]) & (pB[rr] != g[rr]); sw_r0[i] = same_wrong[rot[rr] == 0][0]; sw_stable[i] = same_wrong.all()
     out = {"tag": tag, "rows": R, "B": {"acc_item": piB.mean() * 100, "acc_item_debiased": piBd.mean() * 100, "acc_sw_r0": piB[sw_r0].mean() * 100, "acc_sw_stable": piB[sw_stable].mean() * 100, "n_sw_r0": int(sw_r0.sum()), "n_sw_stable": int(sw_stable.sum())},
            "B_S_acc_item": per_item_mean((pS == g).astype(float), item).mean() * 100, "prior": prior[:4].round(4).tolist(), "variants": {}, "comparisons": {}}
-    def evaluate(name, Z, base_pi=piB, base_pi_d=piBd, extra=None, base_name="B", cost=None):
+    def evaluate(name, Z, base_pi=piB, base_pi_d=piBd, extra=None, base_name="B", cost=None, base_p=None):
+        base_p = pB if base_p is None else base_p; okBase = (base_p == g).astype(float)
         p = pred(Z); ok = (p == g).astype(float); pi = per_item_mean(ok, item); pd_ = pred(debias(Z)); pid = per_item_mean((pd_ == g).astype(float), item)
         d, lo, hi = cluster_bootstrap_diff(base_pi, pi, clus_i, n_boot=NB, seed=CFG["seeds"]["bootstrap"]); p_ = cluster_signflip_p(base_pi, pi, clus_i, n_perm=NP, seed=CFG["seeds"]["randomisation"])[0]
         dd, dlo, dhi = cluster_bootstrap_diff(base_pi_d, pid, clus_i, n_boot=NB, seed=CFG["seeds"]["bootstrap"])
         sw_d, sw_lo, sw_hi = cluster_bootstrap_diff(base_pi[sw_r0], pi[sw_r0], clus_i[sw_r0], n_boot=NB); st_d, st_lo, st_hi = cluster_bootstrap_diff(base_pi[sw_stable], pi[sw_stable], clus_i[sw_stable], n_boot=NB)
-        chg = p != pB; rec = {"acc_item": pi.mean() * 100, "delta_vs_B": d * 100, "ci95": [lo * 100, hi * 100], "p_signflip": p_, "acc_item_debiased": pid.mean() * 100, "delta_debiased": dd * 100, "ci95_debiased": [dlo * 100, dhi * 100],
+        chg = p != base_p; rec = {"acc_item": pi.mean() * 100, "delta_vs_B": d * 100, "ci95": [lo * 100, hi * 100], "p_signflip": p_, "acc_item_debiased": pid.mean() * 100, "delta_debiased": dd * 100, "ci95_debiased": [dlo * 100, dhi * 100],
                               "acc_sw_r0": pi[sw_r0].mean() * 100, "delta_sw_r0": sw_d * 100, "ci95_sw_r0": [sw_lo * 100, sw_hi * 100], "acc_sw_stable": pi[sw_stable].mean() * 100, "delta_sw_stable": st_d * 100, "ci95_sw_stable": [st_lo * 100, st_hi * 100],
-                              "acc_r0": ok[rot == 0].mean() * 100, "changed_rows": int(chg.sum()), "wrong_to_right": int((chg & (ok == 1)).sum()), "right_to_wrong": int((chg & (okB == 1)).sum()), "by_task": {t: pi[task_i == t].mean() * 100 for t in ["sound", "music", "speech"]},
+                              "acc_r0": ok[rot == 0].mean() * 100, "changed_rows": int(chg.sum()), "wrong_to_right": int((chg & (ok == 1)).sum()), "right_to_wrong": int((chg & (okBase == 1)).sum()), "by_task": {t: pi[task_i == t].mean() * 100 for t in ["sound", "music", "speech"]},
                               "letter_marginal_K4": (np.bincount(p[K == 4], minlength=4)[:4] / (K == 4).sum()).round(4).tolist(), "base": base_name}
         if cost: rec["cost"] = cost
         if extra: rec.update(extra)
@@ -56,7 +57,7 @@ def main(tag):
         if z is not None: evaluate(v, z["LOG"].astype(float), cost=mk_cost(v, note="1 forward, eager attention"))
     z = load_var("mata_sil")
     if z is not None:
-        piS = per_item_mean((pS == g).astype(float), item); evaluate("mata_sil", z["LOG"].astype(float), base_pi=piS, base_pi_d=per_item_mean((pred(debias(zS)) == g).astype(float), item), base_name="B_S", cost=mk_cost("mata_sil", note="silence input + MATA main; compare with B_S"))
+        piS = per_item_mean((pS == g).astype(float), item); evaluate("mata_sil", z["LOG"].astype(float), base_pi=piS, base_pi_d=per_item_mean((pred(debias(zS)) == g).astype(float), item), base_name="B_S", cost=mk_cost("mata_sil", note="silence input + MATA main; compare with B_S"), base_p=pS)
     # ---- AAD (offline)
     lB = ls(zB); lS = ls(zS)
     for a in [0.5, 1.0]: evaluate(f"aad_a{a}".replace(".", ""), np.where(np.isfinite(lB), (1 + a) * lB - a * lS, -np.inf), cost={"forwards": 2, "audio_segments": 2, "note": "offline from B and B_S (TFO-03); blank = zero waveform"})
