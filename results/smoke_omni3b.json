@@ -6,16 +6,25 @@
   6,
   7,
   8,
+  10,
+  11,
   12,
+  14,
   15,
+  15,
+  16,
   19,
+  22,
+  21,
   25,
+  27,
+  30,
   35,
+  37,
   42,
   50,
   68,
-  80,
-  91
+  80
  ],
  "question_token_length": {
   "min": 4,
@@ -24,15 +33,15 @@
   "p90": 21.0,
   "max": 48
  },
- "neutral_pick_abs_diff_mean": 0.955,
+ "neutral_pick_abs_diff_mean": 0.356,
  "model_max_length": 32768,
  "examples": [
   {
    "item": 0,
    "dur": 10.0,
    "question_tokens": 14,
-   "neutral": "Listen carefully to the following audio clip and pay attention to everything you hear.",
-   "neutral_tokens": 15,
+   "neutral": "Listen carefully to the following audio clip from its beginning to its end.",
+   "neutral_tokens": 14,
    "conds": {
     "B": {
      "n_tokens": 322,
@@ -64,7 +73,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.4759,
+     "seconds": 0.4885,
      "letter_logits": [
       23.5,
       18.625,
@@ -102,7 +111,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0288,
+     "seconds": 0.0284,
      "letter_logits": [
       23.625,
       18.625,
@@ -140,7 +149,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0302,
+     "seconds": 0.0299,
      "letter_logits": [
       23.25,
       19.0,
@@ -178,7 +187,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0289,
+     "seconds": 0.0286,
      "letter_logits": [
       23.5,
       18.75,
@@ -187,7 +196,7 @@
      ]
     },
     "FN": {
-     "n_tokens": 337,
+     "n_tokens": 336,
      "n_audio_tokens": 250,
      "n_audio_segments": 1,
      "input_features_shape": [
@@ -201,7 +210,7 @@
      "runs": [
       [
        "text",
-       30
+       29
       ],
       [
        "AUDIO",
@@ -212,16 +221,16 @@
        57
       ]
      ],
-     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nListen carefully to the following audio clip and pay attention to everything you hear.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nListen carefully to the following audio clip from its beginning to its end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.029,
+     "seconds": 0.0288,
      "letter_logits": [
       23.5,
       18.75,
-      18.625,
-      19.125
+      18.75,
+      19.0
      ]
     },
     "B_S": {
@@ -254,7 +263,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0289,
+     "seconds": 0.0285,
      "letter_logits": [
       20.75,
       20.625,
@@ -292,7 +301,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0292,
+     "seconds": 0.0288,
      "letter_logits": [
       21.0,
       21.0,
@@ -330,7 +339,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0291,
+     "seconds": 0.0286,
      "letter_logits": [
       20.875,
       20.625,
@@ -376,7 +385,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0408,
+     "seconds": 0.0412,
      "letter_logits": [
       23.625,
       18.25,
@@ -422,7 +431,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0394,
+     "seconds": 0.0396,
      "letter_logits": [
       23.375,
       18.625,
@@ -431,7 +440,7 @@
      ]
     },
     "LN": {
-     "n_tokens": 589,
+     "n_tokens": 588,
      "n_audio_tokens": 500,
      "n_audio_segments": 2,
      "input_features_shape": [
@@ -453,7 +462,7 @@
       ],
       [
        "text",
-       17
+       16
       ],
       [
        "AUDIO",
@@ -464,14 +473,14 @@
        57
       ]
      ],
-     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip and pay attention to everything you hear.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip from its beginning to its end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0398,
+     "seconds": 0.0392,
      "letter_logits": [
       23.75,
-      18.5,
+      18.375,
       18.625,
       19.0
      ]
@@ -514,7 +523,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.04,
+     "seconds": 0.039,
      "letter_logits": [
       22.875,
       18.75,
@@ -560,7 +569,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0396,
+     "seconds": 0.0394,
      "letter_logits": [
       22.375,
       19.25,
@@ -569,7 +578,7 @@
      ]
     },
     "XNSQO": {
-     "n_tokens": 589,
+     "n_tokens": 588,
      "n_audio_tokens": 500,
      "n_audio_segments": 2,
      "input_features_shape": [
@@ -591,7 +600,7 @@
       ],
       [
        "text",
-       17
+       16
       ],
       [
        "AUDIO",
@@ -602,15 +611,15 @@
        57
       ]
      ],
-     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip and pay attention to everything you hear.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
+     "text_decoded": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Listen carefully to the following audio clip from its beginning to its end.\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n",
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0399,
+     "seconds": 0.0392,
      "letter_logits": [
       23.25,
       18.75,
-      18.5,
+      18.625,
       19.375
      ]
     }
@@ -653,7 +662,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0293,
+     "seconds": 0.029,
      "letter_logits": [
       21.625,
       21.0,
@@ -691,7 +700,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.029,
+     "seconds": 0.0288,
      "letter_logits": [
       20.5,
       21.125,
@@ -729,7 +738,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0295,
+     "seconds": 0.0291,
      "letter_logits": [
       21.25,
       20.875,
@@ -767,7 +776,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0291,
+     "seconds": 0.0292,
      "letter_logits": [
       21.625,
       20.75,
@@ -805,7 +814,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0295,
+     "seconds": 0.029,
      "letter_logits": [
       22.25,
       20.375,
@@ -843,7 +852,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0291,
+     "seconds": 0.0289,
      "letter_logits": [
       19.25,
       21.125,
@@ -881,7 +890,7 @@
      "pred": "C",
      "top1_is_letter": true,
      "top1_token": "C",
-     "seconds": 0.0293,
+     "seconds": 0.029,
      "letter_logits": [
       19.25,
       21.0,
@@ -919,7 +928,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.029,
+     "seconds": 0.0288,
      "letter_logits": [
       19.375,
       21.0,
@@ -965,7 +974,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0397,
+     "seconds": 0.0395,
      "letter_logits": [
       19.875,
       21.25,
@@ -1011,7 +1020,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0396,
+     "seconds": 0.0392,
      "letter_logits": [
       21.375,
       21.0,
@@ -1057,7 +1066,7 @@
      "pred": "B",
      "top1_is_letter": true,
      "top1_token": "B",
-     "seconds": 0.0397,
+     "seconds": 0.0393,
      "letter_logits": [
       21.125,
       21.25,
@@ -1103,7 +1112,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0395,
+     "seconds": 0.0398,
      "letter_logits": [
       21.0,
       20.5,
@@ -1149,7 +1158,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0394,
+     "seconds": 0.0391,
      "letter_logits": [
       21.125,
       20.375,
@@ -1195,7 +1204,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0395,
+     "seconds": 0.0392,
      "letter_logits": [
       21.5,
       20.75,
@@ -1242,7 +1251,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0287,
+     "seconds": 0.0285,
      "letter_logits": [
       21.25,
       19.875,
@@ -1318,7 +1327,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0292,
+     "seconds": 0.0291,
      "letter_logits": [
       21.375,
       19.125,
@@ -1356,7 +1365,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0289,
+     "seconds": 0.0291,
      "letter_logits": [
       21.375,
       19.5,
@@ -1394,7 +1403,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0291,
+     "seconds": 0.0287,
      "letter_logits": [
       21.125,
       19.75,
@@ -1432,7 +1441,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0287,
+     "seconds": 0.0289,
      "letter_logits": [
       22.5,
       18.25,
@@ -1470,7 +1479,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0291,
+     "seconds": 0.0288,
      "letter_logits": [
       22.125,
       18.0,
@@ -1508,7 +1517,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0292,
+     "seconds": 0.0289,
      "letter_logits": [
       22.5,
       18.0,
@@ -1554,7 +1563,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0394,
+     "seconds": 0.0392,
      "letter_logits": [
       21.375,
       19.125,
@@ -1600,7 +1609,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0395,
+     "seconds": 0.0392,
      "letter_logits": [
       21.375,
       19.0,
@@ -1646,7 +1655,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0398,
+     "seconds": 0.039,
      "letter_logits": [
       21.375,
       19.0,
@@ -1692,7 +1701,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0395,
+     "seconds": 0.039,
      "letter_logits": [
       21.5,
       18.875,
@@ -1738,7 +1747,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0398,
+     "seconds": 0.0391,
      "letter_logits": [
       21.0,
       18.375,
@@ -1784,7 +1793,7 @@
      "pred": "A",
      "top1_is_letter": true,
      "top1_token": "A",
-     "seconds": 0.0395,
+     "seconds": 0.0391,
      "letter_logits": [
       21.75,
       18.875,

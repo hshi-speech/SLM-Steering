@@ -1,0 +1,16 @@
+{
+ "omni3b/B": {
+  "status": "done",
+  "rows": 3974,
+  "mean_forward_sec": 0.035281307995319366,
+  "wall_min": 4.391232760747274,
+  "peak_mem_GB": 9.788482048,
+  "mean_tokens": 448.0422747861097,
+  "mean_audio_tokens": 363.10870659285354,
+  "first_token_letter_rate": 1.0,
+  "code_version": "8042a83",
+  "attn": "sdpa",
+  "finished": "2026-12-22 11:49:50",
+  "example_text_row0": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n<|audio_bos|><|audio_eos|>Based on the given audio, identify the source of the speaking voice.\nPlease choose the answer from the following options:\nA. Man\nB. Woman\nC. Child\nD. Robot\nAnswer with the option's letter from the given choices directly.<|im_end|>\n<|im_start|>assistant\n"
+ }
+}
