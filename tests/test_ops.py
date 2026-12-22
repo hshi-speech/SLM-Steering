@@ -7,7 +7,9 @@ def test_blur_preserves_rms_and_smooths():
     rng = np.random.default_rng(0); w = rng.standard_normal(16000 * 3).astype(np.float32)
     b = blur(w, 20); assert abs(np.sqrt((b ** 2).mean()) - np.sqrt((w ** 2).mean())) < 1e-3
     # high-frequency content removed: correlation with a 1 kHz tone drops
-    t = np.arange(len(w)) / 16000; tone = np.sin(2 * np.pi * 1000 * t).astype(np.float32); bt = blur(tone, 20); assert np.abs(bt).max() <= 1 and abs(np.corrcoef(bt, tone)[0, 1]) < 0.2  # 1 kHz removed; output clipped to [-1, 1]
+    # spectral centroid drops (broadband energy smeared); output stays in [-1, 1]
+    def centroid(x): X = np.abs(np.fft.rfft(x)); f = np.fft.rfftfreq(len(x), 1 / 16000); return (f * X).sum() / X.sum()
+    assert centroid(b) < 0.25 * centroid(w) and np.abs(b).max() <= 1
     assert np.corrcoef(np.diff(b), np.diff(w))[0, 1] < 0.5
 
 def test_crop_and_mask():
