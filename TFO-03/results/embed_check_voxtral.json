@@ -1,0 +1,19 @@
+{
+ "tag": "voxtral",
+ "rows": 3974,
+ "check_rows": 40,
+ "path_reproduces_native_B": {
+  "max_abs_logit_diff": 0.0,
+  "argmax_agree_rate": 1.0
+ },
+ "dup_vs_single_embeddings": {
+  "rel_fro_mean": 0.03242015838623047,
+  "rel_fro_max": 0.03972744196653366,
+  "min_cos": 0.7466988563537598
+ },
+ "B_dup_argmax_agree_with_B_check_rows": 1.0,
+ "peak_mem_GB": 9.996432384,
+ "mean_forward_sec": 0.024305706843733788,
+ "code_version": "9fef426",
+ "B_dup_argmax_agree_with_B_all_rows": 0.9743331655762456
+}

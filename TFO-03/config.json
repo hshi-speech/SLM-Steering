@@ -1,0 +1,290 @@
+{
+  "name": "TFO-03",
+  "title": "Knowing What to Listen For: does seeing the question before (re)hearing the audio extract more useful acoustic evidence?",
+  "preregistered": "2026-12-22",
+  "data": {
+    "parquet": "/home/zixiongsu/steering/data/mmau/test_mini.parquet",
+    "parquet_md5": "c352e8370ab522cf8813307bda777dde",
+    "n_items": 1000,
+    "items": "../TFO-01/results/items.json",
+    "pairing": "../TFO-01/results/pairing_<tag>.json (same-domain, duration-matched mismatch donors, seed 0)",
+    "perm_cache": "../TFO-01/cache/perm_<tag>.pt (native letter logits for audio X / silence S / mismatch M, all K cyclic rotations)",
+    "prompt": "P0",
+    "rows_per_model": 3974,
+    "K_histogram": {
+      "4": 948,
+      "2": 27,
+      "5": 24,
+      "8": 1
+    }
+  },
+  "models_run_order": [
+    "omni3b",
+    "q2a_instruct",
+    "voxtral"
+  ],
+  "models": {
+    "omni3b": {
+      "hf": "Qwen/Qwen2.5-Omni-3B",
+      "family": "qwenomni",
+      "L": 36,
+      "expected_native_item_acc": 73.79
+    },
+    "q2a_instruct": {
+      "hf": "Qwen/Qwen2-Audio-7B-Instruct",
+      "family": "qwen2audio",
+      "L": 32,
+      "expected_native_item_acc": 65.16
+    },
+    "voxtral": {
+      "hf": "mistralai/Voxtral-Mini-3B-2507",
+      "family": "voxtral",
+      "L": 30,
+      "expected_native_item_acc": 60.05
+    }
+  },
+  "readout": "native letter logits (A..H, no space prefix) at the last prompt token, argmax over the K valid letters; identical to TFO-01/02",
+  "segments": {
+    "X": "real audio of the item",
+    "S": "all-zero waveform of the same length",
+    "M": "same-domain duration-matched mismatched clip (TFO-01 donor)",
+    "Q": "the question text only",
+    "O": "P0 option block + answer instruction: 'Please choose the answer from the following options:\\n{A. ..}\\nAnswer with the option's letter from the given choices directly.'",
+    "N": "neutral listening instruction unrelated to the item, chosen from a fixed bank as the sentence whose token length (model tokenizer) is closest to Q; contains no answer, option or prediction",
+    "rendering": "B = X + 'Q\\nO' reproduces the TFO-01 P0 prompt byte-for-byte for every model. Text segments end with '\\n' when another segment follows. Audio segments use each model's native single-audio wrapper: Qwen2-Audio 'Audio 1: <|audio_bos|><|AUDIO|><|audio_eos|>\\n' (the same label for every occurrence, so a repeat is not announced as a new clip), Omni '<|audio_bos|><|AUDIO|><|audio_eos|>', Voxtral '[BEGIN_AUDIO][AUDIO]*' via the processor chat template. Every audio segment is an independent encoder input over the same waveform; no waveform concatenation, no reuse of contextualised decoder states."
+  },
+  "conditions": {
+    "B": {
+      "segments": [
+        "X",
+        "Q",
+        "O"
+      ],
+      "stage": "P1",
+      "role": "native baseline (= TFO-01 audio)"
+    },
+    "F": {
+      "segments": [
+        "Q",
+        "X",
+        "O"
+      ],
+      "stage": "P1",
+      "role": "question once, before the audio"
+    },
+    "FQ": {
+      "segments": [
+        "Q",
+        "X",
+        "Q",
+        "O"
+      ],
+      "stage": "P1",
+      "role": "question first, original question kept"
+    },
+    "RQ": {
+      "segments": [
+        "X",
+        "Q",
+        "Q",
+        "O"
+      ],
+      "stage": "P1",
+      "role": "same text budget as FQ, both questions after the audio"
+    },
+    "FN": {
+      "segments": [
+        "N",
+        "X",
+        "Q",
+        "O"
+      ],
+      "stage": "P1",
+      "role": "prefix / position control with a neutral instruction"
+    },
+    "B_S": {
+      "segments": [
+        "S",
+        "Q",
+        "O"
+      ],
+      "stage": "P1",
+      "role": "silence version of B"
+    },
+    "FQ_S": {
+      "segments": [
+        "Q",
+        "S",
+        "Q",
+        "O"
+      ],
+      "stage": "P1",
+      "role": "silence version of FQ"
+    },
+    "RQ_S": {
+      "segments": [
+        "S",
+        "Q",
+        "Q",
+        "O"
+      ],
+      "stage": "P1",
+      "role": "silence version of RQ"
+    },
+    "L": {
+      "segments": [
+        "X",
+        "Q",
+        "X",
+        "Q",
+        "O"
+      ],
+      "stage": "P2",
+      "role": "re-listen after seeing the question (main method)"
+    },
+    "RR": {
+      "segments": [
+        "X",
+        "X",
+        "Q",
+        "Q",
+        "O"
+      ],
+      "stage": "P2",
+      "role": "same audio and text counts, question only after both audios"
+    },
+    "LN": {
+      "segments": [
+        "X",
+        "N",
+        "X",
+        "Q",
+        "O"
+      ],
+      "stage": "P2",
+      "role": "repeat audio, neutral text between"
+    },
+    "LS": {
+      "segments": [
+        "X",
+        "Q",
+        "S",
+        "Q",
+        "O"
+      ],
+      "stage": "P2",
+      "role": "second segment is silence"
+    },
+    "LM": {
+      "segments": [
+        "X",
+        "Q",
+        "M",
+        "Q",
+        "O"
+      ],
+      "stage": "P2",
+      "role": "second segment is the mismatched clip"
+    },
+    "XNSQO": {
+      "segments": [
+        "X",
+        "N",
+        "S",
+        "Q",
+        "O"
+      ],
+      "stage": "P2",
+      "role": "optional: neutral text + silence second segment (interaction of question and second real audio)"
+    },
+    "B_dup": {
+      "segments": [
+        "X",
+        "Q",
+        "O"
+      ],
+      "stage": "ctrl",
+      "role": "numeric control (embedding insertion, independently marked): B prompt answered from the audio embeddings the encoder produces for the two-segment batch used by L/RR/LN/LS/LM/XNSQO; bounds the effect of the batch-dependent bf16 difference on accuracy"
+    }
+  },
+  "main_comparisons": {
+    "P1": [
+      "FQ-B",
+      "FQ-RQ"
+    ],
+    "P1_secondary": [
+      "FQ-FN",
+      "F-B"
+    ],
+    "P2": [
+      "L-FQ",
+      "L-RR"
+    ],
+    "P2_secondary": [
+      "L-B",
+      "L-RQ",
+      "L-LN",
+      "L-LS",
+      "L-LM"
+    ],
+    "holm_family_per_model": [
+      "FQ-B",
+      "FQ-RQ",
+      "L-FQ",
+      "L-RR"
+    ]
+  },
+  "decision_rules": {
+    "keep_question_first": "FQ > B and FQ > RQ (CI excludes 0) and (FQ - FQ_S) > (B - B_S)",
+    "advance_relisten": "L > B, L > FQ and L > RR (CI excludes 0) and L > LS",
+    "if_only_FQ": "keep the single-audio question-first template",
+    "if_neither": "stop template search; report which link fails",
+    "all_results": "exploratory until validated on independent data"
+  },
+  "p0": {
+    "source": "TFO-01 caches offline",
+    "same_wrong_set": "per rotation: argmax(X) == argmax(S) == a != g",
+    "margin": "m(c) = z_c(g) - z_c(a) on native letter logits (equal to the log-softmax difference)",
+    "deltas": "dS = m(X) - m(S); dM = m(X) - m(M)",
+    "threshold_main": 0.1,
+    "threshold_sensitivity": [
+      0.0,
+      0.25
+    ],
+    "aggregation": "item-weighted (each item's same-wrong rows share weight 1); rows and distinct items reported; stable (same wrong content in all rotations under X and S) reported separately",
+    "controls": "all silence-wrong rows with the silence prediction as reference; gold log-odds vs the rest; debiased (fixed silence prior) and cross-rotation content aggregation",
+    "groups_fixed_before_P1_P2": [
+      "support_up",
+      "support_flat",
+      "support_down"
+    ],
+    "note": "P0 is diagnostic only; it does not select P1/P2 samples"
+  },
+  "aggregation": {
+    "primary": "per item: mean accuracy over its K rotations; then mean over items",
+    "also": [
+      "original order r=0",
+      "cross-rotation content soft average (sum of log-probs by option content; K forwards)"
+    ]
+  },
+  "stats": {
+    "bootstrap": "10000 paired cluster bootstrap over audio md5 (all items and rotations of a clip move together)",
+    "permutation": "10000 cluster sign-flip randomisation of paired per-item differences",
+    "holm": "4 main comparisons per model",
+    "rounding": "two decimals from unrounded values"
+  },
+  "debias_sensitivity": "fixed label-free prior = mean silence letter softmax over all TFO-01 rows (TFO-02 full_silenceprior), renormalised over each row's K valid letters; sensitivity analysis only",
+  "mechanism_probe": {
+    "sample": "120 items, seed 0, original order",
+    "what": "per-layer mean decoder state over the (first) audio span and the last prompt token under B / F / FN / L / RQ; centred cosine distance vs B; audio-tower output equality across prefixes"
+  },
+  "frozen": "no training, no probe/adapter/calibrator/router; no label used to choose items, templates, thresholds or whether to re-listen",
+  "seeds": {
+    "bootstrap": 0,
+    "permutation": 1,
+    "mechanism_sample": 0,
+    "pairing": 0
+  },
+  "no_fabrication": "every number in REPORT/SUMMARY is read from results/*.json; unrun conditions are marked 未运行",
+  "encoder_numeric_note": "All three encoders are deterministic, but the embeddings of a clip differ by a few % (relative Frobenius norm) between a one-segment and a two-segment input (bf16; present with eager and sdpa). Single-segment conditions share B's embeddings exactly; two-segment conditions share the two-segment embeddings. B_dup measures what this difference alone does to accuracy."
+}

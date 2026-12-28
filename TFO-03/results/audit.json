@@ -1,0 +1,379 @@
+{
+ "code_version": "9fef426",
+ "parquet_md5": "c352e8370ab522cf8813307bda777dde",
+ "parquet_md5_expected": "c352e8370ab522cf8813307bda777dde",
+ "models": {
+  "omni3b": {
+   "rows_aligned_with_TFO01_cache": true,
+   "rows": 3974,
+   "K_hist_rows": {
+    "4": 3792,
+    "2": 54,
+    "8": 8,
+    "5": 120
+   },
+   "acc": {
+    "audio": {
+     "per_item_mean": 73.79,
+     "original_order_r0": 73.6,
+     "content_soft_K_forwards": 75.4,
+     "row_mean": 73.42727730246604
+    },
+    "silence": {
+     "per_item_mean": 52.355,
+     "original_order_r0": 52.2,
+     "content_soft_K_forwards": 53.7,
+     "row_mean": 52.18922999496729
+    },
+    "mismatch": {
+     "per_item_mean": 50.175000000000004,
+     "original_order_r0": 50.6,
+     "content_soft_K_forwards": 50.9,
+     "row_mean": 50.075490689481626
+    }
+   },
+   "first_token_letter_rate": {
+    "audio": 1.0,
+    "silence": 1.0,
+    "mismatch": 1.0
+   },
+   "tokens": {
+    "audio": {
+     "mean_total": 448.0422747861097,
+     "mean_audio": 363.10870659285354,
+     "max_total": 948
+    },
+    "silence": {
+     "mean_total": 448.0422747861097,
+     "mean_audio": 363.10870659285354,
+     "max_total": 948
+    },
+    "mismatch": {
+     "mean_total": 448.68344237544034,
+     "mean_audio": 363.7498741821842,
+     "max_total": 890
+    }
+   },
+   "expected_native_item_acc": 73.79,
+   "native_matches_expected_2dp": true,
+   "debias_check": {
+    "silence_prior_all_rows": {
+     "prior": [
+      0.2555,
+      0.2432,
+      0.2537,
+      0.2447
+     ],
+     "acc": 73.72000000000001,
+     "delta_pp": -0.06999999999999229,
+     "ci95": [
+      -0.4476861167001943,
+      0.29208005148128563
+     ]
+    },
+    "silence_prior_K4_rows_only": {
+     "prior": [
+      0.254,
+      0.2425,
+      0.2572,
+      0.2463
+     ],
+     "acc": 73.695,
+     "delta_pp": -0.09500000000000064,
+     "ci95": [
+      -0.433916352802065,
+      0.24321149255119554
+     ],
+     "note": "prior estimated on K=4 rows, renormalised over each row's K letters"
+    },
+    "audio_prior_all_rows": {
+     "prior": [
+      0.2565,
+      0.2446,
+      0.2473,
+      0.2496
+     ],
+     "acc": 73.675,
+     "delta_pp": -0.11499999999999844,
+     "ci95": [
+      -0.4559122043479011,
+      0.22133664053284544
+     ]
+    },
+    "audio_prior_K4_rows_only": {
+     "prior": [
+      0.2551,
+      0.2434,
+      0.2501,
+      0.2513
+     ],
+     "acc": 73.63,
+     "delta_pp": -0.16000000000000458,
+     "ci95": [
+      -0.5289421157684698,
+      0.20182655017503318
+     ],
+     "note": "prior estimated on K=4 rows, renormalised over each row's K letters"
+    },
+    "TFO02_reported": {
+     "full_silenceprior_delta_pp": -0.06999999999999229,
+     "full_audioprior_delta_pp": -0.11499999999999844,
+     "n20_silenceprior_delta_pp": -0.11714285714285633,
+     "n20_audioprior_delta_pp": -0.15755102040816227
+    }
+   }
+  },
+  "q2a_instruct": {
+   "rows_aligned_with_TFO01_cache": true,
+   "rows": 3974,
+   "K_hist_rows": {
+    "4": 3792,
+    "2": 54,
+    "8": 8,
+    "5": 120
+   },
+   "acc": {
+    "audio": {
+     "per_item_mean": 65.1625,
+     "original_order_r0": 62.9,
+     "content_soft_K_forwards": 71.39999999999999,
+     "row_mean": 64.67035732259689
+    },
+    "silence": {
+     "per_item_mean": 42.655,
+     "original_order_r0": 35.8,
+     "content_soft_K_forwards": 48.8,
+     "row_mean": 42.4257674886764
+    },
+    "mismatch": {
+     "per_item_mean": 41.760000000000005,
+     "original_order_r0": 35.3,
+     "content_soft_K_forwards": 47.9,
+     "row_mean": 41.51987921489683
+    }
+   },
+   "first_token_letter_rate": {
+    "audio": 1.0,
+    "silence": 0.9989934574735783,
+    "mismatch": 0.9989934574735783
+   },
+   "tokens": {
+    "audio": {
+     "mean_total": 453.44640161046806,
+     "mean_audio": 362.5128334172119,
+     "max_total": 885
+    },
+    "silence": {
+     "mean_total": 453.44640161046806,
+     "mean_audio": 362.5128334172119,
+     "max_total": 885
+    },
+    "mismatch": {
+     "mean_total": 454.4494212380473,
+     "mean_audio": 363.51585304479113,
+     "max_total": 885
+    }
+   },
+   "expected_native_item_acc": 65.16,
+   "native_matches_expected_2dp": true,
+   "debias_check": {
+    "silence_prior_all_rows": {
+     "prior": [
+      0.0653,
+      0.16,
+      0.4138,
+      0.3612
+     ],
+     "acc": 67.3425,
+     "delta_pp": 2.179999999999993,
+     "ci95": [
+      1.437875751503008,
+      2.923306772908358
+     ]
+    },
+    "silence_prior_K4_rows_only": {
+     "prior": [
+      0.0647,
+      0.151,
+      0.4195,
+      0.3648
+     ],
+     "acc": 67.5625,
+     "delta_pp": 2.400000000000002,
+     "ci95": [
+      1.6565273875343758,
+      3.1650162601625884
+     ],
+     "note": "prior estimated on K=4 rows, renormalised over each row's K letters"
+    },
+    "audio_prior_all_rows": {
+     "prior": [
+      0.1257,
+      0.2129,
+      0.3501,
+      0.3101
+     ],
+     "acc": 66.3575,
+     "delta_pp": 1.1950000000000016,
+     "ci95": [
+      0.6560636182902717,
+      1.7437361758080485
+     ]
+    },
+    "audio_prior_K4_rows_only": {
+     "prior": [
+      0.1241,
+      0.209,
+      0.3541,
+      0.3127
+     ],
+     "acc": 66.5025,
+     "delta_pp": 1.3399999999999967,
+     "ci95": [
+      0.7742153679653565,
+      1.9223298059494676
+     ],
+     "note": "prior estimated on K=4 rows, renormalised over each row's K letters"
+    },
+    "TFO02_reported": {
+     "full_silenceprior_delta_pp": 2.179999999999993,
+     "full_audioprior_delta_pp": 1.1950000000000016,
+     "n20_silenceprior_delta_pp": 2.1406122448979596,
+     "n20_audioprior_delta_pp": 1.1990816326530627
+    }
+   }
+  },
+  "voxtral": {
+   "rows_aligned_with_TFO01_cache": true,
+   "rows": 3974,
+   "K_hist_rows": {
+    "4": 3792,
+    "2": 54,
+    "8": 8,
+    "5": 120
+   },
+   "acc": {
+    "audio": {
+     "per_item_mean": 60.045,
+     "original_order_r0": 63.7,
+     "content_soft_K_forwards": 62.7,
+     "row_mean": 59.9396074484147
+    },
+    "silence": {
+     "per_item_mean": 45.7075,
+     "original_order_r0": 47.699999999999996,
+     "content_soft_K_forwards": 49.5,
+     "row_mean": 45.495722194262704
+    },
+    "mismatch": {
+     "per_item_mean": 44.972500000000004,
+     "original_order_r0": 46.0,
+     "content_soft_K_forwards": 47.3,
+     "row_mean": 44.86663311524912
+    }
+   },
+   "first_token_letter_rate": {
+    "audio": 1.0,
+    "silence": 0.9992450931051837,
+    "mismatch": 0.9992450931051837
+   },
+   "tokens": {
+    "audio": {
+     "mean_total": 468.53573225968796,
+     "mean_audio": 400.1950176144942,
+     "max_total": 860
+    },
+    "silence": {
+     "mean_total": 468.53573225968796,
+     "mean_audio": 400.1950176144942,
+     "max_total": 860
+    },
+    "mismatch": {
+     "mean_total": 468.25264217413184,
+     "mean_audio": 399.9119275289381,
+     "max_total": 860
+    }
+   },
+   "expected_native_item_acc": 60.05,
+   "native_matches_expected_2dp": true,
+   "debias_check": {
+    "silence_prior_all_rows": {
+     "prior": [
+      0.2969,
+      0.2474,
+      0.2573,
+      0.1995
+     ],
+     "acc": 60.4625,
+     "delta_pp": 0.4174999999999929,
+     "ci95": [
+      -0.35131330685204243,
+      1.2011081947140143
+     ]
+    },
+    "silence_prior_K4_rows_only": {
+     "prior": [
+      0.2948,
+      0.2473,
+      0.2588,
+      0.1992
+     ],
+     "acc": 60.4625,
+     "delta_pp": 0.4174999999999929,
+     "ci95": [
+      -0.34778389780909275,
+      1.1954558206479264
+     ],
+     "note": "prior estimated on K=4 rows, renormalised over each row's K letters"
+    },
+    "audio_prior_all_rows": {
+     "prior": [
+      0.2766,
+      0.2436,
+      0.259,
+      0.2185
+     ],
+     "acc": 60.37250000000001,
+     "delta_pp": 0.3275000000000028,
+     "ci95": [
+      -0.31596290616616424,
+      0.9787219671200399
+     ]
+    },
+    "audio_prior_K4_rows_only": {
+     "prior": [
+      0.2744,
+      0.2452,
+      0.2614,
+      0.219
+     ],
+     "acc": 60.29249999999999,
+     "delta_pp": 0.2474999999999894,
+     "ci95": [
+      -0.3472345600676818,
+      0.8424753489279824
+     ],
+     "note": "prior estimated on K=4 rows, renormalised over each row's K letters"
+    },
+    "TFO02_reported": {
+     "full_silenceprior_delta_pp": 0.4174999999999929,
+     "full_audioprior_delta_pp": 0.3275000000000028,
+     "n20_silenceprior_delta_pp": 0.32127551020407896,
+     "n20_audioprior_delta_pp": 0.2733673469387723
+    }
+   }
+  }
+ },
+ "items": {
+  "n": 1000,
+  "K_hist": {
+   "4": 948,
+   "2": 27,
+   "8": 1,
+   "5": 24
+  },
+  "rows": 3974,
+  "unique_clips": 904
+ },
+ "debias_resolution": "TFO-02 对 Qwen2-Audio 报告的是两个不同的无标签先验：+2.18 pp 是用静音运行估计的先验（全集；50/100 题子集为 +2.18/+2.19），+1.20 pp 是用真实音频运行估计的先验（全集；20/100 题子集为 +1.20）。样本相同（1000 题 × 全部 K 个旋转）、聚合相同（逐题对旋转取均值再对题取均值）、代码路径相同；两表的标签都正确，差异来自先验的估计条件而非样本或聚合。本轮从缓存重新计算，两者均复现（见 models.<tag>.debias_check）。按 K 对齐（仅用 K=4 行估计先验、再按各行 K 个有效字母归一）得到 +2.40 / +1.34，结论不变。"
+}
