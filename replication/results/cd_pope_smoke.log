@@ -1,0 +1,5 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:01,  3.38it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:00,  3.51it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:00<00:00,  3.56it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:01<00:00,  3.71it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:01<00:00,  4.20it/s]
+/home/zixiongsu/steering/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[12/12] 24 recs 0.1min acc(audio, thr0)=0.583 yes-rate on distractors=0.750
+saved results/cd_pope_smoke.json 24 0.1 min

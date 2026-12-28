@@ -1,0 +1,29 @@
+== q2a_instruct_rot start Fri Dec 18 05:41:41 PM JST 2026
+== q2a_instruct_rot cache exit 0 Fri Dec 18 05:46:43 PM JST 2026
+== q2a_instruct_rot analyze exit 0 Fri Dec 18 05:46:46 PM JST 2026
+== r1aqa_rot start Fri Dec 18 05:46:46 PM JST 2026
+== r1aqa_rot cache exit 0 Fri Dec 18 05:51:24 PM JST 2026
+== r1aqa_rot analyze exit 0 Fri Dec 18 05:51:27 PM JST 2026
+== qwen25omni_rot start Fri Dec 18 05:51:27 PM JST 2026
+== qwen25omni_rot cache exit 0 Fri Dec 18 05:56:52 PM JST 2026
+== qwen25omni_rot analyze exit 0 Fri Dec 18 05:56:55 PM JST 2026
+== omni3b_rot start Fri Dec 18 05:56:55 PM JST 2026
+== omni3b_rot cache exit 0 Fri Dec 18 06:01:30 PM JST 2026
+== omni3b_rot analyze exit 0 Fri Dec 18 06:01:33 PM JST 2026
+== voxtral_rot start Fri Dec 18 06:01:33 PM JST 2026
+== voxtral_rot cache exit 0 Fri Dec 18 06:05:26 PM JST 2026
+== voxtral_rot analyze exit 0 Fri Dec 18 06:05:30 PM JST 2026
+== q2a_instruct_P1 start Fri Dec 18 06:05:30 PM JST 2026
+== q2a_instruct_P1 cache exit 0 Fri Dec 18 06:09:56 PM JST 2026
+== q2a_instruct_P1 analyze exit 0 Fri Dec 18 06:10:00 PM JST 2026
+== q2a_instruct_P2 start Fri Dec 18 06:10:00 PM JST 2026
+== q2a_instruct_P2 cache exit 0 Fri Dec 18 06:14:30 PM JST 2026
+== q2a_instruct_P2 analyze exit 0 Fri Dec 18 06:14:33 PM JST 2026
+== q2a_instruct_P3 start Fri Dec 18 06:14:33 PM JST 2026
+== q2a_instruct_P3 cache exit 0 Fri Dec 18 06:19:10 PM JST 2026
+== q2a_instruct_P3 analyze exit 0 Fri Dec 18 06:19:14 PM JST 2026
+== r1aqa_P1 start Fri Dec 18 06:19:14 PM JST 2026
+== r1aqa_P1 restart Mon Dec 21 11:07:08 AM JST 2026
+== r1aqa_P1 cache exit 0 Mon Dec 21 11:12:43 AM JST 2026
+== r1aqa_P1 analyze exit 0 Mon Dec 21 11:12:46 AM JST 2026
+== r1aqa_P1 calib exit 0 Mon Dec 21 11:12:53 AM JST 2026

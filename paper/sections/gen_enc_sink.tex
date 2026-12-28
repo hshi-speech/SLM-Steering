@@ -1,0 +1,12 @@
+\begin{table}[htbp]\centering\scriptsize
+\adjustbox{max width=\textwidth}{\begin{tabular}{lrrrrrlll}
+\toprule
+\textbf{model} & \textbf{enc.\ layers} & \textbf{emergence layer} & \textbf{last-layer max/median} & \textbf{clips with outliers (\%)} & \textbf{outlier frames} & \textbf{rel.\ position 10/50/90\%} & \textbf{top positions mod 100} & \textbf{$T$ (frames)} \\
+\midrule
+Qwen2.5-Omni-3B & 32 & 21 & 19.0 & 98.4 & 6.7 & 0.05 / 0.42 / 0.86 & 27, 26 & 500 \\
+Qwen2-Audio-7B-Instruct & 32 & 21 & 29.7 & 95.6 & 7.3 & 0.04 / 0.09 / 0.24 & 86, 87 & 1500 \\
+Voxtral-Mini-3B & 32 & 21 & 74.7 & 100.0 & 17.9 & 0.78 / 0.98 / 0.98 & 72, 75 & 1500 \\
+\bottomrule
+\end{tabular}}
+\caption{Encoder massive-activation (``sink'') frames, measured on the eager-attention $B$ run over all 3{,}974 rows per model. A frame is an outlier if its norm exceeds $5\times$ the per-clip median; emergence layer = first layer (1-indexed) at which more than half the rows contain one. Omni-3B pools 100-frame attention chunks ($T=500$ after pooling); Qwen2-Audio and Voxtral pad to 30 s ($T=1500$).}\label{tab:enc_sink}
+\end{table}

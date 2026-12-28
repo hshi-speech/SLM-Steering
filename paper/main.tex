@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,multirow,array,longtable,pdflscape,float,rotating,adjustbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\graphicspath{{figs/}}
+\newcommand{\pp}{\,pp}
+\newcommand{\QA}{Qwen2-Audio-7B-Instruct}
+\newcommand{\QAs}{Qwen2-Audio}
+\newcommand{\RA}{R1-AQA}
+\newcommand{\OS}{Qwen2.5-Omni-7B}
+\newcommand{\OT}{Qwen2.5-Omni-3B}
+\newcommand{\OTs}{Omni-3B}
+\newcommand{\VX}{Voxtral-Mini-3B}
+\newcommand{\VXs}{Voxtral}
+\newcommand{\insight}[1]{\par\medskip\noindent\colorbox{gray!12}{\parbox{0.975\linewidth}{\small\textbf{Insight.} #1}}\par\medskip}
+\newcommand{\reading}[1]{\par\smallskip\noindent\textbf{Reading.} #1\par}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{[TODO: #1]}}
+
+\title{Where Do Training-Free ``Audio Steering'' Gains Come From?\\
+\large A controlled audit of inference-time interventions in large audio-language models on MMAU\\
+\normalsize Working compendium of all experiments, results and analyses (rounds of 2026-12-18 to 2026-12-23)}
+\author{\todo{authors}}
+\date{Draft of 28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Activation steering with an ``audio minus silence'' contrast has been reported to raise the MMAU accuracy of large audio-language models (LALMs) by up to 8 points, with the interpretation that the models hold acoustic evidence they fail to read out. We replicate the localisation step of that method on five LALMs but not the gain, and trace the reported improvement to two evaluation artefacts: a skewed gold-letter distribution interacting with a letter-position bias, and generic contrastive decoding under weak answer-format prompts. A linear information audit finds no audio information at the final position that an 8-parameter letter calibration cannot also recover. Under a protocol that rotates options over all positions, debiases the letter prior without labels, scores the subset of items that cannot be answered from text, and compares against equal-compute baselines, every inference-time intervention we tried is null or negative: three post-audit steering designs, a pre-registered intermediate-layer correction rule, fifteen question-first and re-listen templates, an offline acoustic-verification rule, and controlled re-implementations of seven published training-free methods (MATA, AAD, TCD, VTI, attention-guided cropping, sink neutralisation and prompt-program voting; 0 of 21 method$\times$model comparisons replicate). Partitioning errors by their silence-condition answer shows that 42--52\,\% of MMAU test-mini is answerable from text alone and that 55--70\,\% of the remaining errors are ``ignored-audio'' errors in which real audio does not move the final answer. Upstream diagnostics locate these errors at the encoder--adapter interface: the encoder separates the real clip from a mismatched clip as well as on items that audio fixes, the last token attends to the audio just as much, yet the answer position does not become clip-specific, and verbalising the audio (by the model itself or by another model) recovers nothing. The only inference-time procedures with a reliable, label-free gain are option-permutation aggregation (+0.8 / +4.9 / +2.5\pp{} with three forwards on Omni-3B / Qwen2-Audio / Voxtral) and a single-pass silence-prior debias (+2.2\pp{} on Qwen2-Audio). We release per-item predictions and recommend that any inference-time audio intervention on multiple-choice benchmarks report rotated and debiased baselines, the audio-necessary subset, and equal-compute permutation aggregation.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01_intro}
+\input{sections/02_setup}
+\input{sections/03_replication}
+\input{sections/04_audit}
+\input{sections/05_errors}
+\input{sections/06a_designs_tfo1}
+\input{sections/06b_tfo3_tfo4}
+\input{sections/06c_tfo5}
+\input{sections/07_works}
+\input{sections/08_discussion}
+
+\clearpage
+\appendix
+\input{sections/A_appendix}
+
+\begin{thebibliography}{20}\small
+\bibitem{glazer2026} Are Audio-Language Models Listening? Audio-Specialist Heads for Adaptive Audio Steering. arXiv:2603.06854, 2026. \todo{verify authors}
+\bibitem{mmau} S.~Sakshi et al. MMAU: A Massive Multi-Task Audio Understanding and Reasoning Benchmark. 2024 (metadata revision v05.15.25).
+\bibitem{pride} C.~Zheng et al. Large Language Models Are Not Robust Multiple Choice Selectors (PriDe). 2023.
+\bibitem{vcd} S.~Leng et al. Mitigating Object Hallucinations in Large Vision-Language Models through Visual Contrastive Decoding. 2023.
+\bibitem{mata} MATA: audio-attention amplification for LALMs. arXiv:2509.18816, 2025. \todo{verify}
+\bibitem{aad} Audio-aware decoding (AAD). arXiv:2506.07233, 2025. \todo{verify}
+\bibitem{tcd} Temporal contrastive decoding (TCD). arXiv:2604.15383, 2026. \todo{verify}
+\bibitem{vti} Visual-token intervention (VTI). arXiv:2410.15778, 2024. \todo{verify}
+\bibitem{crop} Attention-guided cropping for VLMs. arXiv:2502.17422, 2025. \todo{verify}
+\bibitem{sink} Attention-sink / massive-activation neutralisation. arXiv:2506.08010, 2025. \todo{verify}
+\bibitem{dcase} DCASE 2026 Task 5 baseline prompt programmes. \todo{verify}
+\bibitem{iti} K.~Li et al. Inference-Time Intervention. 2023.
+\bibitem{lens} nostalgebraist. Interpreting GPT: the logit lens. 2020.
+\bibitem{pope} Y.~Li et al. Evaluating Object Hallucination in Large Vision-Language Models (POPE). 2023.
+\end{thebibliography}
+
+\end{document}

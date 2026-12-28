@@ -1,0 +1,16 @@
+# model caches (tens of GB), raw dataset, environments
+cache/
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+*.pt
+.impeccable/
+# LaTeX build artefacts
+paper/*.log
+paper/*.aux
+paper/*.out
+paper/*.toc
+paper/*.zip

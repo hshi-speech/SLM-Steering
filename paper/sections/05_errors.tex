@@ -1,0 +1,142 @@
+\section{Error anatomy and upstream diagnostics (TFO-02)}\label{sec:errors}
+
+\subsection{Five-cell partition and text shortcuts}
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{model} & \textbf{audio acc} & \textbf{silence acc} & \textbf{mismatch acc} & \textbf{text-solvable, kept} & \textbf{audio fixed} & \textbf{audio broke} & \textbf{ignored} & \textbf{misheard} & \textbf{answer changes under mismatch (\%)} \\
+\midrule
+\QA{} & 62.9 & 35.8 & 35.3 & 327 & 302 & 31 & 266 & 74 & 42.1 \\
+\OT{} & 73.6 & 52.2 & 50.6 & 474 & 262 & 48 & 147 & 69 & 37.5 \\
+\VX{} & 63.7 & 47.7 & 46.0 & 429 & 208 & 48 & 234 & 81 & 34.1 \\
+\midrule
+\multicolumn{10}{l}{\textit{Shares of all 3{,}974 rows under full rotation (\QAs{} / \OTs{} / \VXs):} text-solvable kept 38.4 / 47.3 / 39.9\,\%; audio fixed 26.2 / 26.1 / 20.1\,\%;} \\
+\multicolumn{10}{l}{audio broke 4.0 / 4.9 / 5.6\,\%; ignored 24.4 / 14.7 / 25.3\,\%; misheard 6.9 / 7.0 / 9.1\,\%. Silence-only accuracy over rotations 42.4 / 52.2 / 45.5\,\% (chance 25\,\%).} \\
+\bottomrule
+\end{tabular}}
+\caption{Partition of items by the silence-run and audio-run outcomes (original order, counts out of 1000; rotation shares below). ``ignored'' = both wrong with the same letter; ``misheard'' = both wrong with different letters.}\label{tab:partition}
+\end{sidewaystable}
+
+\reading{Silence-only accuracy of 42--52\,\% against a 25\,\% chance rate means that roughly half of MMAU test-mini is answerable from the question and options alone. Among the errors that remain with audio, 55--70\,\% are ``ignored'': the real audio does not move the final letter at all. These are the rows no final-position readout can recover, because the readout already sees the same state it saw under silence. Note also that the mismatched clip changes the answer in only 34--42\,\% of items, so the answer is, for most items, determined by the text.}
+
+\subsection{Representation flow: looked at, not extracted}
+For every item we run real audio, silence and the same-domain mismatched clip and measure the centred cosine distance between the real and mismatched runs at the encoder output, the mean over the audio span, the mean over the text span and the last prompt token, per layer (window = layers 50--90\,\%), plus the last token's attention mass on the audio span.
+
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{model} & \textbf{group} & \textbf{$n$} & \textbf{encoder output} & \textbf{audio span} & \textbf{text span} & \textbf{last token (real vs.\ mismatch) [CI]} & \textbf{last token (real vs.\ silence)} & \textbf{last-token attention on audio [CI]} \\
+\midrule
+\QA{} & text-solvable kept & 327 & 0.527 & 0.623 & 0.150 & 0.234 [0.216, 0.254] & 0.205 & 0.363 [0.355, 0.370] \\
+ & audio fixed & 302 & 0.524 & 0.617 & 0.176 & 0.366 [0.347, 0.384] & 0.387 & 0.360 [0.352, 0.368] \\
+ & ignored & 266 & 0.506 & 0.608 & 0.128 & 0.179 [0.163, 0.195] & 0.172 & 0.356 [0.348, 0.364] \\
+ & misheard & 74 & 0.547 & 0.633 & 0.138 & 0.223 [0.194, 0.254] & 0.248 & 0.352 [0.337, 0.367] \\
+\OT{} & text-solvable kept & 474 & 0.669 & 0.668 & 0.081 & 0.268 [0.254, 0.283] & 0.328 & 0.035 [0.034, 0.036] \\
+ & audio fixed & 262 & 0.662 & 0.668 & 0.091 & 0.395 [0.371, 0.420] & 0.504 & 0.036 [0.034, 0.037] \\
+ & ignored & 147 & 0.594 & 0.603 & 0.057 & 0.187 [0.167, 0.208] & 0.289 & 0.034 [0.032, 0.036] \\
+ & misheard & 69 & 0.586 & 0.585 & 0.071 & 0.252 [0.212, 0.293] & 0.397 & 0.037 [0.034, 0.040] \\
+\VX{} & text-solvable kept & 429 & 0.407 & 0.696 & 0.089 & 0.257 [0.237, 0.277] & 0.316 & 0.014 [0.013, 0.015] \\
+ & audio fixed & 208 & 0.337 & 0.633 & 0.105 & 0.399 [0.363, 0.436] & 0.575 & 0.016 [0.015, 0.018] \\
+ & ignored & 234 & 0.377 & 0.598 & 0.074 & 0.192 [0.171, 0.213] & 0.284 & 0.013 [0.012, 0.014] \\
+ & misheard & 81 & 0.352 & 0.598 & 0.079 & 0.246 [0.209, 0.284] & 0.403 & 0.016 [0.014, 0.018] \\
+\bottomrule
+\end{tabular}}
+\caption{Centred cosine distance between the real-clip and mismatched-clip runs (window-layer means) and last-token attention mass on the audio span, by partition cell.}\label{tab:flow}
+\end{sidewaystable}
+
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{model} & \textbf{$n$ ignored / fixed} & \textbf{audio span} & \textbf{last token (mismatch)} & \textbf{last token (silence)} & \textbf{same, answer unchanged under mismatch} & \textbf{last-token attention} & \textbf{AUC: last-token displacement / attention $\to$ answer changes} \\
+\midrule
+\QA{} & 266 / 302 & $-0.009$ [$-0.054$, $+0.035$] & $-0.187$ [$-0.210$, $-0.163$] & $-0.214$ [$-0.235$, $-0.193$] & $-0.100$ [$-0.13$, $-0.07$] & $-0.005$ [$-0.016$, $+0.007$] & 0.820 / 0.546 \\
+\OT{} & 147 / 262 & $-0.065$ [$-0.141$, $+0.012$] & $-0.208$ [$-0.241$, $-0.177$] & $-0.215$ [$-0.247$, $-0.184$] & $-0.067$ [$-0.11$, $-0.03$] & $-0.002$ [$-0.004$, $+0.001$] & 0.756 / 0.585 \\
+\VX{} & 234 / 208 & $-0.034$ [$-0.115$, $+0.044$] & $-0.207$ [$-0.251$, $-0.166$] & $-0.291$ [$-0.331$, $-0.253$] & $-0.058$ [$-0.10$, $-0.02$] & $-0.004$ [$-0.005$, $-0.002$] & 0.812 / 0.565 \\
+\bottomrule
+\end{tabular}}
+\caption{Ignored minus audio-fixed differences with cluster-bootstrap CIs, and AUC of the within-window last-token displacement vs.\ attention mass for predicting whether the mismatched clip changes the answer.}\label{tab:flowdiff}
+\end{sidewaystable}
+
+\reading{In ignored-audio errors the audio span moves as much when the clip is swapped as in audio-fixed items (0.61 vs.\ 0.62, 0.60 vs.\ 0.67, 0.60 vs.\ 0.63; every difference CI covers 0), and the encoder-output distances do not differ: the encoder separates the two clips equally well in both groups. The last token, however, moves only half as much (0.18 vs.\ 0.37, 0.19 vs.\ 0.40, 0.19 vs.\ 0.40), and the difference is not a by-product of the decision flipping: restricted to items whose answer does not change under the mismatched clip it remains $-0.10$, $-0.07$, $-0.06$ with CIs excluding 0. Attention from the last token onto the audio span is identical in both groups (0.356 vs.\ 0.360; 0.034 vs.\ 0.036; 0.013 vs.\ 0.016). For \OTs{} the gap is already present in layers 1--9 (0.29 vs.\ 0.38), where the last token's only link to the audio is its attention read-out; for \QAs{} and \VXs{} it opens in the middle layers. The within-window last-token displacement predicts whether the mismatched clip changes the answer with AUC 0.82/0.76/0.81, attention mass with 0.55/0.59/0.57.}
+
+\insight{The ignored-audio items are not attention-starved and not encoder-confused: the model looks at the audio as much as elsewhere and the audio representation is as clip-specific as elsewhere, yet what the question and answer positions read out of it is not clip-specific. The failure is at the interface where audio features become usable by the language model, which attention amplification, steering and lens read-outs cannot reach.}
+
+\subsection{Caption-then-answer: the missing information is not verbalisable}
+Each model writes a question-agnostic description of every clip (904) and a question-aware description of every item (1000; ``describe only, do not answer''); the same model, and each other model, then answers from the description plus the P0 prompt in a text-only forward pass over all rotations. Controls: pure text (no audio, no description) and end-to-end.
+
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{answering model} & \textbf{input} & \textbf{end-to-end} & \textbf{this input} & \textbf{$\Delta$\pp{} [CI]} & \textbf{text-kept cell} & \textbf{audio-fixed cell} & \textbf{ignored cell} & \textbf{misheard cell} \\
+\midrule
+\QA{} & pure text & 65.16 & 41.37 & $-23.79$ [$-25.98$, $-21.55$] & 61.8 / 81.2 & 34.2 / 90.9 & 27.7 / 29.4 & 27.5 / 34.2 \\
+ & own description, question-agnostic & 65.16 & 55.35 & $-9.81$ [$-11.82$, $-7.76$] & 69.6 / 81.2 & 66.4 / 90.9 & 34.3 / 29.4 & 31.6 / 34.2 \\
+ & own description, question-aware & 65.16 & 55.52 & $-9.64$ [$-11.79$, $-7.44$] & 68.0 / 81.2 & 68.1 / 90.9 & 31.7 / 29.4 & 37.8 / 34.2 \\
+\OT{} & pure text & 73.79 & 50.91 & $-22.88$ [$-25.52$, $-20.23$] & 79.1 / 95.9 & 28.9 / 91.9 & 16.1 / 16.0 & 14.6 / 14.8 \\
+ & own description, question-agnostic & 73.79 & 64.74 & $-9.05$ [$-11.32$, $-6.89$] & 83.9 / 95.9 & 69.4 / 91.9 & 24.5 / 16.0 & 18.7 / 14.8 \\
+ & own description, question-aware & 73.79 & 64.86 & $-8.93$ [$-11.22$, $-6.63$] & 81.1 / 95.9 & 72.5 / 91.9 & 25.8 / 16.0 & 28.1 / 14.8 \\
+\VX{} & pure text & 60.05 & 42.09 & $-17.96$ [$-20.08$, $-15.78$] & 66.7 / 85.2 & 26.9 / 82.0 & 20.7 / 17.7 & 19.4 / 18.3 \\
+ & own description, question-agnostic & 60.05 & 55.88 & $-4.17$ [$-6.07$, $-2.22$] & 74.7 / 85.2 & 69.0 / 82.0 & 24.2 / 17.7 & 32.8 / 18.3 \\
+ & own description, question-aware & 60.05 & 53.57 & $-6.47$ [$-8.77$, $-4.17$] & 69.6 / 85.2 & 66.0 / 82.0 & 25.5 / 17.7 & 30.4 / 18.3 \\
+\bottomrule
+\end{tabular}}
+\caption{Caption-then-answer (item-level means over rotations). Cell columns give ``this input / end-to-end'' accuracy within each partition cell of Table~\ref{tab:partition}. Chance within a cell is 25\,\%.}\label{tab:caption}
+\end{sidewaystable}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{answering model (text only)} & \textbf{description by \QAs} & \textbf{by \OTs} & \textbf{by \VXs} & \textbf{no description} \\
+\midrule
+\QA{} & 55.5 & 57.1 & 51.5 & 41.4 \\
+\OT{} & 62.7 & 64.9 & 58.9 & 50.9 \\
+\VX{} & 57.9 & 60.0 & 53.6 & 42.1 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-model caption matrix (question-aware descriptions). Question-agnostic descriptions give 55.4 / 56.1 / 52.2, 64.3 / 64.7 / 60.2, 60.6 / 59.5 / 55.9.}\label{tab:captionmatrix}
+\end{table}
+
+\reading{The description carries most of the audio contribution ($+14$ over pure text for every model) but loses 9--10 points for the Qwen models and 4--6 for \VXs{} (all CIs exclude 0). The loss concentrates in the audio-fixed cell (66--73\,\% from the description vs.\ 91 / 92 / 82\,\% end-to-end): end-to-end answering uses information the model does not verbalise. In the ignored cell the description recovers almost nothing: 32--34 / 24--26 / 24--26\,\% against pure text 28 / 16 / 21\,\% and chance 25\,\%, and the best other model's description reaches at most 35 / 32 / 35\,\%. The cross-model matrix adds one model-specific reading: \VXs{} answering from another model's description (60.0--60.6) matches its own end-to-end accuracy (60.0), whereas its own descriptions give 53.6--55.9 and are the least useful to the other two models; \VXs{}'s deficit is on the perception/description side, not on text reasoning. Descriptions from \OTs{} are the most useful for every answerer.}
+
+\insight{If the information were extracted but not read out, verbalising it should recover it, and a stronger reader should do better with the same description. Neither happens on the ignored cell: the model cannot say it, another model cannot say it, and any reader stays at chance. Combined with the representation-flow result, the ignored-audio errors are a perception / feature-extraction floor, which means no language-model-side inference-time method has purchase on them; improving them means changing what the audio tower and projector expose, i.e.\ training.}
+
+\subsection{Position bias, label-free debias and the audio-necessary subset}\label{sec:subset}
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{llrlrrrrl}
+\toprule
+\textbf{model} & \textbf{condition} & \textbf{row acc} & \textbf{predicted letter A/B/C/D (\%)} & \textbf{norm.\ entropy} & \textbf{rotation consistency (\%)} & \textbf{pure-letter rate (\%)} & \textbf{distinct contents per item} & \textbf{acc by gold position A/B/C/D} \\
+\midrule
+\QA{} & real audio & 64.7 & 12 / 20 / 38 / 30 & 0.941 & 45.6 & 5.4 & 1.80 & 43 / 60 / 82 / 74 \\
+ & silence & 42.4 & 5 / 14 / 45 / 36 & 0.826 & 14.9 & 8.9 & 2.30 & 13 / 32 / 68 / 58 \\
+ & mismatch & 41.5 & 6 / 15 / 44 / 35 & 0.851 & 19.6 & 8.8 & 2.22 & 14 / 32 / 65 / 56 \\
+\OT{} & real audio & 73.4 & 27 / 24 / 24 / 25 & 0.999 & 75.2 & 0.8 & 1.30 & 76 / 72 / 73 / 74 \\
+ & silence & 52.2 & 26 / 24 / 26 / 23 & 0.999 & 58.2 & 1.0 & 1.51 & 52 / 51 / 54 / 51 \\
+ & mismatch & 50.1 & 26 / 25 / 26 / 24 & 1.000 & 62.3 & 1.4 & 1.46 & 49 / 50 / 52 / 50 \\
+\VX{} & real audio & 59.9 & 28 / 23 / 28 / 20 & 0.992 & 48.6 & 3.7 & 1.70 & 65 / 57 / 65 / 53 \\
+ & silence & 45.5 & 34 / 23 / 26 / 17 & 0.978 & 30.0 & 6.8 & 2.03 & 56 / 43 / 47 / 36 \\
+ & mismatch & 44.9 & 29 / 24 / 27 / 20 & 0.992 & 35.2 & 4.7 & 1.92 & 50 / 43 / 46 / 39 \\
+\bottomrule
+\end{tabular}}
+\caption{Position bias under full rotation. Rotation consistency = share of items answered with the same content in all $K$ rotations; pure-letter rate = share of items answered with the same \emph{letter} in all rotations.}\label{tab:bias}
+\end{sidewaystable}
+
+\reading{Under rotation \QAs{}'s predicted-letter marginal is A/B/C/D $=12/20/38/30\,\%$ with audio and $5/14/45/36\,\%$ with silence, and its accuracy by gold position is 43/61/82/74\,\%: a strong, content-independent position bias that the silence run reveals almost in full. \OTs{} is unbiased (27/24/24/25) and \VXs{} mildly biased (28/23/28/20). Rotation consistency (same content in all rotations) is 45.6 / 75.2 / 48.6\,\% with audio and 14.9 / 58.2 / 30.0\,\% with silence: on \QAs{} and \VXs{} half of the items receive different answers under different option orders. The debias results that follow from this are collected in Sec.~\ref{sec:works}.}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrl}
+\toprule
+\textbf{subset} & \textbf{items} & \textbf{sound / music / speech} \\
+\midrule
+all & 1000 & 333 / 334 / 333 \\
+wrong under silence for any model (original order) & 819 & 271 / 258 / 290 \\
+wrong under silence for all three models (original order) & 267 & 82 / 86 / 99 \\
+wrong under silence in all rotations for any model & 491 & 157 / 169 / 165 \\
+wrong under silence in all rotations for all three models & 59 & 20 / 16 / 23 \\
+own silence-wrong (\QAs{} / \OTs{} / \VXs) & 642 / 478 / 523 & --- \\
+own silence-wrong in all rotations & 198 / 323 / 252 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Audio-necessary subsets. Native accuracy on the 267-item intersection: 49.6 / 53.3 / 37.7\,\%; on the 59-item stable intersection: 36.9 / 43.6 / 27.1\,\%.}\label{tab:subsets}
+\end{table}
+
+\reading{Only 6 items are label candidates (all three models choose the same non-gold content in every rotation; four of them are also chosen by \RA{} and Omni-7B), and the official v05.15.25 answers agree with the local gold on all 1000 items, so label noise does not explain the floor. On the 267-item audio-necessary subset all three models drop to 38--53\,\%, and no inference-time method moves these numbers by more than noise (Table~\ref{tab:subset_methods}).}

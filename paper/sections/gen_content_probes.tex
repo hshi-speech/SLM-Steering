@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\tiny
+\adjustbox{max width=\linewidth}{\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+\textbf{model} & \textbf{chance} & \textbf{question-cosine (no audio, no learning)} & \textbf{audio tokens mean} & \textbf{audio tokens last} & \textbf{text positions mean} & \textbf{final (audio)} & \textbf{final (silence)} & \textbf{final delta} & \textbf{concat tokens+final} & \textbf{model acc} & \textbf{task-domain from audio tokens} & \textbf{source-dataset from audio tokens} \\
+\midrule
+Qwen2-Audio-7B-Instruct & 25.5 & 34.4 & 40.1 & 35.9 & 48.0 & 57.8 & 43.1 & 46.5 & 56.1 & 62.9 & 96.9 & 85.3 (maj 21.5) \\
+R1-AQA & 25.5 & 34.4 & 40.5 & 37.6 & 47.8 & 57.9 & 43.8 & 49.4 & 55.8 & 65.7 & 97.0 & 85.3 (maj 21.5) \\
+Qwen2.5-Omni-7B & 25.5 & 34.4 & 38.6 & 32.9 & 47.2 & 52.9 & 44.3 & 42.9 & 50.6 & 74.7 & 94.8 & 82.9 (maj 21.5) \\
+Qwen2.5-Omni-3B & 25.5 & 34.4 & 38.4 & 35.9 & 46.9 & 52.2 & 41.4 & 44.3 & 44.7 & 73.6 & 94.8 & 82.4 (maj 21.5) \\
+Voxtral-Mini-3B & 25.5 & 34.4 & 35.6 & 35.0 & 43.5 & 45.2 & 40.8 & 42.0 & 45.2 & 63.7 & 93.4 & 80.7 (maj 21.5) \\
+\bottomrule
+\end{tabular}}
+\caption{Question-free content probes (\%): option ranking by cosine between a probe output and the e5 embedding of the gold option text; chance $=$ mean $1/K$ $= 25.5$. The learned text-prior control reaches 36.1. The last two columns are task-domain and source-dataset decodability from the mean audio-token state (majority class 21.5).}\label{tab:content_probes}
+\end{table}

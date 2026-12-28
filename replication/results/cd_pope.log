@@ -1,0 +1,16 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:01,  3.34it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:00,  3.39it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:00<00:00,  3.24it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:01<00:00,  3.12it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:01<00:00,  3.71it/s]
+/home/zixiongsu/steering/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[25/1000] 50 recs 0.1min acc(audio, thr0)=0.680 yes-rate on distractors=0.600
+[327/1000] 100 recs 0.2min acc(audio, thr0)=0.640 yes-rate on distractors=0.660
+[404/1000] 150 recs 0.4min acc(audio, thr0)=0.633 yes-rate on distractors=0.693
+[607/1000] 200 recs 0.5min acc(audio, thr0)=0.630 yes-rate on distractors=0.710
+[632/1000] 250 recs 0.7min acc(audio, thr0)=0.632 yes-rate on distractors=0.696
+[657/1000] 300 recs 0.8min acc(audio, thr0)=0.630 yes-rate on distractors=0.693
+[715/1000] 350 recs 0.9min acc(audio, thr0)=0.646 yes-rate on distractors=0.669
+[740/1000] 400 recs 1.0min acc(audio, thr0)=0.642 yes-rate on distractors=0.675
+[765/1000] 450 recs 1.1min acc(audio, thr0)=0.649 yes-rate on distractors=0.653
+[790/1000] 500 recs 1.2min acc(audio, thr0)=0.650 yes-rate on distractors=0.656
+[863/1000] 550 recs 1.3min acc(audio, thr0)=0.656 yes-rate on distractors=0.640
+[888/1000] 600 recs 1.5min acc(audio, thr0)=0.660 yes-rate on distractors=0.633
+saved results/cd_pope.json 612 1.5 min

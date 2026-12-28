@@ -1,0 +1,38 @@
+\section{Recommended evaluation protocol}\label{sec:protocol}
+For any inference-time intervention on a multiple-choice audio benchmark we recommend reporting:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{The answer-format regime.} State the instruction and the fraction of items whose native first token is an option letter; do not score letter logits in a regime where the model would not emit a letter (2\,\% under the MMAU-native prompt).
+\item \textbf{A rotated baseline.} Score all $K$ cyclic option rotations (or at least report the predicted-letter marginal). Rotation alone moves MMAU test-mini baselines by $-4$ to $+3$ points.
+\item \textbf{A label-free debiased baseline.} Subtract the silence-estimated letter prior (20 unlabeled items suffice). Report the method's gain after the same correction is applied to both arms.
+\item \textbf{Matched controls for the mechanism claimed.} Random head sets for head-selection methods; the same operation on silence input for attention or steering methods; a random window for cropping; the degraded path alone for contrastive methods.
+\item \textbf{The audio-necessary subset.} Items wrong under silence (per model, and the cross-model intersection), with the stable version over rotations. A method that makes the model listen better must move these.
+\item \textbf{Equal-compute permutation aggregation.} For a method costing $n$ forwards, compare with content aggregation over $n$ option rotations; for $n=3$ this is $+0.8$ / $+4.9$ / $+2.5$ on our models.
+\item \textbf{Cluster-aware uncertainty.} MMAU reuses clips; bootstrap by audio identity and correct for the number of pre-registered comparisons.
+\end{enumerate}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Cross-round insights}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{The audio$-$silence contrast has one mechanism in three costumes.} Final-position steering (replication), logit-level CD (controls), AAD, the slow path of TCD, and the ``acoustic verifier'' $\Delta S$ of TFO-04 all compute $z_{\rm audio}$ minus the logits of a degraded input. With a letter instruction this is a prior correction (removed by calibration, rotation or debias); without one it is a generic sharpening (matched by random heads and a scalar $\alpha$). No version is specific to where it is applied.
+\item \textbf{Nothing is left to read out.} Final-position probes, letter calibration, pooled-content probes, the intermediate-layer lens and the P0 margin analysis all agree that the gold option receives no hidden support on the rows the model gets wrong.
+\item \textbf{The error floor is at the encoder--adapter interface.} Attention to the audio and the clip-specificity of the audio span are normal on ignored-audio items; the answer position is not clip-specific; verbalisation recovers nothing. This is consistent with the sub-category profile: temporal order, counting and per-speaker attributes are what a pooled summary loses.
+\item \textbf{Text shortcuts set the ceiling of what any intervention can show.} With 42--52\,\% of items solvable from text, a method can look good by stabilising the text-based decision (debias, aggregation, any two-run average on \VXs) without touching perception. The audio-necessary subset is immune to this, and nothing moves it.
+\item \textbf{Model-specific traps.} \QAs{} has a large, silence-revealed position bias (predicts A in 12\,\% of rotated rows) and weights the last audio segment most; \OTs{} is unbiased, has very low last-token attention on audio ($r\approx0.05$, which disables TCD's gate) and double-counts repeated audio; \VXs{} over-predicts A, is unstable across option orders and benefits from any longer audio context. Each trap produced a spurious ``gain'' for some method in the literature-style evaluation.
+\item \textbf{Equal-compute aggregation is the bar.} Three forwards on different option orders beat every verification, re-listen or contrast scheme at the same budget on all three models.
+\item \textbf{Pre-registration paid for itself.} Every round after the first had a stop rule; four of five fired. Without them, each round had at least one best-of-grid number (Voxtral $+1.8$ after calibration, TCD on Voxtral, crop XC on Voxtral, the TFO-04 main rule on two models) that would have read as a positive result.
+\end{enumerate}
+
+\subsection{What this does and does not say}
+The results are about MMAU-style multiple-choice evaluation and about interventions on the language-model side at inference time. They do not say that LALMs extract everything their encoders could; they say that what is not extracted cannot be recovered after the fact by steering, attention editing, contrastive decoding, re-prompting, intermediate read-outs or sink removal. They also do not say that the specialist-head diagnostic is wrong: it is reproducible and is the only part of \cite{glazer2026} that survives. The constructive content is the protocol of Sec.~\ref{sec:protocol}, the audio-necessary subset, and the label-free debias and aggregation baselines.
+
+\subsection{Limitations and planned additions}\label{sec:limits}
+\begin{itemize}[leftmargin=*]
+\item \textbf{One benchmark.} All conclusions rest on MMAU test-mini. The replication line (five models, rotation, calibration, prompt regimes) must be re-run on the full MMAU test set and on at least one further benchmark (MMAU-Pro or MMAR) before the text-shortcut and letter-prior claims can be stated generally. \todo{run}
+\item \textbf{Model coverage.} The intervention rounds used three models (two Qwen-family). A non-Qwen model besides \VXs{} (e.g.\ Audio Flamingo 3 or Kimi-Audio) should be added at least for the error partition and the upstream diagnostics. \todo{run}
+\item \textbf{Positive evidence for the feature-extraction floor.} The upstream result is an elimination argument. A token-level audit on frame-labelled data (where the relevant event's time is known) would show directly whether the needed feature is present in the audio span before pooling. \todo{design}
+\item \textbf{Letter-logit scoring.} All accuracies are first-token letter scores under P0; generation-based scoring was not used. Under P0 this is exact (letter rate 100\,\%), but it is the paper's protocol rather than the benchmark's.
+\item \textbf{Probes and calibration are fitted on MMAU itself} (nested CV); they are diagnostics, not deployable methods.
+\item \textbf{Sub-category $n$ is 10--56}; differences below $\sim$10 points there are noise.
+\item \textbf{Figures} are reproduced from the round reports and several carry Chinese labels; all will be regenerated from the cached results.
+\end{itemize}

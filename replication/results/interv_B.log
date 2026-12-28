@@ -1,0 +1,44 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:01,  3.35it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:00,  3.47it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:00<00:00,  3.52it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:01<00:00,  3.54it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:01<00:00,  4.06it/s]
+/home/zixiongsu/steering/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[25/1000] 2.85s/ex eta 46.4min base 0.720 best B/dommean/L8/beta0.8 0.760
+[50/1000] 2.81s/ex eta 44.5min base 0.760 best B/dommean/L8/beta0.8 0.780
+[75/1000] 2.82s/ex eta 43.5min base 0.640 best B/dommean/L8/beta0.8 0.653
+[100/1000] 2.89s/ex eta 43.3min base 0.650 best B/dommean/L20/beta0.8 0.660
+[125/1000] 2.92s/ex eta 42.6min base 0.632 best B/dommean/L20/beta0.8 0.648
+[150/1000] 2.94s/ex eta 41.7min base 0.593 best B/dommean/L12/beta0.1 0.607
+[175/1000] 2.95s/ex eta 40.6min base 0.577 best B/siltok/L20/beta0.8 0.600
+[200/1000] 2.91s/ex eta 38.8min base 0.575 best B/siltok/L20/beta0.8 0.595
+[225/1000] 2.98s/ex eta 38.5min base 0.556 best B/dommean/L12/beta0.4 0.573
+[250/1000] 3.12s/ex eta 39.0min base 0.592 best B/dommean/L12/beta0.4 0.608
+[275/1000] 3.18s/ex eta 38.4min base 0.622 best B/siltok/L20/beta0.8 0.636
+[300/1000] 3.12s/ex eta 36.4min base 0.643 best B/siltok/L20/beta0.8 0.657
+[325/1000] 3.18s/ex eta 35.8min base 0.622 best B/siltok/L20/beta0.8 0.634
+[350/1000] 3.22s/ex eta 34.9min base 0.614 best B/siltok/L20/beta0.8 0.626
+[375/1000] 3.27s/ex eta 34.1min base 0.603 best B/siltok/L20/beta0.8 0.621
+[400/1000] 3.30s/ex eta 33.0min base 0.608 best B/siltok/L20/beta0.8 0.627
+[425/1000] 3.32s/ex eta 31.8min base 0.598 best B/siltok/L20/beta0.8 0.616
+[450/1000] 3.33s/ex eta 30.5min base 0.602 best B/siltok/L20/beta0.8 0.618
+[475/1000] 3.30s/ex eta 28.9min base 0.596 best B/siltok/L20/beta0.8 0.608
+[500/1000] 3.27s/ex eta 27.3min base 0.600 best B/siltok/L20/beta0.8 0.612
+[525/1000] 3.25s/ex eta 25.7min base 0.610 best B/siltok/L20/beta0.8 0.621
+[550/1000] 3.23s/ex eta 24.2min base 0.615 best B/siltok/L20/beta0.8 0.625
+[575/1000] 3.21s/ex eta 22.7min base 0.617 best B/siltok/L20/beta0.8 0.628
+[600/1000] 3.22s/ex eta 21.4min base 0.613 best B/siltok/L20/beta0.8 0.623
+[625/1000] 3.24s/ex eta 20.2min base 0.619 best B/siltok/L20/beta0.8 0.629
+[650/1000] 3.22s/ex eta 18.8min base 0.623 best B/siltok/L20/beta0.8 0.632
+[675/1000] 3.20s/ex eta 17.4min base 0.628 best B/siltok/L20/beta0.8 0.636
+[700/1000] 3.21s/ex eta 16.1min base 0.637 best B/siltok/L20/beta0.8 0.644
+[725/1000] 3.20s/ex eta 14.7min base 0.641 best B/siltok/L20/beta0.8 0.648
+[750/1000] 3.19s/ex eta 13.3min base 0.649 best B/siltok/L20/beta0.8 0.656
+[775/1000] 3.17s/ex eta 11.9min base 0.648 best B/siltok/L20/beta0.8 0.654
+[800/1000] 3.16s/ex eta 10.5min base 0.652 best B/siltok/L20/beta0.8 0.659
+[825/1000] 3.18s/ex eta 9.3min base 0.657 best B/siltok/L20/beta0.8 0.662
+[850/1000] 3.20s/ex eta 8.0min base 0.655 best B/siltok/L20/beta0.8 0.660
+[875/1000] 3.18s/ex eta 6.6min base 0.662 best B/siltok/L20/beta0.8 0.666
+[900/1000] 3.18s/ex eta 5.3min base 0.669 best B/siltok/L20/beta0.8 0.673
+[925/1000] 3.18s/ex eta 4.0min base 0.666 best B/siltok/L20/beta0.8 0.670
+[950/1000] 3.19s/ex eta 2.7min base 0.659 best B/siltok/L20/beta0.8 0.665
+[975/1000] 3.19s/ex eta 1.3min base 0.661 best B/siltok/L20/beta0.8 0.667
+[1000/1000] 3.17s/ex eta 0.0min base 0.661 best B/siltok/L20/beta0.8 0.667
+saved cache/interv_B_q2a_rot.pt 52.8 min

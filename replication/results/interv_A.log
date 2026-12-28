@@ -1,0 +1,44 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:01,  3.35it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:00,  3.46it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:00<00:00,  3.50it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:01<00:00,  3.66it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:01<00:00,  4.14it/s]
+/home/zixiongsu/steering/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[25/1000] 2.27s/ex eta 36.8min base 0.720 best A/rand20_s2/b2.0 0.760
+[50/1000] 2.26s/ex eta 35.8min base 0.760 best A/rand20_s2/b2.0 0.780
+[75/1000] 2.28s/ex eta 35.2min base 0.640 best A/rand20_s2/b2.0 0.653
+[100/1000] 2.34s/ex eta 35.2min base 0.650 best A/rand20_s2/b2.0 0.660
+[125/1000] 2.37s/ex eta 34.6min base 0.632 best A/rand20_s2/b0.5 0.632
+[150/1000] 2.40s/ex eta 34.0min base 0.593 best A/rand20_s2/b0.5 0.600
+[175/1000] 2.41s/ex eta 33.1min base 0.577 best A/rand20_s1/b2.0 0.589
+[200/1000] 2.37s/ex eta 31.6min base 0.575 best A/rand20_s1/b2.0 0.585
+[225/1000] 2.43s/ex eta 31.4min base 0.556 best A/rand20_s1/b2.0 0.569
+[250/1000] 2.55s/ex eta 31.8min base 0.592 best A/rand20_s1/b2.0 0.604
+[275/1000] 2.60s/ex eta 31.4min base 0.622 best A/rand20_s1/b2.0 0.633
+[300/1000] 2.55s/ex eta 29.7min base 0.643 best A/rand20_s1/b2.0 0.653
+[325/1000] 2.60s/ex eta 29.2min base 0.622 best A/rand20_s1/b2.0 0.631
+[350/1000] 2.63s/ex eta 28.5min base 0.614 best A/rand20_s1/b2.0 0.626
+[375/1000] 2.67s/ex eta 27.8min base 0.603 best A/rand20_s1/b3.0 0.616
+[400/1000] 2.70s/ex eta 27.0min base 0.608 best A/rand20_s1/b3.0 0.623
+[425/1000] 2.73s/ex eta 26.1min base 0.598 best A/rand20_s1/b3.0 0.612
+[450/1000] 2.73s/ex eta 25.0min base 0.602 best A/rand20_s1/b3.0 0.613
+[475/1000] 2.72s/ex eta 23.8min base 0.596 best A/rand20_s1/b3.0 0.606
+[500/1000] 2.71s/ex eta 22.6min base 0.600 best A/rand20_s1/b3.0 0.610
+[525/1000] 2.69s/ex eta 21.3min base 0.610 best A/rand20_s1/b3.0 0.619
+[550/1000] 2.68s/ex eta 20.1min base 0.615 best A/rand20_s1/b3.0 0.624
+[575/1000] 2.66s/ex eta 18.9min base 0.617 best A/rand20_s1/b3.0 0.626
+[600/1000] 2.67s/ex eta 17.8min base 0.613 best A/rand20_s1/b3.0 0.622
+[625/1000] 2.68s/ex eta 16.8min base 0.619 best A/rand20_s0/b3.0 0.627
+[650/1000] 2.67s/ex eta 15.5min base 0.623 best A/rand20_s0/b3.0 0.631
+[675/1000] 2.65s/ex eta 14.4min base 0.628 best A/rand20_s0/b3.0 0.636
+[700/1000] 2.66s/ex eta 13.3min base 0.637 best A/rand20_s0/b3.0 0.646
+[725/1000] 2.65s/ex eta 12.1min base 0.641 best A/rand20_s0/b3.0 0.650
+[750/1000] 2.64s/ex eta 11.0min base 0.649 best A/rand20_s0/b3.0 0.657
+[775/1000] 2.62s/ex eta 9.8min base 0.648 best A/rand20_s0/b3.0 0.655
+[800/1000] 2.61s/ex eta 8.7min base 0.652 best A/rand20_s0/b3.0 0.660
+[825/1000] 2.63s/ex eta 7.7min base 0.657 best A/rand20_s0/b3.0 0.664
+[850/1000] 2.64s/ex eta 6.6min base 0.655 best A/rand20_s0/b3.0 0.662
+[875/1000] 2.63s/ex eta 5.5min base 0.662 best A/rand20_s0/b3.0 0.669
+[900/1000] 2.63s/ex eta 4.4min base 0.669 best A/rand20_s0/b3.0 0.676
+[925/1000] 2.62s/ex eta 3.3min base 0.666 best A/rand20_s0/b3.0 0.672
+[950/1000] 2.64s/ex eta 2.2min base 0.659 best A/rand20_s0/b3.0 0.666
+[975/1000] 2.63s/ex eta 1.1min base 0.661 best A/rand20_s0/b3.0 0.667
+[1000/1000] 2.61s/ex eta 0.0min base 0.661 best A/rand20_s0/b3.0 0.667
+saved cache/interv_A_q2a_rot.pt 43.6 min

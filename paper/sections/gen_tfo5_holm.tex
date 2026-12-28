@@ -1,0 +1,30 @@
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrr}
+\toprule
+\textbf{model} & \textbf{main comparison} & \textbf{sign-flip $p$} & \textbf{Holm $p$ (21)} \\
+\midrule
+Qwen2.5-Omni-3B & mata\_main & 0.6351 & 1.0000 \\
+Qwen2.5-Omni-3B & aad\_a1 & 0.2583 & 1.0000 \\
+Qwen2.5-Omni-3B & tcd\_main & 0.3518 & 1.0000 \\
+Qwen2.5-Omni-3B & vti\_main & 0.0000 & 0.0000 \\
+Qwen2.5-Omni-3B & crop\_XC\_rel & 0.0236 & 0.2832 \\
+Qwen2.5-Omni-3B & sink\_neutralize & 1.0000 & 1.0000 \\
+Qwen2.5-Omni-3B & prompt\_vote5 & 0.3726 & 1.0000 \\
+Qwen2-Audio-7B-Instruct & mata\_main & 0.3325 & 1.0000 \\
+Qwen2-Audio-7B-Instruct & aad\_a1 & 0.0006 & 0.0114 \\
+Qwen2-Audio-7B-Instruct & tcd\_main & 0.0114 & 0.1596 \\
+Qwen2-Audio-7B-Instruct & vti\_main & 0.0000 & 0.0000 \\
+Qwen2-Audio-7B-Instruct & crop\_XC\_rel & 0.0006 & 0.0114 \\
+Qwen2-Audio-7B-Instruct & sink\_neutralize & 1.0000 & 1.0000 \\
+Qwen2-Audio-7B-Instruct & prompt\_vote5 & 0.6903 & 1.0000 \\
+Voxtral-Mini-3B & mata\_main & 0.0164 & 0.2132 \\
+Voxtral-Mini-3B & aad\_a1 & 0.4259 & 1.0000 \\
+Voxtral-Mini-3B & tcd\_main & 0.0023 & 0.0368 \\
+Voxtral-Mini-3B & vti\_main & 0.0007 & 0.0119 \\
+Voxtral-Mini-3B & crop\_XC\_rel & 0.0039 & 0.0585 \\
+Voxtral-Mini-3B & sink\_neutralize & 1.0000 & 1.0000 \\
+Voxtral-Mini-3B & prompt\_vote5 & 0.9165 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\caption{TFO-05: cluster sign-flip $p$ and Holm-adjusted $p$ over the 21 pre-registered main comparisons.}\label{tab:tfo5_holm}
+\end{table}

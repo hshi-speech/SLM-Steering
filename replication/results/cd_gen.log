@@ -1,0 +1,24 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:01,  3.37it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:00,  3.50it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:00<00:00,  3.54it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:01<00:00,  3.69it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:01<00:00,  4.18it/s]
+/home/zixiongsu/steering/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[50/1000] 50 recs 0.6min hit_gold a=0.0:0.320 a=0.5:0.320 a=1.0:0.300 | distractor a=0.0:0.080 a=0.5:0.020 a=1.0:0.020
+[100/1000] 100 recs 1.4min hit_gold a=0.0:0.210 a=0.5:0.190 a=1.0:0.170 | distractor a=0.0:0.110 a=0.5:0.080 a=1.0:0.080
+[150/1000] 150 recs 2.2min hit_gold a=0.0:0.193 a=0.5:0.180 a=1.0:0.167 | distractor a=0.0:0.147 a=0.5:0.120 a=1.0:0.120
+[200/1000] 200 recs 2.7min hit_gold a=0.0:0.160 a=0.5:0.150 a=1.0:0.140 | distractor a=0.0:0.125 a=0.5:0.105 a=1.0:0.105
+[250/1000] 250 recs 3.6min hit_gold a=0.0:0.156 a=0.5:0.148 a=1.0:0.140 | distractor a=0.0:0.100 a=0.5:0.084 a=1.0:0.084
+[300/1000] 300 recs 4.5min hit_gold a=0.0:0.143 a=0.5:0.133 a=1.0:0.127 | distractor a=0.0:0.087 a=0.5:0.070 a=1.0:0.070
+[350/1000] 350 recs 5.4min hit_gold a=0.0:0.151 a=0.5:0.143 a=1.0:0.140 | distractor a=0.0:0.097 a=0.5:0.094 a=1.0:0.091
+[400/1000] 400 recs 6.4min hit_gold a=0.0:0.152 a=0.5:0.142 a=1.0:0.138 | distractor a=0.0:0.085 a=0.5:0.083 a=1.0:0.080
+[450/1000] 450 recs 7.2min hit_gold a=0.0:0.158 a=0.5:0.140 a=1.0:0.133 | distractor a=0.0:0.080 a=0.5:0.076 a=1.0:0.073
+[500/1000] 500 recs 8.2min hit_gold a=0.0:0.148 a=0.5:0.132 a=1.0:0.126 | distractor a=0.0:0.080 a=0.5:0.076 a=1.0:0.076
+[550/1000] 550 recs 9.0min hit_gold a=0.0:0.142 a=0.5:0.127 a=1.0:0.122 | distractor a=0.0:0.076 a=0.5:0.073 a=1.0:0.073
+[600/1000] 600 recs 9.8min hit_gold a=0.0:0.143 a=0.5:0.127 a=1.0:0.118 | distractor a=0.0:0.083 a=0.5:0.082 a=1.0:0.083
+[650/1000] 650 recs 10.6min hit_gold a=0.0:0.143 a=0.5:0.128 a=1.0:0.118 | distractor a=0.0:0.078 a=0.5:0.077 a=1.0:0.080
+[700/1000] 700 recs 11.5min hit_gold a=0.0:0.137 a=0.5:0.123 a=1.0:0.114 | distractor a=0.0:0.074 a=0.5:0.071 a=1.0:0.074
+[750/1000] 750 recs 12.1min hit_gold a=0.0:0.140 a=0.5:0.127 a=1.0:0.120 | distractor a=0.0:0.071 a=0.5:0.068 a=1.0:0.071
+[800/1000] 800 recs 12.8min hit_gold a=0.0:0.133 a=0.5:0.119 a=1.0:0.113 | distractor a=0.0:0.066 a=0.5:0.065 a=1.0:0.068
+[850/1000] 850 recs 13.6min hit_gold a=0.0:0.128 a=0.5:0.114 a=1.0:0.108 | distractor a=0.0:0.062 a=0.5:0.061 a=1.0:0.064
+[900/1000] 900 recs 14.5min hit_gold a=0.0:0.122 a=0.5:0.111 a=1.0:0.104 | distractor a=0.0:0.060 a=0.5:0.058 a=1.0:0.060
+[950/1000] 950 recs 15.4min hit_gold a=0.0:0.122 a=0.5:0.112 a=1.0:0.105 | distractor a=0.0:0.063 a=0.5:0.061 a=1.0:0.063
+[1000/1000] 1000 recs 16.0min hit_gold a=0.0:0.123 a=0.5:0.116 a=1.0:0.111 | distractor a=0.0:0.063 a=0.5:0.060 a=1.0:0.063
+saved results/cd_gen.json 1000 16.0 min

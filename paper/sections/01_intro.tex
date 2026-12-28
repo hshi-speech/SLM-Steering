@@ -1,0 +1,39 @@
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Claim under test.} Glazer et al.\ \cite{glazer2026} locate \emph{audio-specialist} attention heads in a large audio-language model (LALM) by the correlation between a head's attention mass on the audio span and answer correctness, derive a set of layers from the top-20 heads, and steer the residual stream at the final prompt position with the per-instance difference between a real-audio run and a silence run, summed over those layers. On MMAU test-mini they report \QA{} $49.2\to57.3$ ($+8.05$) and \RA{} $64.5\to69.4$ ($+4.90$), interpreted as evidence that the model ``is not listening'': acoustic evidence is present but unread, and a training-free intervention can read it out.
+
+\paragraph{Why it matters.} If LALMs hold unread acoustic evidence, then inference-time correction is cheap and the research direction is ``read-out''; if they do not, the remaining errors are perception or integration failures that only training can address, and the reported gains are evaluation artefacts that the community should learn to control for. The two readings lead to opposite research programmes, so the question deserves a careful answer.
+
+\paragraph{What we did.} Over six days we ran eight rounds of experiments (Table~\ref{tab:rounds}), each pre-registered from the second round on, on five LALMs and 1{,}000 MMAU test-mini items, moving from replication to controls, from controls to an information audit, from the audit to error anatomy, and from error anatomy to a sequence of training-free interventions that the preceding findings suggested, ending with a controlled re-implementation of seven published methods. This document collects every experiment, every number and the analysis of each, in the order the evidence was gathered.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llp{6.6cm}p{4.2cm}}
+\toprule
+\textbf{round} & \textbf{date} & \textbf{question} & \textbf{outcome} \\
+\midrule
+Replication & 12-18 & Does audio$-$silence steering replicate on five LALMs? & Localisation yes; gain no (Sec.~\ref{sec:rep}) \\
+Information audit & 12-18 & Is there unread audio information at the final position; what is in the delta? & No; the readout gap is the letter prior (Sec.~\ref{sec:audit}) \\
+Step-1 controls & 12-21 & Do gains survive option rotation and calibration; what does the prompt regime do? & Gains vanish; two regimes (Sec.~\ref{sec:rep}) \\
+Three designs & 12-21 & Attention amplification, in-span steering, contrastive decoding outside MCQ & All null (Sec.~\ref{sec:designs}) \\
+TFO-01 & 12-21 & Can an intermediate-layer letter lens recover correct answers? & Negative on all three models (Sec.~\ref{sec:tfo1}) \\
+TFO-02 & 12-22 & Where are the remaining errors: attention, read-out, reasoning or perception? & Feature-extraction floor; label-free debias (Sec.~\ref{sec:errors}) \\
+TFO-03 & 12-22 & Question-first and re-listen templates & All null; Voxtral's gain is audio repetition (Sec.~\ref{sec:tfo3}) \\
+TFO-04 & 12-22 & Offline acoustic-evidence verification on disagreements & Rule $\le$ ablation; permutation aggregation wins (Sec.~\ref{sec:tfo4}) \\
+TFO-05 & 12-22/23 & Controlled replication of seven published training-free methods & 0 of 21 replicate (Sec.~\ref{sec:tfo5}) \\
+\bottomrule
+\end{tabular}
+\caption{The experimental rounds collected in this document.}\label{tab:rounds}
+\end{table}
+
+\paragraph{Findings.}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Localisation replicates, the gain does not.} The specialist heads and layer sets agree with the paper; the accuracy gain is $+1.9$ on one model (matched random head sets give $+1.6$) and not significant on four others.
+\item \textbf{The gain is a letter-prior correction in the well-prompted regime.} MMAU gold letters are A/B/C/D $=395/271/208/126$; silence pushes \QAs{} toward C/D, so the audio$-$silence delta carries a ``toward A'' component. An 8-parameter calibration or option rotation removes the gain on every model.
+\item \textbf{In the under-committed regime the gain is generic contrastive decoding.} Without an answer-format instruction the model would not even emit a letter; there the method gains $+4.9$ but random heads gain $+3.7$ and a scalar logit contrast $+3.3$.
+\item \textbf{No unread audio information at the final position.} Linear probes beat the model by $+1$ to $+7$ points, but the calibration recovers the same amount; the delta is mostly recording-source and domain identity in the layers the paper aggregates.
+\item \textbf{The remaining errors are upstream.} 55--70\,\% of errors are ``ignored-audio'': the answer equals the silence answer. In these, the audio span is as clip-specific as elsewhere and the last token attends to it as much, but the answer position does not move; verbalising the audio recovers nothing.
+\item \textbf{Every inference-time intervention is null under controls.} Three designs, one lens rule, fifteen templates, one verification rule and seven published methods: none beats a debiased baseline on the audio-necessary subset, and none beats three-forward permutation aggregation.
+\item \textbf{What does work is not audio-specific.} Permutation aggregation and single-pass label-free debiasing give the only reliable gains, and they are the equal-compute bars any new method must clear.
+\end{enumerate}
+
+\paragraph{Status of this draft.} All numbers are final for the runs described; figures are reproduced from the round reports and several still carry Chinese axis labels (to be regenerated). Open items are listed in Sec.~\ref{sec:limits}.

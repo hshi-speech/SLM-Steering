@@ -1,0 +1,181 @@
+\begin{landscape}
+\section{Information audit: full tables}
+\input{sections/gen_delta_composition}
+\input{sections/gen_subcat}
+\end{landscape}
+
+\begin{landscape}
+\section{Three designs: full tables}
+\input{sections/gen_designA}
+\input{sections/gen_designB}
+\end{landscape}
+
+\begin{landscape}
+\section{TFO-01: controls}
+\begin{table}[H]\centering\scriptsize
+\adjustbox{max width=\linewidth}{\begin{tabular}{llrrlrrrrrr}
+\toprule
+\textbf{model} & \textbf{method} & \textbf{acc} & \textbf{$\Delta$\pp} & \textbf{95\% CI} & \textbf{trigger \%} & \textbf{w$\to$r} & \textbf{r$\to$w} & \textbf{w$\to$w} & \textbf{net} & \textbf{forwards} \\
+\midrule
+\QAs{} & native last layer ($a$) & 65.16 & --- & --- & 0 & 0 & 0 & 0 & 0 & 1 \\
+ & main rule (strict majority $\wedge$ $\ge3$ consecutive $\to b$) & 64.12 & $-1.04$ & [$-1.68$, $-0.42$] & 5.96 & 55 & 89 & 93 & $-34$ & 1 \\
+ & strict majority only & 64.12 & $-1.04$ & [$-1.68$, $-0.42$] & 5.96 & 55 & 89 & 93 & $-34$ & 1 \\
+ & $\ge3$ consecutive only & 46.11 & $-19.06$ & [$-20.83$, $-17.31$] & 39.13 & 215 & 960 & 380 & $-745$ & 1 \\
+ & window majority vote & 64.23 & $-0.94$ & [$-1.70$, $-0.18$] & 9.54 & 100 & 130 & 149 & $-30$ & 1 \\
+ & same $a,b$, decide on the silence trajectory & 51.31 & $-13.85$ & [$-15.45$, $-12.21$] & 23.73 & 113 & 651 & 179 & $-538$ & 2 \\
+ & same $a,b$, decide on the mismatched trajectory & 52.97 & $-12.20$ & [$-13.79$, $-10.59$] & 22.62 & 129 & 599 & 171 & $-470$ & 2 \\
+ & equal-count control: flip smallest top-2 margin & 64.70 & $-0.46$ & [$-1.09$, $+0.16$] & 5.96 & 66 & 82 & 89 & $-16$ & 1 \\
+ & equal-count control: random flips (100 draws) & $61.75\pm0.28$ & $-3.41$ & --- & 5.96 & --- & --- & --- & $-116.1\pm11.2$ & 1 \\
+\OTs{} & native & 73.79 & --- & --- & 0 & 0 & 0 & 0 & 0 & 1 \\
+ & main rule & 71.73 & $-2.06$ & [$-2.80$, $-1.34$] & 5.79 & 59 & 128 & 43 & $-69$ & 1 \\
+ & strict majority only & 71.68 & $-2.11$ & [$-2.86$, $-1.38$] & 5.86 & 59 & 130 & 44 & $-71$ & 1 \\
+ & $\ge3$ consecutive only & 54.63 & $-19.16$ & [$-21.07$, $-17.28$] & 37.75 & 273 & 1008 & 219 & $-735$ & 1 \\
+ & window majority vote & 59.40 & $-14.39$ & [$-15.93$, $-12.88$] & 29.27 & 181 & 747 & 235 & $-566$ & 1 \\
+ & silence trajectory & 66.61 & $-7.18$ & [$-8.37$, $-6.03$] & 12.33 & 82 & 350 & 58 & $-268$ & 2 \\
+ & mismatched trajectory & 66.11 & $-7.67$ & [$-8.91$, $-6.47$] & 11.90 & 68 & 354 & 51 & $-286$ & 2 \\
+ & equal-count: smallest margin & 73.45 & $-0.34$ & [$-0.91$, $+0.24$] & 5.79 & 69 & 83 & 78 & $-14$ & 1 \\
+ & equal-count: random & $70.02\pm0.28$ & $-3.77$ & --- & 5.79 & --- & --- & --- & $-135.3\pm11.0$ & 1 \\
+\VXs{} & native & 60.05 & --- & --- & 0 & 0 & 0 & 0 & 0 & 1 \\
+ & main rule & 54.36 & $-5.68$ & [$-6.80$, $-4.57$] & 20.31 & 180 & 409 & 218 & $-229$ & 1 \\
+ & strict majority only & 54.39 & $-5.66$ & [$-6.78$, $-4.53$] & 20.66 & 184 & 412 & 225 & $-228$ & 1 \\
+ & $\ge3$ consecutive only & 46.49 & $-13.56$ & [$-15.19$, $-11.93$] & 35.25 & 274 & 809 & 318 & $-535$ & 1 \\
+ & window majority vote & 42.44 & $-17.61$ & [$-19.26$, $-15.91$] & 47.06 & 313 & 1021 & 536 & $-708$ & 1 \\
+ & silence trajectory & 49.80 & $-10.24$ & [$-11.63$, $-8.84$] & 24.66 & 174 & 584 & 222 & $-410$ & 2 \\
+ & mismatched trajectory & 49.86 & $-10.18$ & [$-11.65$, $-8.72$] & 24.94 & 178 & 588 & 225 & $-410$ & 2 \\
+ & equal-count: smallest margin & 59.48 & $-0.56$ & [$-1.73$, $+0.62$] & 20.31 & 246 & 270 & 291 & $-24$ & 1 \\
+ & equal-count: random & $51.39\pm0.52$ & $-8.66$ & --- & 20.31 & --- & --- & --- & $-339.9\pm20.6$ & 1 \\
+\bottomrule
+\end{tabular}}
+\caption{TFO-01 main rule and controls, formal protocol (all rotations). Cross-rotation consistency of the native answer (same content in all rotations): 45.6 / 75.2 / 48.6\,\%; rotation-vote accuracy 70.90 / 75.30 / 62.90 (native) vs.\ 71.40 / 74.20 / 62.60 (rule).}\label{tab:tfo1_controls}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\section{TFO-03: all conditions}
+\begin{table}[H]\centering\scriptsize
+\adjustbox{max width=\linewidth}{\begin{tabular}{llllrrrlrrrr}
+\toprule
+\textbf{model} & \textbf{cond.} & \textbf{order} & \textbf{acc (item)} & \textbf{orig.\ order} & \textbf{content-agg.} & \textbf{$\Delta$ vs.\ $B$} & \textbf{95\% CI} & \textbf{w$\to$r / r$\to$w / w$\to$w} & \textbf{rot.\ consistency \%} & \textbf{decoder tokens} & \textbf{ms} \\
+\midrule
+\OTs{} & $B$ & X Q O & 73.81 & 73.90 & 75.10 & --- & --- & --- & 75.0 & 448 & 35 \\
+ & $F$ & Q X O & 71.66 & 70.40 & 71.80 & $-2.15$ & [$-3.56$, $-0.81$] & 155 / 238 / 142 & 75.2 & 448 & 35 \\
+ & $FQ$ & Q X Q O & 73.30 & 72.50 & 74.10 & $-0.51$ & [$-1.51$, $+0.47$] & 115 / 132 / 93 & 76.3 & 462 & 36 \\
+ & $RQ$ & X Q Q O & 73.78 & 74.00 & 75.60 & $-0.04$ & [$-0.76$, $+0.66$] & 75 / 75 / 62 & 75.6 & 462 & 36 \\
+ & $FN$ & N X Q O & 73.49 & 74.00 & 74.20 & $-0.32$ & [$-1.03$, $+0.37$] & 63 / 74 / 41 & 74.7 & 462 & 36 \\
+ & $B_S$ & S Q O & 52.46 & 52.50 & 54.20 & $-21.35$ & [$-23.95$, $-18.77$] & 195 / 1035 / 264 & 58.3 & 448 & 35 \\
+ & $FQ_S$ & Q S Q O & 52.43 & 52.40 & 54.80 & --- & --- & --- & 54.8 & 462 & 36 \\
+ & $RQ_S$ & S Q Q O & 52.35 & 52.70 & 53.50 & --- & --- & --- & 57.5 & 462 & 36 \\
+\QAs{} & $B$ & X Q O & 65.13 & 62.70 & 71.60 & --- & --- & --- & 45.6 & 453 & 66 \\
+ & $F$ & Q X O & 61.67 & 58.80 & 66.80 & $-3.47$ & [$-4.77$, $-2.16$] & 167 / 292 / 195 & 40.2 & 453 & 66 \\
+ & $FQ$ & Q X Q O & 65.11 & 62.00 & 69.90 & $-0.02$ & [$-0.73$, $+0.71$] & 88 / 84 / 93 & 45.9 & 468 & 67 \\
+ & $RQ$ & X Q Q O & 65.26 & 63.10 & 70.50 & $+0.13$ & [$-0.49$, $+0.75$] & 74 / 67 / 65 & 45.3 & 468 & 67 \\
+ & $FN$ & N X Q O & 65.06 & 62.90 & 71.20 & $-0.07$ & [$-0.44$, $+0.29$] & 24 / 26 / 19 & 45.4 & 468 & 67 \\
+ & $B_S$ & S Q O & 42.80 & 36.00 & 48.50 & $-22.33$ & [$-24.58$, $-20.04$] & 159 / 1035 / 270 & 15.0 & 453 & 66 \\
+ & $FQ_S$ & Q S Q O & 42.06 & 34.70 & 46.20 & --- & --- & --- & 16.1 & 468 & 67 \\
+ & $RQ_S$ & S Q Q O & 42.94 & 36.50 & 48.90 & --- & --- & --- & 16.5 & 468 & 67 \\
+\VXs{} & $B$ & X Q O & 59.75 & 63.60 & 62.70 & --- & --- & --- & 48.7 & 469 & 44 \\
+ & $F$ & Q X O & 57.53 & 59.80 & 60.60 & $-2.23$ & [$-3.63$, $-0.76$] & 244 / 334 / 265 & 45.8 & 469 & 49 \\
+ & $FQ$ & Q X Q O & 59.80 & 61.90 & 62.80 & $+0.04$ & [$-1.21$, $+1.34$] & 240 / 246 / 239 & 49.2 & 483 & 46 \\
+ & $RQ$ & X Q Q O & 60.58 & 64.00 & 62.10 & $+0.82$ & [$-0.13$, $+1.79$] & 167 / 139 / 173 & 51.0 & 483 & 48 \\
+ & $FN$ & N X Q O & 59.67 & 63.20 & 62.90 & $-0.08$ & [$-1.08$, $+0.93$] & 158 / 164 / 156 & 48.9 & 483 & 54 \\
+ & $B_S$ & S Q O & 45.50 & 47.40 & 49.10 & $-14.25$ & [$-16.40$, $-12.12$] & 235 / 806 / 350 & 30.1 & 469 & 43 \\
+ & $FQ_S$ & Q S Q O & 46.01 & 48.20 & 48.80 & --- & --- & --- & 34.8 & 483 & 45 \\
+ & $RQ_S$ & S Q Q O & 46.17 & 47.80 & 50.10 & --- & --- & --- & 34.4 & 483 & 45 \\
+\bottomrule
+\end{tabular}}
+\caption{TFO-03 part P1 (question-first): all conditions. X = audio, Q = question, O = options, S = silence, N = neutral text. One audio encoding per row.}\label{tab:tfo3_p1}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize
+\adjustbox{max width=\linewidth}{\begin{tabular}{llllrrrlrrrr}
+\toprule
+\textbf{model} & \textbf{cond.} & \textbf{order} & \textbf{acc (item)} & \textbf{orig.\ order} & \textbf{content-agg.} & \textbf{$\Delta$ vs.\ $B$} & \textbf{95\% CI} & \textbf{w$\to$r / r$\to$w / w$\to$w} & \textbf{rot.\ consistency \%} & \textbf{decoder tokens} & \textbf{ms} \\
+\midrule
+\OTs{} & $L$ & X Q X Q O & 73.50 & 74.20 & 74.70 & $-0.31$ & [$-1.30$, $+0.64$] & 118 / 130 / 93 & 75.3 & 828 & 56 \\
+ & $RR$ & X X Q Q O & 73.10 & 73.00 & 73.70 & $-0.71$ & [$-1.71$, $+0.27$] & 102 / 130 / 75 & 77.2 & 828 & 56 \\
+ & $LN$ & X N X Q O & 73.27 & 73.20 & 73.60 & $-0.55$ & [$-1.40$, $+0.28$] & 81 / 101 / 60 & 75.7 & 827 & 56 \\
+ & $LS$ & X Q S Q O & 72.73 & 72.50 & 73.90 & $-1.08$ & [$-2.18$, $-0.00$] & 128 / 171 / 113 & 75.6 & 828 & 56 \\
+ & $LM$ & X Q M Q O & 67.22 & 67.80 & 68.10 & $-6.59$ & [$-8.45$, $-4.77$] & 159 / 426 / 170 & 72.0 & 828 & 56 \\
+ & $XNSQO$ & X N S Q O & 72.84 & 72.90 & 73.60 & $-0.98$ & [$-1.92$, $-0.04$] & 97 / 135 / 82 & 75.1 & 827 & 56 \\
+\QAs{} & $L$ & X Q X Q O & 65.57 & 63.50 & 70.90 & $+0.44$ & [$-0.41$, $+1.30$] & 117 / 97 / 100 & 47.0 & 838 & 107 \\
+ & $RR$ & X X Q Q O & 65.59 & 63.30 & 70.50 & $+0.46$ & [$-0.19$, $+1.12$] & 86 / 67 / 74 & 46.4 & 838 & 107 \\
+ & $LN$ & X N X Q O & 65.26 & 62.50 & 70.80 & $+0.13$ & [$-0.48$, $+0.77$] & 64 / 56 / 53 & 46.0 & 838 & 107 \\
+ & $LS$ & X Q S Q O & 57.01 & 53.20 & 64.20 & $-8.13$ & [$-9.76$, $-6.51$] & 162 / 476 / 195 & 30.9 & 838 & 107 \\
+ & $LM$ & X Q M Q O & 51.37 & 46.60 & 58.50 & $-13.76$ & [$-15.76$, $-11.79$] & 189 / 722 / 279 & 27.9 & 839 & 108 \\
+ & $XNSQO$ & X N S Q O & 58.64 & 54.60 & 66.30 & $-6.50$ & [$-7.92$, $-5.08$] & 129 / 384 / 167 & 32.0 & 838 & 108 \\
+\VXs{} & $L$ & X Q X Q O & 62.03 & 63.90 & 64.70 & $+2.28$ & [$+1.02$, $+3.56$] & 262 / 181 / 209 & 53.0 & 884 & 77 \\
+ & $RR$ & X X Q Q O & 62.19 & 64.10 & 64.80 & $+2.43$ & [$+1.34$, $+3.52$] & 240 / 146 / 170 & 52.7 & 884 & 77 \\
+ & $LN$ & X N X Q O & 61.57 & 64.30 & 63.50 & $+1.81$ & [$+0.71$, $+2.91$] & 206 / 135 / 142 & 52.3 & 884 & 71 \\
+ & $LS$ & X Q S Q O & 60.85 & 63.20 & 62.90 & $+1.10$ & [$-0.03$, $+2.23$] & 231 / 190 / 215 & 51.3 & 884 & 77 \\
+ & $LM$ & X Q M Q O & 57.97 & 59.20 & 61.70 & $-1.78$ & [$-3.44$, $-0.18$] & 282 / 351 / 296 & 50.2 & 884 & 71 \\
+ & $XNSQO$ & X N S Q O & 59.65 & 63.50 & 63.60 & $-0.10$ & [$-1.12$, $+0.94$] & 176 / 178 / 194 & 47.3 & 884 & 71 \\
+\bottomrule
+\end{tabular}}
+\caption{TFO-03 part P2 (re-listen): all conditions; two audio encodings per row. Counting questions (104 items), \OTs: $B$ 55.0, $L$ 46.9 ($-8.17$ [$-13.81$, $-3.16$]), $RR$ 46.6, $LN$ 47.4; \QAs{} $B$ 38.5, $L$ 39.9; \VXs{} $B$ 45.2, $L$ 44.5, $RR$ 47.4. Debiased main comparisons: \OTs{} $L-RR$ $+0.28$, \QAs{} $L-RR$ $+0.14$, \VXs{} $L-RR$ $-0.48$ [$-1.53$, $+0.60$].}\label{tab:tfo3_p2}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\section{TFO-04: full equal-budget table}
+\begin{table}[H]\centering\scriptsize
+\adjustbox{max width=\linewidth}{\begin{tabular}{llrrlrrrrl}
+\toprule
+\textbf{model} & \textbf{method} & \textbf{acc} & \textbf{$\Delta$ vs.\ $B$} & \textbf{95\% CI} & \textbf{changed rows (\%)} & \textbf{fix / break / w$\to$w} & \textbf{net} & \textbf{break rate \%} & \textbf{forwards / segments / tokens / ms} \\
+\midrule
+\OTs{} & $B$ & 73.81 & --- & --- & 0 & --- & 0 & 0 & 1 / 1 / 448 / 35 \\
+ & $L$ & 73.50 & $-0.31$ & [$-1.30$, $+0.64$] & 341 (8.6) & 118 / 130 / 93 & $-12$ & 4.46 & 1 / 2 / 828 / 56 \\
+ & main rule & 73.98 & $+0.17$ & [$-0.06$, $+0.42$] & 31 (0.8) & 14 / 8 / 9 & $+6$ & 0.27 & 3 / 4 / 1724 / 126 \\
+ & no-$\Delta S$ ablation & 74.01 & $+0.20$ & [$-0.27$, $+0.67$] & 98 (2.5) & 39 / 32 / 27 & $+7$ & 1.10 & 2 / 3 / 1276 / 91 \\
+ & $B$/$L$ mean log-prob (avg\_BL) & 73.92 & $+0.11$ & [$-0.48$, $+0.69$] & 167 (4.2) & 61 / 57 / 49 & $+4$ & 1.95 & 2 / 3 / 1276 / 91 \\
+ & $2z_B-z_{B_S}$ (cd\_B) & 74.44 & $+0.63$ & [$-0.44$, $+1.72$] & 377 (9.5) & 148 / 124 / 105 & $+24$ & 4.25 & 2 / 2 / 896 / 70 \\
+ & 8-path vote & 73.61 & $-0.21$ & [$-0.79$, $+0.35$] & 147 (3.7) & 50 / 57 / 40 & $-7$ & 1.95 & 8 / 11 / 4766 / 344 \\
+ & debias\_B & 73.95 & $+0.14$ & [$-0.21$, $+0.50$] & 83 (2.1) & 33 / 27 / 23 & $+6$ & 0.93 & 1 / 1 / 448 / 35 \\
+ & perm3\_B & 74.61 & $+0.80$ & [$-0.02$, $+1.63$] & 388 (9.8) & 156 / 124 / 108 & $+32$ & 4.25 & 3 / 3 / 1344 / 106 \\
+ & perm\_agg\_B & 75.10 & $+1.29$ & [$+0.23$, $+2.37$] & 397 (10.0) & 172 / 121 / 104 & $+51$ & 4.15 & $K$ / $K$ / 1792 / 141 \\
+\QAs{} & $B$ & 65.13 & --- & --- & 0 & --- & 0 & 0 & 1 / 1 / 453 / 66 \\
+ & $L$ & 65.57 & $+0.44$ & [$-0.41$, $+1.30$] & 314 (7.9) & 117 / 97 / 100 & $+20$ & 3.78 & 1 / 2 / 838 / 107 \\
+ & main rule & 65.78 & $+0.64$ & [$+0.25$, $+1.08$] & 76 (1.9) & 41 / 15 / 20 & $+26$ & 0.58 & 3 / 4 / 1745 / 239 \\
+ & no-$\Delta S$ ablation & 65.70 & $+0.56$ & [$+0.05$, $+1.12$] & 125 (3.1) & 55 / 33 / 37 & $+22$ & 1.28 & 2 / 3 / 1292 / 173 \\
+ & avg\_BL & 65.48 & $+0.35$ & [$-0.22$, $+0.96$] & 163 (4.1) & 62 / 48 / 53 & $+14$ & 1.87 & 2 / 3 / 1292 / 173 \\
+ & cd\_B & 66.79 & $+1.65$ & [$+0.76$, $+2.57$] & 430 (10.8) & 180 / 113 / 137 & $+67$ & 4.40 & 2 / 2 / 907 / 131 \\
+ & 8-path vote & 65.42 & $+0.29$ & [$-0.20$, $+0.79$] & 123 (3.1) & 48 / 34 / 41 & $+14$ & 1.32 & 8 / 11 / 4825 / 653 \\
+ & debias\_B & 67.34 & $+2.20$ & [$+1.45$, $+2.96$] & 386 (9.7) & 170 / 83 / 133 & $+87$ & 3.23 & 1 / 1 / 453 / 66 \\
+ & perm3\_B & 70.03 & $+4.89$ & [$+3.79$, $+6.01$] & 1012 (25.5) & 458 / 263 / 291 & $+195$ & 10.24 & 3 / 3 / 1360 / 197 \\
+ & perm\_agg\_B & 71.60 & $+6.47$ & [$+4.80$, $+8.13$] & 967 (24.3) & 474 / 220 / 273 & $+254$ & 8.56 & $K$ / $K$ / 1814 / 262 \\
+\VXs{} & $B$ & 59.75 & --- & --- & 0 & --- & 0 & 0 & 1 / 1 / 469 / 44 \\
+ & $L$ & 62.03 & $+2.28$ & [$+1.02$, $+3.56$] & 652 (16.4) & 262 / 181 / 209 & $+81$ & 7.63 & 1 / 2 / 884 / 77 \\
+ & main rule & 60.75 & $+1.00$ & [$+0.49$, $+1.52$] & 105 (2.6) & 58 / 22 / 25 & $+36$ & 0.93 & 3 / 4 / 1821 / 164 \\
+ & no-$\Delta S$ ablation & 61.31 & $+1.56$ & [$+0.84$, $+2.31$] & 215 (5.4) & 107 / 52 / 56 & $+55$ & 2.19 & 2 / 3 / 1353 / 121 \\
+ & avg\_BL & 62.12 & $+2.37$ & [$+1.46$, $+3.27$] & 366 (9.2) & 172 / 85 / 109 & $+87$ & 3.58 & 2 / 3 / 1353 / 121 \\
+ & cd\_B & 60.16 & $+0.41$ & [$-0.57$, $+1.38$] & 451 (11.3) & 156 / 143 / 152 & $+13$ & 6.03 & 2 / 2 / 937 / 87 \\
+ & 8-path vote & 61.50 & $+1.75$ & [$+0.87$, $+2.64$] & 347 (8.7) & 154 / 88 / 105 & $+66$ & 3.71 & 8 / 11 / 5038 / 466 \\
+ & debias\_B & 60.41 & $+0.65$ & [$-0.11$, $+1.41$] & 386 (9.7) & 135 / 110 / 141 & $+25$ & 4.64 & 1 / 1 / 469 / 44 \\
+ & perm3\_B & 62.25 & $+2.49$ & [$+1.34$, $+3.63$] & 845 (21.3) & 331 / 235 / 279 & $+96$ & 9.91 & 3 / 3 / 1406 / 131 \\
+ & perm\_agg\_B & 62.70 & $+2.95$ & [$+1.40$, $+4.50$] & 877 (22.1) & 350 / 237 / 290 & $+113$ & 10.00 & $K$ / $K$ / 1874 / 174 \\
+\bottomrule
+\end{tabular}}
+\caption{TFO-04 part D: all training-free procedures at their budgets (item-level over rotations). ``break rate'' = rows broken / rows $B$ had correct.}\label{tab:tfo4_full}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\section{TFO-05: all variants}
+\input{sections/gen_tfo5_all}
+\end{landscape}
+
+\section{Reproducibility}
+\begin{table}[H]\centering\small
+\adjustbox{max width=\linewidth}{\begin{tabular}{llp{7.6cm}}
+\toprule
+\textbf{round} & \textbf{directory / commits} & \textbf{entry points} \\
+\midrule
+replication, audit, controls, designs & \texttt{\textasciitilde/steering} & \texttt{cache\_multi.py} (caches; \texttt{--rotate}, \texttt{--prompt P0..P3}), \texttt{analyze.py}, \texttt{compare.py}, \texttt{subcat.py}, \texttt{probes.py}, \texttt{audit\_*.py}, \texttt{calib\_steer.py}, \texttt{intervene.py}, \texttt{eval\_interv.py}, \texttt{cd\_open.py}, \texttt{eval\_cd.py}; reports \texttt{results/README.md}, \texttt{AUDIT.md}, \texttt{ANALYSIS.md}, \texttt{DESIGNS.md} \\
+TFO-01 & \texttt{TFO-01}; pre-reg \texttt{e82b69e}, final \texttt{8324330} & \texttt{run\_all.sh}; \texttt{REPORT.html}, \texttt{SUMMARY.md} \\
+TFO-02 & \texttt{TFO-02}; pre-reg \texttt{8f66bbb}, final \texttt{a70d197} & \texttt{chain\_A.sh}, \texttt{chain\_B.sh}, \texttt{debias.py}, \texttt{subset\_labels.py}, \texttt{analyse\_flow.py}, \texttt{analyse\_caption.py}, \texttt{report.py} \\
+TFO-03 & \texttt{TFO-03}; pre-reg \texttt{8c8d645}, final \texttt{a28a451} & \texttt{run\_all.sh}; \texttt{run\_conditions.py --tag}; caches \texttt{cache/cond\_<tag>\_<cond>.npz} \\
+TFO-04 & \texttt{TFO-04}; pre-reg \texttt{49b9d13}, final \texttt{1ce96ac} & \texttt{run\_all.sh}; \texttt{pytest -q tests} \\
+TFO-05 & \texttt{TFO-05}; pre-reg \texttt{27511f0}, final \texttt{7c25a5b} & \texttt{run\_chain.sh} $\to$ \texttt{run\_posthoc.sh} $\to$ \texttt{score.py}, \texttt{report\_figs.py}, \texttt{report.py}; \texttt{results/score\_<tag>.json}, \texttt{holm.json}, \texttt{manifest.json} \\
+\bottomrule
+\end{tabular}}
+\caption{Code and artefacts. Environment: one RTX 5090 (32 GB), torch 2.16, transformers 4.57.6, bf16. Per-item predictions for every condition are stored as \texttt{pred\_*.jsonl} / \texttt{.npz} in each round's \texttt{results/} or \texttt{cache/}.}\label{tab:repro}
+\end{table}

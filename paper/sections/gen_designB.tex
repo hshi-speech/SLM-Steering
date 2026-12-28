@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\tiny
+\adjustbox{max width=\linewidth}{\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{family} & \textbf{strength curve (acc \%)} & \textbf{CV acc} & \textbf{$\Delta$ vs baseline} & \textbf{McNemar (+/$-$, p)} & \textbf{calibrated (best strength) $\Delta$} & \textbf{gated CV acc (p)} & \textbf{flips: fixed-ignored / fixed-other / broken} \\
+\midrule
+B/dommean/L12 & 0.1:66.1 0.2:65.9 0.4:65.8 0.8:64.8 & 65.8 & -0.3 & +2/$-$5, p=0.453 & +0.3 & 66.0 (p=1.000) & 1 / 1 / 5 \\
+B/dommean/L16 & 0.1:66.2 0.2:66.0 0.4:66.2 0.8:66.3 & 66.0 & -0.1 & +3/$-$4, p=1.000 & +0.1 & 65.9 (p=0.688) & 2 / 1 / 4 \\
+B/dommean/L20 & 0.1:66.2 0.2:66.2 0.4:66.0 0.8:66.0 & 66.2 & +0.1 & +2/$-$1, p=1.000 & -0.3 & 66.2 (p=1.000) & 1 / 1 / 1 \\
+B/dommean/L24 & 0.1:66.1 0.2:66.1 0.4:66.2 0.8:65.9 & 66.0 & -0.1 & +1/$-$2, p=1.000 & -0.1 & 66.1 (p=1.000) & 0 / 1 / 2 \\
+B/dommean/L8 & 0.1:65.8 0.2:65.8 0.4:65.2 0.8:63.4 & 65.7 & -0.4 & +4/$-$8, p=0.388 & +0.4 & 66.0 (p=1.000) & 2 / 2 / 8 \\
+B/dommean\_proj/L12 & 0.1:65.6 0.2:65.8 0.4:65.4 0.8:64.4 & 65.8 & -0.3 & +8/$-$11, p=0.648 & -0.1 & 65.7 (p=0.289) & 4 / 4 / 11 \\
+B/dommean\_proj/L20 & 0.1:66.0 0.2:65.7 0.4:65.9 0.8:65.8 & 65.8 & -0.3 & +1/$-$4, p=0.375 & -0.1 & 65.5 (p=0.031) & 0 / 1 / 4 \\
+B/siltok/L12 & 0.1:66.1 0.2:66.1 0.4:65.9 0.8:64.4 & 66.0 & -0.1 & +5/$-$6, p=1.000 & -0.5 & 65.7 (p=0.388) & 2 / 3 / 6 \\
+B/siltok/L20 & 0.1:66.2 0.2:66.3 0.4:66.3 0.8:66.7 & 66.7 & +0.6 & +13/$-$7, p=0.263 & +0.0 & 66.5 (p=0.454) & 4 / 9 / 7 \\
+\bottomrule
+\end{tabular}}
+\caption{Design B, in-span token-level steering at a middle layer with domain-mean, nuisance-projected or silence-token references (Qwen2-Audio-7B-Instruct, rotated options). Columns as in Table~\ref{tab:designA}; strength = $\beta$.}\label{tab:designB}
+\end{table}

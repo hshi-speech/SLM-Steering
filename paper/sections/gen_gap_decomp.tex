@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\adjustbox{max width=\linewidth}{\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{model} & \textbf{probe$\checkmark$ model$\times$} & \textbf{of which silence-probe$\checkmark$ (prior)} & \textbf{of which delta-probe$\checkmark$ (audio)} & \textbf{of which neither} & \textbf{model$\checkmark$ probe$\times$} & \textbf{net} & \textbf{by task: probe$\checkmark$model$\times$ speech/sound/music} \\
+\midrule
+Qwen2-Audio-7B-Instruct & 147 & 115 & 23 & 9 & 77 & +70 & 43/52/52 \\
+R1-AQA & 102 & 82 & 15 & 5 & 74 & +28 & 39/29/34 \\
+Qwen2.5-Omni-7B & 53 & 34 & 14 & 5 & 43 & +10 & 17/12/24 \\
+Qwen2.5-Omni-3B & 46 & 25 & 15 & 6 & 36 & +10 & 14/14/18 \\
+Voxtral-Mini-3B & 82 & 53 & 14 & 15 & 57 & +25 & 17/29/36 \\
+\bottomrule
+\end{tabular}}
+\caption{Decomposition of the probe's fixes (nested audio probe vs.\ model): most items the probe fixes are also fixed by a text-only (silence) probe, i.e.\ by the letter prior.}\label{tab:gap_decomp}
+\end{table}

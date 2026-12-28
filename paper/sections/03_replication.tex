@@ -1,0 +1,112 @@
+\section{Replicating audio$-$silence steering}\label{sec:rep}
+
+\subsection{Method as implemented}
+For each item we run real audio and silence and cache the final-position residual at every layer, the letter logits and the per-head attention mass on the audio span (\texttt{cache\_multi.py}). ``Paper method'' = the top-20 heads by $|\rho(\text{audio-attention}, \text{correct})|$ $\to$ a layer set $\mathcal L$ with weights $n_\ell/K$ $\to$ $\sum_{\ell\in\mathcal L} w_\ell\,(h^{\rm aud}_\ell-h^{\rm sil}_\ell)$ added to the final-layer residual with strength $\beta$. Heads, layers and $\beta$ are chosen on four folds and scored on the fifth. ``Random heads'' = the same pipeline with 20 random head sets. We also evaluate single-layer steering, noise and time-reversed references, norm-matched deltas, and logit-level contrastive decoding $z_{\rm aud}-\alpha z_{\rm sil}$.
+
+\subsection{Five-model replication}
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{lrrrrrrrll}
+\toprule
+\textbf{model} & \textbf{baseline} & \textbf{silence only} & \textbf{paper method (CV)} & \textbf{$\Delta$} & \textbf{McNemar $p$} & \textbf{random heads (20 sets)} & \textbf{best single layer (CV)} & \textbf{listening AUC (random)} & \textbf{flip test $p$} \\
+\midrule
+\QA{} & 62.9 & 35.8 & 64.8 & $+1.9$ & 0.034 & $64.5\pm0.5$ & 63.9 & 0.73 (0.55) & $2\times10^{-8}$ \\
+\RA{} & 65.7 & 39.3 & 65.4 & $-0.3$ & 0.766 & $65.3\pm0.2$ & 64.9 & 0.76 (0.59) & $7\times10^{-9}$ \\
+\OS{} & 74.7 & 54.6 & 73.9 & $-0.8$ & 0.243 & $74.1\pm0.3$ & 73.5 & 0.67 (0.58) & n.s. \\
+\OT{} & 73.6 & 52.2 & 75.1 & $+1.5$ & 0.096 & $74.1\pm0.5$ & 73.3 & 0.78 (0.59) & n.s. \\
+\VX{} & 63.7 & 47.7 & 63.6 & $-0.1$ & 1.000 & $63.4\pm0.3$ & 62.7 & 0.69 (0.62) & 0.01 \\
+\bottomrule
+\end{tabular}}
+\caption{Replication on five models, original option order, P0 prompt. Paper: \QAs{} $49.20\to57.25$ ($+8.05$), \RA{} $64.50\to69.40$ ($+4.90$). Listening AUC = AUC of the specialist-head listening score for correctness (random head sets in parentheses); flip test = audio/silence flip test of the listening score.}\label{tab:rep5}
+\end{sidewaystable}
+
+\reading{Localisation replicates. On \QAs{} the top-20 heads induce the layer set $\{15\text{--}24, 26, 27\}$ against the paper's $\{14, 18\text{--}24, 26\}$; the specialist listening score beats random heads on every model and passes the audio/silence flip test on the two \QAs{}-family models. The gain does not replicate at the reported size: $+1.9$ on \QA{} (norm-matched variant $+2.3$, $p=0.025$) with matched random head sets at $+1.6$, and nothing significant on the other four models. An oracle over every (layer, $\beta$) pair never exceeds baseline $+1.5$. Our \RA{} baseline (65.7) matches the paper's (64.5); our \QAs{} baseline (62.9) is far above the paper's 49.2 because P0 contains an answer-format instruction (Sec.~\ref{sec:prompts}). Where the method helps (\QAs), gains sit in prosody and attribute skills (Emotion State summarisation $+13.6$, Rhythm \& Tempo $+13.0$, Counting $+6.9$) and losses in Acoustic Scene Reasoning ($-8.3$); these per-skill numbers rest on 20--56 items each. Logit-level contrastive decoding is never better than residual steering and never significant. Residual norms grow about $100\times$ from the first to the last layer in every model, so with a single $\beta$ the mid-layer deltas the paper aggregates are numerically negligible at the final layer; norm-matching them did not change any conclusion.}
+
+\insight{The two halves of the paper's claim come apart cleanly: the \emph{diagnostic} (heads whose audio attention tracks correctness exist and are where the paper says) is robust, but the \emph{intervention} built on it gives the same gain as random heads. Whatever the gain is, it is not carried by the specialist heads.}
+
+\subsection{The letter-position prior}\label{sec:prior}
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{model} & \textbf{acc} & \textbf{pred.\ A, audio / silence (gold A = 395)} & \textbf{oracle A-bias acc (bias)} & \textbf{CV letter calibration} & \textbf{last-layer steer $\beta$=2: acc / pred.\ A} & \textbf{after calibration, steer $\beta$=0.5 / 1 / 2} & \textbf{best calibrated specialist steer $\Delta$ [CI], $p$} \\
+\midrule
+\QA{} & 62.9 & 201 / 79 & 68.5 (3.75) & 69.8 & 64.8 / 241 & 70.2 / 69.5 / 68.7 & $+0.1$ [$-1.0$, $+1.2$], 1.000 \\
+\RA{} & 65.7 & 260 / 150 & 69.2 (2.75) & 69.1 & 66.2 / 279 & 69.4 / 68.2 / 67.0 & $+0.0$ [$-1.6$, $+1.5$], 1.000 \\
+\OS{} & 74.7 & 327 / 287 & 77.0 (1.0) & 76.2 & 72.9 / 327 & 76.6 / 76.1 / 74.2 & $+0.9$ [$-0.5$, $+2.4$], 0.289 \\
+\OT{} & 73.6 & 386 / 367 & 74.4 (0.25) & 74.8 & 73.8 / 368 & 74.3 / 73.7 / 72.5 & $+0.4$ [$-0.6$, $+1.5$], 0.572 \\
+\VX{} & 63.7 & 401 / 434 & 63.9 (0.5) & 63.8 & 61.2 / 339 & 64.6 / 64.3 / 62.7 & $+1.8$ [$+0.2$, $+3.4$], 0.033 \\
+\bottomrule
+\end{tabular}}
+\caption{Letter prior, calibration and steering (original order). ``pred.\ A'' = how often the model answers A. Oracle A-bias = a single additive bias on the A logit chosen on all items. The last column is the best-of-grid $\beta$ for specialist steering applied on top of calibration, against the calibrated baseline (optimistic for steering).}\label{tab:prior}
+\end{sidewaystable}
+
+\reading{\QAs{} answers A only 201 times with audio and 79 times with silence against 395 gold A's: silence drives the model toward C/D, so the audio$-$silence delta contains a ``back toward A'' component aligned with MMAU's skew. Last-layer steering at $\beta=2$ moves predicted A from 201 to 241 and gains $+1.9$; a single oracle A-bias gains $+5.6$; CV calibration gains $+6.9$. After calibration, steering adds nothing on any model (best $+0.4/+0.3/+0.4/-0.5/+0.8$ at $\beta=0.5$; $\beta\ge2$ hurts everywhere). Across all 14 (model $\times$ prompt $\times$ order) settings, the paper method's CV gain correlates with the letter-prior headroom (calibrated baseline $-$ baseline) at $r=0.43$ (Fig.~\ref{fig:deficit}). \VXs{} is the one model with a residual $+1.8$ after calibration, but it is best-of-grid and did not survive the rotated protocol (Table~\ref{tab:rotation}).}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{rep_raw_vs_calibrated.png}
+\caption{Raw vs.\ calibrated accuracy over $\beta$ for last-layer and paper-method steering, five models (original order). Calibration lifts every baseline by the letter-prior headroom and flattens the steering curves.}\label{fig:rawcal}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{rep_letter_hist.png}
+\caption{Gold vs.\ predicted letter counts for \QAs{} (audio / silence / steered), original and rotated order. Silence shifts predictions toward C/D; steering shifts them back toward A.}\label{fig:hist}
+\end{figure}
+
+\subsection{Position-prior control: option rotation}\label{sec:rotation}
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{model} & \textbf{baseline orig $\to$ rotated} & \textbf{silence orig $\to$ rotated} & \textbf{pred.\ A / gold A (rotated)} & \textbf{paper method CV $\Delta$ orig $\to$ rotated ($p$)} & \textbf{random heads $\Delta$ (rotated)} & \textbf{calibrated $\Delta$ (rotated; best $\beta$, CI)} \\
+\midrule
+\QA{} & $62.9\to66.1$ & $35.8\to42.7$ & 135 / 255 & $+1.9\to+0.5$ (0.590) & $+0.0\pm0.3$ & $+0.3$ ($\beta$=0.25, [$-0.4$, $+1.0$]) \\
+\RA{} & $65.7\to67.9$ & $39.3\to42.2$ & 176 / 255 & $-0.3\to+0.0$ (1.000) & $-0.2\pm0.2$ & $+0.3$ ($\beta$=0.25, [$-0.2$, $+0.9$]) \\
+\OS{} & $74.7\to74.3$ & $54.6\to54.3$ & 238 / 255 & $-0.8\to+0.2$ (0.894) & $+0.1\pm0.4$ & $+0.9$ ($\beta$=1, [$-0.5$, $+2.5$]) \\
+\OT{} & $73.6\to73.5$ & $52.2\to51.3$ & 282 / 255 & $+1.5\to-0.3$ (0.780) & $+0.4\pm0.5$ & $+0.3$ ($\beta$=1, [$-1.3$, $+1.9$]) \\
+\VX{} & $63.7\to59.6$ & $47.7\to45.6$ & 293 / 255 & $-0.1\to+0.4$ (0.720) & $+0.6\pm0.4$ & $+0.1$ ($\beta$=2, [$-1.8$, $+2.1$]) \\
+\bottomrule
+\end{tabular}}
+\caption{Options rotated so the gold letter is uniform over positions (rotated gold counts 255/256/242/242). Rotation alone moves baselines by up to 4 points in either direction and removes the steering gain everywhere.}\label{tab:rotation}
+\end{sidewaystable}
+
+\reading{Rotation removes the paper method's gain on every model ($+0.5/+0.0/+0.2/-0.3/+0.4$, all n.s.), and calibration on top of rotation leaves at most $+0.9$ n.s. Baselines move with rotation in the direction of each model's own bias: \QAs{} rises $62.9\to66.1$ because it under-predicts A, \VXs{} falls $63.7\to59.6$ because it over-predicts A (401 predicted A's against 395 gold). On rotated \QAs{} the $\beta$ curve is monotonically non-increasing: raw 66.1 / 66.7 / 66.4 / 65.5 / 64.7 / 65.2 / 63.1 and calibrated 67.7 / 67.1 / 66.7 / 66.4 / 65.8 / 65.0 / 62.7 for $\beta=0/0.5/1/2/3/4/8$; the oracle single A-bias on rotated data is 67.8 (bias 2.0), i.e.\ even with a uniform gold distribution a small position bias remains in the model.}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.8\textwidth]{rep_rotation.png}
+\caption{Baseline and paper-method CV gain, original vs.\ rotated order, five models.}\label{fig:rotation}
+\end{figure}
+
+\insight{Leaderboard numbers on MMAU test-mini are sensitive to the letter prior at the $\pm4$-point level, which is larger than most reported method gains. Any method that changes the letter marginal (and an audio$-$silence contrast does) can collect part of that headroom without touching the audio.}
+
+\subsection{Prompt regimes: what the contrast does depends on the prompt}\label{sec:prompts}
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{setting} & \textbf{first token is a letter} & \textbf{baseline} & \textbf{silence} & \textbf{pred.\ A audio / silence} & \textbf{calibrated baseline ($\Delta$)} & \textbf{paper method CV $\Delta$ ($p$)} & \textbf{random heads $\Delta$} & \textbf{logit CD CV $\Delta$ ($p$)} & \textbf{best calibrated steer $\Delta$ [CI], $p$} \\
+\midrule
+\QAs{} P0 (ours) & 1.00 & 62.9 & 35.8 & 199 / 76 & 69.8 ($+7.1$) & $+1.9$ (0.034) & $+1.6\pm0.5$ & $+1.5$ (0.091) & $+0.1$ [$-1.0$, $+1.2$], 1.000 \\
+\QAs{} P1 (MMAU-native, no instruction) & 0.02 & 60.3 & 38.2 & 328 / 299 & 61.7 ($+1.5$) & $+4.9$ (0.000) & $+3.7\pm0.6$ & $+3.3$ (0.000) & $+4.4$ [$+2.0$, $+6.8$], 0.000 \\
+\QAs{} P2 (``Options: \ldots{} Answer:'') & 0.43 & 65.0 & 39.4 & 259 / 209 & 66.7 ($+1.9$) & $+1.5$ (0.072) & $+1.1\pm0.3$ & $+1.2$ (0.246) & $+2.3$ [$+0.7$, $+4.0$], 0.005 \\
+\QAs{} P3 (``only the letter'') & 1.00 & 60.5 & 35.7 & 191 / 84 & 67.5 ($+7.0$) & $+3.0$ (0.008) & $+3.0\pm0.6$ & $+3.3$ (0.000) & $+1.1$ [$+0.2$, $+2.1$], 0.043 \\
+\RA{} P0 (ours) & 0.96 & 65.7 & 39.3 & 259 / 149 & 69.2 ($+3.6$) & $-0.3$ (0.766) & $-0.4\pm0.2$ & $+0.0$ (1.000) & $+0.0$ [$-1.6$, $+1.5$], 1.000 \\
+\RA{} P1 & 0.00 & 67.1 & 43.4 & 310 / 280 & 68.1 ($+0.9$) & $+1.2$ (0.126) & $+0.9\pm0.4$ & $+0.9$ (0.281) & $+1.5$ [$+0.3$, $+2.7$], 0.028 \\
+\bottomrule
+\end{tabular}}
+\caption{Prompt variants (original option order). ``first token is a letter'' = fraction of items whose native top-1 token is an option letter; logit CD = $z_{\rm aud}-\alpha z_{\rm sil}$ with a single CV-chosen $\alpha$.}\label{tab:prompts}
+\end{sidewaystable}
+
+\reading{Two regimes. With an explicit answer-format instruction (P0, P3; top-1 token is a letter in 100\,\% of items) the gain is at most $+3$, random heads give the same, and calibration removes it (P3 leaves $+1.1$, $p=0.04$). With the MMAU-native prompt and no instruction (P1) the model emits a letter in only 2\,\% of items, so letter-logit scoring reads a weak, off-policy signal (baseline 60.3); there the paper method gains $+4.9$ of which $+4.4$ survives calibration, a genuine per-example contrastive effect, but random head sets get $+3.7$ and logit-level $z_{\rm aud}-\alpha z_{\rm sil}$ gets $+3.3$ with one scalar and no head selection. On \RA{} the same prompt gives $+1.2$ n.s.\ against the paper's $+4.9$. The paper's 49.2 baseline, equal to MMAU's generation-based number, places it in the P1 regime or a weaker one; adding the instruction alone lifts \QAs{} from 60.3 to 62.9 (66.1 with balanced options), which is worth more than steering.}
+
+\insight{The same contrast does two unrelated things depending on the prompt: under a letter instruction it is a prior correction, under the native prompt it is generic contrastive decoding that sharpens a non-committal distribution. Neither is specific to the specialist heads, and the second is better obtained with one scalar at the logits than with a steering vector.}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.55\textwidth]{rep_deficit_gain.png}
+\caption{Paper-method CV gain against the letter-prior headroom (calibrated baseline $-$ baseline) over all 14 settings; $r=0.43$.}\label{fig:deficit}
+\end{figure}
+
+\subsection{What the audio$-$silence delta contains}\label{sec:deltacomp}
+Table~\ref{tab:delta_full} (appendix) gives the full per-layer decomposition; Fig.~\ref{fig:deltavar} plots it. In the first half of every network, source-dataset identity explains 33--50\,\% of the delta's variance and task domain 14--25\,\%, log duration 5--10\,\%, the gold letter 1--2\,\%. In the last quarter, dataset identity falls to 9--17\,\%, the gold letter rises to 2.5--8\,\% (17\,\% at layer 28/36 of \OTs), and the change of predicted letter explains 8--35\,\%. The mean delta direction (``a signal is present'') has cosine 0.5--0.7 with individual deltas early and 0.3--0.4 late.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{rep_delta_variance.png}
+\caption{Variance of the audio$-$silence delta explained by nuisance (dataset, domain, duration) and decision variables (gold letter, predicted-letter change), by layer.}\label{fig:deltavar}
+\end{figure}
+
+\insight{The contrast the paper aggregates is dominated, in the layers it aggregates, by \emph{which recording source and domain the clip comes from}, not by anything about the answer. A steering vector built from it mostly tells the final position ``this is a FSD/AudioSet/MusicCaps-style clip'', which is why in-domain references (mean of other clips from the same source) rather than silence were suggested for any further contrast, and why Design B tried them (Sec.~\ref{sec:designs}).}

@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\adjustbox{max width=\linewidth}{\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{model} & \textbf{layer} & \textbf{dataset id} & \textbf{task} & \textbf{log-dur} & \textbf{gold letter} & \textbf{predicted-letter change} & \textbf{cos($\delta$\_i, mean $\delta$)} & \textbf{PC1 share} \\
+\midrule
+Qwen2-Audio-7B-Instruct & 9/32 & 46 & 24 & 5.5 & 1.9 & 5.3 & 0.46 & 0.20 \\
+Qwen2-Audio-7B-Instruct & 17/32 & 21 & 11 & 2.5 & 4.0 & 9.4 & 0.41 & 0.10 \\
+Qwen2-Audio-7B-Instruct & 25/32 & 9 & 4 & 0.9 & 4.4 & 13.0 & 0.30 & 0.06 \\
+Qwen2-Audio-7B-Instruct & 32/32 & 9 & 4 & 1.1 & 2.5 & 8.0 & 0.28 & 0.05 \\
+R1-AQA & 9/32 & 46 & 24 & 5.5 & 1.9 & 4.5 & 0.47 & 0.20 \\
+R1-AQA & 17/32 & 18 & 9 & 2.1 & 5.3 & 12.2 & 0.42 & 0.10 \\
+R1-AQA & 25/32 & 10 & 4 & 1.0 & 7.0 & 26.8 & 0.31 & 0.14 \\
+R1-AQA & 32/32 & 14 & 7 & 1.7 & 4.5 & 17.1 & 0.29 & 0.12 \\
+Qwen2.5-Omni-7B & 8/28 & 34 & 15 & 7.6 & 0.9 & 3.5 & 0.64 & 0.18 \\
+Qwen2.5-Omni-7B & 15/28 & 28 & 12 & 4.8 & 1.0 & 3.4 & 0.58 & 0.12 \\
+Qwen2.5-Omni-7B & 22/28 & 9 & 3 & 0.9 & 5.5 & 15.3 & 0.39 & 0.19 \\
+Qwen2.5-Omni-7B & 28/28 & 10 & 2 & 0.6 & 5.2 & 12.8 & 0.32 & 0.49 \\
+Qwen2.5-Omni-3B & 10/36 & 39 & 23 & 7.6 & 1.1 & 3.7 & 0.69 & 0.28 \\
+Qwen2.5-Omni-3B & 19/36 & 36 & 22 & 4.2 & 1.1 & 3.3 & 0.66 & 0.24 \\
+Qwen2.5-Omni-3B & 28/36 & 8 & 2 & 0.6 & 17.0 & 35.3 & 0.36 & 0.33 \\
+Qwen2.5-Omni-3B & 36/36 & 15 & 4 & 1.6 & 8.0 & 17.1 & 0.43 & 0.54 \\
+Voxtral-Mini-3B & 8/30 & 33 & 14 & 6.1 & 0.8 & 4.0 & 0.73 & 0.24 \\
+Voxtral-Mini-3B & 16/30 & 29 & 14 & 5.0 & 0.9 & 4.6 & 0.65 & 0.21 \\
+Voxtral-Mini-3B & 23/30 & 17 & 9 & 2.2 & 5.5 & 17.3 & 0.50 & 0.17 \\
+Voxtral-Mini-3B & 30/30 & 15 & 5 & 1.7 & 2.5 & 9.4 & 0.44 & 0.16 \\
+\bottomrule
+\end{tabular}}
+\caption{Fraction of the audio$-$silence delta variance explained by nuisance and decision variables, by layer (five models, original option order). Dataset id = source dataset identity; task = task domain; log-dur = log clip duration; cos = mean cosine between individual deltas and the mean delta; PC1 share = variance share of the first principal component.}\label{tab:delta_full}
+\end{table}

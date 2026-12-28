@@ -1,0 +1,70 @@
+\section{What does work: label-free debiasing and permutation aggregation}\label{sec:works}
+
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{lrlrlrlrrr}
+\toprule
+\textbf{procedure} & \multicolumn{2}{c}{\textbf{\OTs{} ($B$ 73.81)}} & \multicolumn{2}{c}{\textbf{\QAs{} ($B$ 65.13)}} & \multicolumn{2}{c}{\textbf{\VXs{} ($B$ 59.75)}} & \textbf{forwards} & \textbf{audio segments} & \textbf{ms / item (\OTs{} / \QAs{} / \VXs)} \\
+ & $\Delta$ & CI & $\Delta$ & CI & $\Delta$ & CI & & & \\
+\midrule
+label-free silence-prior debias (debias\_B) & $+0.14$ & [$-0.21$, $+0.50$] & $+2.20$ & [$+1.45$, $+2.96$] & $+0.65$ & [$-0.11$, $+1.41$] & 1 & 1 & 35 / 66 / 44 \\
+contrast $2z_B-z_{B_S}$ (cd\_B) & $+0.63$ & [$-0.44$, $+1.72$] & $+1.65$ & [$+0.76$, $+2.57$] & $+0.41$ & [$-0.57$, $+1.38$] & 2 & 2 & 70 / 131 / 87 \\
+$B$/$L$ mean log-probability (avg\_BL) & $+0.11$ & [$-0.48$, $+0.69$] & $+0.35$ & [$-0.22$, $+0.96$] & $+2.37$ & [$+1.46$, $+3.27$] & 2 & 3 & 91 / 173 / 121 \\
+8-path template vote (pool\_vote) & $-0.21$ & [$-0.79$, $+0.35$] & $+0.29$ & [$-0.20$, $+0.79$] & $+1.75$ & [$+0.87$, $+2.64$] & 8 & 11 & 344 / 653 / 466 \\
+3-rotation content aggregation (perm3\_B) & $+0.80$ & [$-0.02$, $+1.63$] & $+4.89$ & [$+3.79$, $+6.01$] & $+2.49$ & [$+1.34$, $+3.63$] & 3 & 3 & 106 / 197 / 131 \\
+$K$-rotation content aggregation (perm\_agg\_B) & $+1.29$ & [$+0.23$, $+2.37$] & $+6.47$ & [$+4.80$, $+8.13$] & $+2.95$ & [$+1.40$, $+4.50$] & $K$ & $K$ & 141 / 262 / 174 \\
+\bottomrule
+\end{tabular}}
+\caption{Equal-budget label-free procedures (TFO-04 part D), item-level over all rotations, cluster-bootstrap CIs. Latency estimated from TFO-03 timings on an RTX 5090.}\label{tab:bars}
+\end{sidewaystable}
+
+\begin{table}[htbp]\centering\scriptsize
+\adjustbox{max width=\textwidth}{\begin{tabular}{llrrlrr}
+\toprule
+\textbf{model} & \textbf{procedure} & \textbf{acc} & \textbf{$\Delta$\pp} & \textbf{95\% CI or 5--95\% subset range} & \textbf{forwards} & \textbf{labels} \\
+\midrule
+\QAs{} & 4-rotation content vote & 70.90 & $+5.74$ & [$+4.19$, $+7.27$] & $K$ & 0 \\
+ & 4-rotation log-prob average & 71.30 & $+6.14$ & [$+4.49$, $+7.78$] & $K$ & 0 \\
+ & silence-prior debias (prior from all items) & 67.34 & $+2.18$ & [$+1.44$, $+2.92$] & 1 & 0 \\
+ & audio-prior debias (all items) & 66.36 & $+1.20$ & [$+0.66$, $+1.74$] & 1 & 0 \\
+ & mismatch-prior debias (all items) & 67.09 & $+1.92$ & [$+1.20$, $+2.64$] & 1 & 0 \\
+ & silence-prior debias, prior from 20 unlabeled items (50 draws) & 67.30 & $+2.14$ & [$+1.44$, $+2.77$]; 100\% of draws positive & 1 & 0 \\
+ & \quad from 50 items & 67.35 & $+2.18$ & [$+1.73$, $+2.55$]; 100\% & 1 & 0 \\
+ & \quad from 100 items & 67.41 & $+2.19$ & [$+1.81$, $+2.58$]; 100\% & 1 & 0 \\
+\OTs{} & 4-rotation content vote & 75.70 & $+1.91$ & [$+0.96$, $+2.90$] & $K$ & 0 \\
+ & 4-rotation log-prob average & 75.00 & $+1.21$ & [$+0.18$, $+2.26$] & $K$ & 0 \\
+ & silence-prior debias (all items) & 73.72 & $-0.07$ & [$-0.45$, $+0.29$] & 1 & 0 \\
+ & silence-prior debias, 20 items & 73.67 & $-0.12$ & [$-0.29$, $+0.05$]; 12\% positive & 1 & 0 \\
+\VXs{} & 4-rotation content vote & 62.70 & $+2.65$ & [$+1.25$, $+4.08$] & $K$ & 0 \\
+ & 4-rotation log-prob average & 63.00 & $+2.95$ & [$+1.37$, $+4.54$] & $K$ & 0 \\
+ & silence-prior debias (all items) & 60.46 & $+0.42$ & [$-0.35$, $+1.20$] & 1 & 0 \\
+ & silence-prior debias, 20 items & 60.34 & $+0.32$ & [$+0.08$, $+0.48$]; 98\% positive & 1 & 0 \\
+\bottomrule
+\end{tabular}}
+\caption{TFO-02: position-bias corrections. The silence-estimated prior beats the audio-estimated prior on \QAs{} ($+2.2$ vs.\ $+1.2$) because the audio prior absorbs correct answers. Twenty unlabeled items suffice to estimate the prior.}\label{tab:debias}
+\end{table}
+
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{llrrrr}
+\toprule
+\textbf{subset (items)} & \textbf{model} & \textbf{native} & \textbf{4-rotation vote ($\Delta$, CI)} & \textbf{silence-prior debias ($\Delta$, CI)} & \textbf{TFO-01 rule ($\Delta$, CI)} \\
+\midrule
+all (1000) & \QAs{} & 65.2 & 70.9 ($+5.7$ [$+4.16$, $+7.25$]) & 66.4 ($+1.2$ [$+0.66$, $+1.72$]) & 64.1 ($-1.0$ [$-1.68$, $-0.40$]) \\
+ & \OTs{} & 73.8 & 75.7 ($+1.9$ [$+0.95$, $+2.89$]) & 73.7 ($-0.1$ [$-0.46$, $+0.23$]) & 71.7 ($-2.1$ [$-2.83$, $-1.34$]) \\
+ & \VXs{} & 60.0 & 62.6 ($+2.6$ [$+1.15$, $+4.02$]) & 60.4 ($+0.3$ [$-0.34$, $+0.98$]) & 54.4 ($-5.7$ [$-6.80$, $-4.56$]) \\
+silence-wrong, any model (819) & \QAs{} & 60.8 & 66.1 ($+5.2$ [$+3.46$, $+7.05$]) & 61.8 ($+0.9$ [$+0.36$, $+1.55$]) & 59.6 ($-1.3$) \\
+ & \OTs{} & 69.3 & 71.4 ($+2.2$ [$+1.06$, $+3.25$]) & 69.1 ($-0.1$) & 67.1 ($-2.1$) \\
+ & \VXs{} & 53.7 & 55.9 ($+2.3$ [$+0.63$, $+3.96$]) & 53.9 ($+0.3$) & 48.7 ($-5.0$) \\
+silence-wrong, all three models (267) & \QAs{} & 49.6 & 51.3 ($+1.7$ [$-1.39$, $+5.02$]) & 50.0 ($+0.4$ [$-0.55$, $+1.37$]) & 48.9 ($-0.7$) \\
+ & \OTs{} & 53.3 & 52.8 ($-0.5$ [$-2.47$, $+1.46$]) & 53.0 ($-0.4$) & 52.4 ($-0.9$) \\
+ & \VXs{} & 37.7 & 36.3 ($-1.4$ [$-4.12$, $+1.41$]) & 37.9 ($+0.2$) & 37.1 ($-0.6$) \\
+silence-wrong in all rotations, all three (59) & \QAs{} & 36.9 & 39.0 ($+2.1$ [$-2.97$, $+7.63$]) & 38.1 ($+1.3$) & 36.4 ($-0.4$) \\
+ & \OTs{} & 43.6 & 45.8 ($+2.1$ [$-1.27$, $+5.93$]) & 43.6 ($+0.0$) & 42.4 ($-1.3$) \\
+ & \VXs{} & 27.1 & 25.4 ($-1.7$ [$-6.36$, $+2.97$]) & 27.5 ($+0.4$) & 28.8 ($+1.7$) \\
+\bottomrule
+\end{tabular}}
+\caption{Label-free procedures on the audio-necessary subsets (TFO-02). On the 267-item intersection no procedure moves accuracy beyond noise.}\label{tab:subset_methods}
+\end{sidewaystable}
+
+\reading{Two procedures give reliable gains without labels, and neither is audio-specific. (i) Aggregating the model's content preference over option rotations: $+5.7$ to $+6.5$ on \QAs, $+1.2$ to $+1.9$ on \OTs, $+2.6$ to $+3.0$ on \VXs{} for $K$ forwards, and 60--80\,\% of that already with three. It works because half of the items receive different answers under different option orders (rotation consistency 46--75\,\%). (ii) Subtracting a silence-estimated letter prior: $+2.2$ on \QAs{} from 20 unlabeled items in one forward, nothing on the unbiased \OTs, $+0.3$ to $+0.7$ on \VXs. The silence prior beats the audio prior because the audio-run marginal contains the correct answers. Both gains vanish on the 267-item audio-necessary subset (Table~\ref{tab:subset_methods}): they recover items the model could already answer under a better option order, not items it cannot hear. For \VXs{} the gap between averaging ($+2.95$) and debiasing ($+0.42$) shows that its inconsistency is item-level instability rather than a global letter prior, which is also why any procedure that averages two of its runs (avg\_BL $+2.37$, pool\_vote $+1.75$, $RR$ $+2.43$, crop XC $+1.88$) looks like a gain on this model.}
+
+\insight{Every reliable inference-time gain we found is a variance-reduction or bias-correction of the \emph{decision}, not an increase in the \emph{evidence}. That is the right null model for new methods: a method that claims to make the model listen better must beat permutation aggregation at equal compute and must move the audio-necessary subset.}

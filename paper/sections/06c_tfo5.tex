@@ -1,0 +1,90 @@
+\section{TFO-05: controlled replication of seven published training-free methods}\label{sec:tfo5}
+
+\subsection{Methods as implemented}
+\begin{table}[htbp]\centering\scriptsize
+\adjustbox{max width=\textwidth}{\begin{tabular}{lp{7.2cm}p{5.4cm}r}
+\toprule
+\textbf{method (source)} & \textbf{implementation} & \textbf{main setting; sensitivity variants} & \textbf{forwards} \\
+\midrule
+MATA \cite{mata} & pre-softmax scores of the last query token to audio keys multiplied by $(1+\alpha)$ in all heads of a layer band (custom attention + mask interface) & $\alpha=0.1$, proportional mid layers (\QAs{} 11--23, \OTs{} 13--26, \VXs{} 11--21); $\alpha\in\{0.05, 0.2\}$, literal layers 10--20, silence-input control & 1 (eager) \\
+AAD \cite{aad} & $(1+\alpha)z_{\rm audio}-\alpha z_{\rm blank}$ on the letter log-softmax, blank = zero waveform; offline from the $B$ / $B_S$ caches & $\alpha=1$ (= cd\_B); $\alpha=0.5$ & 2 \\
+TCD \cite{tcd} & slow path = Hann-blurred audio ($W\in[8,30]$ ms, RMS preserved); $d^+={\rm relu}(z-\tilde z)$ on Top16$(z)\cup$Top8$(\tilde z)$; gate $g=\min(2r\hat H^{1/2},1)$ with $r$ = last-token audio-attention mass over the last 4 decoder layers; $W$, $\lambda$ from encoder stability $S$ & paper default; $W=8$, $W=30$ ms, no gate, signed difference, slow path alone & 2 (eager) \\
+VTI-audio \cite{vti} (adapted) & direction = PC1 of the per-layer time-mean change under random 100 ms zeroing (ratio 0.75 / 0.5; 20 copies $\times$ 50 clips), scaled by the mean shift norm, injected at every encoder layer or at the projector & encoder, $\alpha=0.5$, mask 0.75; $\alpha\in\{0.1, 0.2, 1.0\}$, mask 0.5, projector site & 1 \\
+Attention-guided crop \cite{crop} (analogue) & relative saliency = $B$ attention $\div$ generic-prompt attention; window $\max(3\,{\rm s}, 0.3\cdot{\rm dur})$; XC = original clip + crop appended & XC; crop only (C); random window & 2 segments \\
+Sink neutralisation \cite{sink} (analogue) & LLM-input audio embeddings with norm $>5\times$ the row median replaced by the mean (pre-registered site); post hoc: encoder last-layer or every-layer outlier frames replaced by the mean of the nearest non-outlier neighbours & LLM input; encoder last / all layers & 1 \\
+Prompt-programme vote (DCASE 2026 \cite{dcase}) & 5 instruction variants (P0, elimination, acoustic expert, counterfactual, letter-only); majority over option contents, ties by mean log-softmax & vote; mean log-softmax; each variant alone & 5 \\
+\bottomrule
+\end{tabular}}
+\caption{TFO-05 methods. All variants run on all 3{,}974 rows per model; $B_{\rm eager}$ is the numerical control for the eager-attention path (argmax agrees with $B$ in 98.2 / 99.4 / 97.5\,\% of rows; $\Delta$ $-0.02$ / $+0.03$ / $+0.29$).}\label{tab:tfo5_methods}
+\end{table}
+
+\subsection{Main results}
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{llrlrrrlrlll}
+\toprule
+\textbf{model} & \textbf{method (main variant)} & \textbf{$\Delta$} & \textbf{95\% CI} & \textbf{$p$} & \textbf{Holm (21)} & \textbf{debiased $\Delta$} & \textbf{CI} & \textbf{silence-wrong $\Delta$} & \textbf{CI} & \textbf{silence-input control} & \textbf{verdict} \\
+\midrule
+\OTs{} ($B$ 73.81; perm3 $+0.80$) & MATA & $-0.09$ & [$-0.46$, $+0.27$] & 0.635 & 1.000 & $-0.01$ & [$-0.42$, $+0.39$] & $+0.88$ & [$-0.03$, $+1.89$] & $+0.26$ (same gain) & no \\
+ & AAD $\alpha$=1 & $+0.63$ & [$-0.44$, $+1.72$] & 0.258 & 1.000 & $+0.47$ & [$-0.60$, $+1.57$] & $+13.04$ & [$+9.29$, $+17.08$] & --- & no \\
+ & TCD & $+0.24$ & [$-0.26$, $+0.74$] & 0.352 & 1.000 & $+0.02$ & [$-0.45$, $+0.50$] & $+2.61$ & [$+0.99$, $+4.41$] & --- & no \\
+ & VTI-audio & $-20.99$ & [$-23.57$, $-18.41$] & 0.000 & 0.000 & $-21.20$ & [$-23.77$, $-18.62$] & $-3.53$ & [$-6.60$, $-0.59$] & --- & no \\
+ & crop XC & $-1.17$ & [$-2.21$, $-0.20$] & 0.024 & 0.283 & $-1.14$ & [$-2.19$, $-0.12$] & $+1.14$ & [$-1.61$, $+4.00$] & --- & no \\
+ & sink & $0.00$ & [0, 0] & 1.000 & 1.000 & $0.00$ & --- & $0.00$ & --- & --- & no (0 rows changed) \\
+ & prompt vote & $+0.17$ & [$-0.19$, $+0.53$] & 0.373 & 1.000 & $+0.03$ & [$-0.43$, $+0.49$] & $+1.50$ & [$+0.33$, $+2.73$] & --- & no \\
+\QAs{} ($B$ 65.13; perm3 $+4.89$) & MATA & $+0.15$ & [$-0.10$, $+0.40$] & 0.333 & 1.000 & $+0.10$ & [$-0.18$, $+0.38$] & $+0.28$ & [$-0.09$, $+0.67$] & $-0.02$ & no \\
+ & AAD $\alpha$=1 & $+1.65$ & [$+0.76$, $+2.57$] & 0.001 & 0.011 & $+0.30$ & [$-0.57$, $+1.20$] & $+4.55$ & [$+2.30$, $+6.82$] & --- & no (letter prior) \\
+ & TCD & $+0.82$ & [$+0.19$, $+1.46$] & 0.011 & 0.160 & $+0.61$ & [$+0.01$, $+1.19$] & $+1.36$ & [$-0.23$, $+3.07$] & --- & no ($<$ perm3, $<$ debias) \\
+ & VTI-audio & $-23.36$ & [$-25.65$, $-21.15$] & 0.000 & 0.000 & $-23.59$ & [$-25.92$, $-21.25$] & $-1.77$ & [$-4.73$, $+1.12$] & --- & no \\
+ & crop XC & $-1.94$ & [$-3.07$, $-0.84$] & 0.001 & 0.011 & $-1.96$ & [$-3.19$, $-0.76$] & $+1.96$ & [$-0.15$, $+4.08$] & --- & no \\
+ & sink & $0.00$ & [0, 0] & 1.000 & 1.000 & $0.00$ & --- & $0.00$ & --- & --- & no (0 rows changed) \\
+ & prompt vote & $+0.09$ & [$-0.36$, $+0.54$] & 0.690 & 1.000 & $-2.11$ & [$-2.87$, $-1.34$] & $-0.08$ & [$-0.95$, $+0.80$] & --- & no \\
+\VXs{} ($B$ 59.75; perm3 $+2.49$) & MATA & $+0.47$ & [$+0.11$, $+0.83$] & 0.016 & 0.213 & $+0.02$ & [$-0.38$, $+0.45$] & $+1.62$ & [$+0.73$, $+2.60$] & $+0.35$ (same gain) & no (letter prior) \\
+ & AAD $\alpha$=1 & $+0.41$ & [$-0.57$, $+1.38$] & 0.426 & 1.000 & $+0.28$ & [$-0.64$, $+1.22$] & $+4.12$ & [$+1.96$, $+6.40$] & --- & no \\
+ & TCD & $+0.70$ & [$+0.25$, $+1.16$] & 0.002 & 0.037 & $+0.51$ & [$-0.00$, $+1.04$] & $+1.43$ & [$+0.34$, $+2.53$] & --- & no ($<$ perm3) \\
+ & VTI-audio & $-1.77$ & [$-2.80$, $-0.75$] & 0.001 & 0.012 & $-1.77$ & [$-2.79$, $-0.76$] & $+0.66$ & [$-1.32$, $+2.58$] & --- & no \\
+ & crop XC & $+1.88$ & [$+0.63$, $+3.15$] & 0.004 & 0.059 & $+1.20$ & [$-0.11$, $+2.47$] & $+6.40$ & [$+3.61$, $+9.29$] & --- & no (audio repetition) \\
+ & sink & $0.00$ & [0, 0] & 1.000 & 1.000 & $0.00$ & --- & $0.00$ & --- & --- & no (0 rows changed) \\
+ & prompt vote & $-0.04$ & [$-0.75$, $+0.68$] & 0.917 & 1.000 & $-0.70$ & [$-1.65$, $+0.28$] & $+2.83$ & [$+1.34$, $+4.36$] & --- & no \\
+\bottomrule
+\end{tabular}}
+\caption{TFO-05 main comparisons (item-level over all rotations). ``debiased'' applies the fixed label-free silence-prior debias to both the variant and $B$; ``silence-wrong'' is the subset with $B=B_S\ne$ gold at $r=0$ (153 / 265 / 228 items; $B$ accuracy there 16.7 / 29.8 / 16.9\,\%). Equal-budget bars per model: debias\_B $+0.14$ / $+2.20$ / $+0.65$; cd\_B $+0.63$ / $+1.65$ / $+0.41$; perm3\_B $+0.80$ / $+4.89$ / $+2.49$. 0 of 21 comparisons satisfy the pre-registered replication rule.}\label{tab:tfo5_main}
+\end{sidewaystable}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{tfo5_delta.png}
+\caption{TFO-05: every variant's $\Delta$ vs.\ $B$ with 95\,\% CI on the three models; dashed line = perm3\_B, dotted = debias\_B. \todo{regenerate with English labels}}\label{fig:tfo5}
+\end{figure}
+
+\subsection{Per-method analysis}
+Full per-variant tables (accuracy, raw / debiased / subset $\Delta$ with CIs, changed rows, fixes and breaks) are Tables~\ref{tab:tfo5_all_omni3b}--\ref{tab:tfo5_all_voxtral} in the appendix; Holm values in Table~\ref{tab:tfo5_holm}.
+
+\paragraph{MATA.} Zero at every $\alpha$ and layer set on \OTs{} ($-0.15$ to $+0.25$) and \QAs{} ($-0.00$ to $+0.18$). On \VXs{} every variant is $+0.38$ to $+0.47$ with CIs just above zero, but the debiased $\Delta$ is $-0.12$ to $+0.20$ and the \emph{same} operation on silence input raises $B_S$ by $+0.35$: amplifying attention to the audio keys shifts the letter marginal, which happens to help a model that over-predicts A. The paper reports $+5.4$ on \QAs; we see $+0.15$ [$-0.10$, $+0.40$] on the same model. Changed rows are 30--115 out of 3{,}974.
+
+\paragraph{AAD.} With $\alpha=1$ it is identical to cd\_B. On \QAs{} the raw $+1.65$ (Holm 0.011) shrinks to $+0.30$ n.s.\ after debias, and the silence-wrong subset gain ($+4.55$) is also what debias alone gives there: the blank-audio contrast is the letter prior again. $\alpha=0.5$ is marginally better after debias on \VXs{} ($+0.74$ [$+0.01$, $+1.50$]) but below debias\_B $+0.65$ plus noise and far below perm3.
+
+\paragraph{TCD.} The only method with a Holm-significant positive main comparison (\VXs{} $+0.70$, $p=0.037$; \QAs{} $+0.82$, Holm 0.16). Three facts explain it. (i) The gate $g=\min(2r\hat H^{1/2},1)$ depends on the last-4-layer attention mass $r$ on the audio: $r\approx0.05$ on \OTs{} (mean gate 0.053), so the method is switched off there; $r\approx0.29$ / 0.25 on \QAs{} / \VXs. (ii) The ``slow path'' alone scores 54.0 / 46.0 / 46.9, within 2 points of the silence run (52.5 / 42.8 / 45.5): a Hann blur of 8--30 ms is a 70--250 Hz low-pass that removes almost everything the model uses, so $z-\tilde z$ is, up to the gate and the positive-part clipping, $z_B-z_{B_S}$ and TCD is a gated AAD. Removing the gate makes the debiased gain vanish ($-0.26$ / $+0.33$ / $-0.01$) while inflating the silence-wrong gain ($+11.7$ / $+2.8$ / $+3.3$), exactly as AAD. (iii) After debias the gain is $+0.02$ / $+0.61$ / $+0.51$, below the single-forward debias on \QAs{} ($+2.20$) and below three-forward permutation aggregation everywhere.
+
+\paragraph{VTI-audio.} The encoder-site direction destroys accuracy at $\alpha\ge0.5$ (52.8 / 41.8 / 58.0; $\alpha=1$: 52.5 / 36.3 / 44.2), is still negative at $\alpha=0.2$ ($-1.20$ / $-3.75$ / $+0.39$ n.s.) and at the post-hoc $\alpha=0.1$ ($-0.28$ / $-1.33$ / $-0.14$); the projector site is within $-0.5$ of zero. The collapsed accuracies equal the silence accuracies: the ``stability'' direction, scaled to the mean shift norm, overwrites the clip-specific content.
+
+\paragraph{Attention-guided crop.} Negative on \OTs{} and \QAs{} for every window (XC $-1.17$ / $-1.94$; crop only $-5.3$ / $-6.1$; random $-4.5$ / $-7.4$). On \VXs{} XC is $+1.88$ but the crop alone is $-4.2$ and a random window $-4.7$: the gain is the appended second segment, the same audio-repetition effect as $RR$ in TFO-03 ($+2.43$), and after debias it is $+1.20$ n.s. The attention-selected window is not better than a random one for any model (relative saliency $\approx$ random, $+0.2$ to $-0.8$).
+
+\paragraph{Sink neutralisation.} The pre-registered site (LLM-input audio embeddings) contains no outlier at the $5\times$-median threshold in any model (max/median $<2$): 0 rows change. This led to the encoder diagnostic below.
+
+\paragraph{Prompt-programme vote.} $+0.17$ / $+0.09$ / $-0.04$. Each individual programme is at or below P0 (elimination $-0.50$ / $-1.63$ / $-3.04$; counterfactual $-0.02$ / $-0.56$ / $-0.93$; acoustic expert $-0.17$ / $-0.12$ / $+0.21$; letter-only $+0.33$ / $-0.02$ / $-1.91$), so a vote over them cannot beat the best member. The debiased $-2.11$ on \QAs{} is an artefact of comparing a one-hot vote (which cannot be debiased) against a debiased $B$.
+
+\subsection{Encoder massive activations: present in all three models, inert for the answer}
+\input{sections/gen_enc_sink}
+\reading{All three audio encoders develop massive-norm frames from layer 21 of 32 in 96--100\,\% of clips (Fig.~\ref{fig:encsink}). The positions are architectural: \OTs{} has one per 100-frame attention chunk at chunk offset 26--27; \QAs{} has about seven at fixed early positions ($\approx32$ and $86$ mod 100, inside the valid audio); \VXs{} has about eighteen concentrated at relative position 0.78--0.98, i.e.\ in the zero-padding tail of the 30-s window. Each model's tail (pooling, post-LayerNorm, projector) normalises them away before the language model (LLM-input max/median $<2$). Post-hoc neutralisation at the encoder: replacing last-layer outlier frames by neighbour means changes 54 / 70 / 127 rows and gives $+0.07$ / $+0.00$ / $+0.03$; doing it at every layer gives $-0.24$ / $-0.55$ / $-0.85$ (debiased $-0.15$ / $-1.07$ / $-1.02$).}
+
+\insight{Attention-sink frames in audio encoders are a structural feature (chunk boundaries, padding), not a defect that hides acoustic content: removing them never helps and removing them everywhere hurts. The vision-language ``sink neutralisation'' story does not transfer to these LALMs.}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\textwidth]{tfo5_enc_sink.png}
+\caption{Per-layer max/median frame norm (log scale) and share of clips with outlier frames, three audio encoders. \todo{regenerate with English labels}}\label{fig:encsink}
+\end{figure}
+
+\subsection{Verdict}
+\input{sections/gen_tfo5_holm}
+Zero of 21 comparisons satisfies the replication rule. Two methods have a Holm-significant raw gain (AAD on \QAs, TCD on \VXs) and both are explained: the first by the letter prior (debiased $+0.30$ n.s.), the second by being a gated contrast whose debiased gain ($+0.51$) is below equal-compute alternatives.
+
+\insight{Across seven published methods and three models the only positive signals have one shape: $z_{\rm audio}$ minus the logits of a degraded input (silence, blank, blurred). That shape is a prior correction with a letter instruction and a generic sharpening without one, and in both cases one scalar at the logits, or one extra option order, gets the same or more.}

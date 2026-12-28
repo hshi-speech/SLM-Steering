@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\tiny
+\adjustbox{max width=\linewidth}{\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{family} & \textbf{strength curve (acc \%)} & \textbf{CV acc} & \textbf{$\Delta$ vs baseline} & \textbf{McNemar (+/$-$, p)} & \textbf{calibrated (best strength) $\Delta$} & \textbf{gated CV acc (p)} & \textbf{flips: fixed-ignored / fixed-other / broken} \\
+\midrule
+A/spec20 & 0.5:66.2 1.0:66.0 1.5:65.9 2.0:66.2 3.0:66.3 & 65.8 & -0.3 & +6/$-$9, p=0.607 & +0.1 & 66.9 (p=0.021) & 2 / 4 / 9 \\
+A/rand20\_s0 & 0.5:65.8 1.0:66.1 1.5:66.1 2.0:66.5 3.0:66.7 & 66.4 & +0.3 & +8/$-$5, p=0.581 & -0.7 & 66.8 (p=0.065) & 4 / 4 / 5 \\
+A/rand20\_s1 & 0.5:66.0 1.0:66.3 1.5:66.0 2.0:66.2 3.0:66.0 & 66.1 & +0.0 & +4/$-$4, p=1.000 & +0.1 & 66.3 (p=0.688) & 1 / 3 / 4 \\
+A/rand20\_s2 & 0.5:66.2 1.0:65.8 1.5:65.7 2.0:65.7 3.0:66.0 & 66.2 & +0.1 & +4/$-$3, p=1.000 & -0.1 & 66.0 (p=1.000) & 3 / 1 / 3 \\
+A/speclayers\_allheads & 0.5:65.9 1.0:65.9 1.5:65.5 2.0:65.2 3.0:63.9 & 65.6 & -0.5 & +6/$-$11, p=0.332 & -0.4 & 65.2 (p=0.078) & 4 / 2 / 11 \\
+A/allheads & 0.5:66.3 1.0:64.5 1.5:62.7 2.0:60.2 3.0:46.4 & 66.3 & +0.2 & +13/$-$11, p=0.839 & -0.1 & 66.4 (p=0.581) & 10 / 3 / 11 \\
+\bottomrule
+\end{tabular}}
+\caption{Design A, attention amplification toward the audio span (Qwen2-Audio-7B-Instruct, rotated options; baseline 66.1, calibrated 67.7). Strength curve = accuracy at attention bias $b$; CV = strength chosen by 5-fold CV; gated = intervene only when the correctness probe is below a CV threshold; flips = predictions changed (fixed ignored-audio / fixed other / broken).}\label{tab:designA}
+\end{table}

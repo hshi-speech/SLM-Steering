@@ -1,0 +1,48 @@
+\section{Information audit: is anything left unread?}\label{sec:audit}
+
+\subsection{Method}
+All probes are ridge regressions (dual form) with $\lambda$ and, where stated, the layer chosen by nested 5-fold CV stratified by task; every number is held out. Probe targets: the gold letter from the final-position residual (audio run, silence run, and their delta); correctness from the residual and from the per-layer audio-attention mass; question-free option content from mean- and last-pooled audio-token states, mapped to the e5 sentence embedding of the gold option and scored by cosine ranking over the options (with a learned text-prior control that sees only the question and options); task domain and source dataset from the pooled audio tokens. The reference for every ``readout gap'' is the 8-parameter letter calibration of Sec.~\ref{sec:controls}, because a probe on 800 training items can exploit the same letter prior.
+
+\subsection{Readout gap at the final position}
+\begin{sidewaystable}[p]\centering\scriptsize
+\adjustbox{width=24.3cm,max height=16cm}{\begin{tabular}{lrrrrrrrrl}
+\toprule
+\textbf{model} & \textbf{model acc} & \textbf{calib.\ letter logits} & \textbf{calib.\ audio+silence logits} & \textbf{probe audio (last layer)} & \textbf{probe audio (best, nested)} & \textbf{probe silence} & \textbf{probe delta} & \textbf{lens peak (layer)} & \textbf{correctness AUC probe / attention} \\
+\midrule
+\QA{} & 62.9 & 69.8 & 70.2 & 70.7 & 69.9 (L24) & 52.0 & 61.6 & 64.8 (L26) & 0.84 / 0.57 \\
+\RA{} & 65.7 & 69.1 & 68.9 & 71.4 & 68.5 (L19) & 49.7 & 64.3 & 65.8 (L25) & 0.83 / 0.56 \\
+\OS{} & 74.7 & 76.2 & 76.3 & 77.2 & 75.7 (L25) & 59.3 & 73.4 & 75.7 (L23) & 0.87 / 0.59 \\
+\OT{} & 73.6 & 74.8 & 74.8 & 74.1 & 74.6 (L27) & 56.5 & 71.3 & 74.3 (L32) & 0.85 / 0.59 \\
+\VX{} & 63.7 & 63.8 & 63.2 & 66.8 & 66.2 (L18) & 52.9 & 63.0 & 63.7 (L29) & 0.80 / 0.65 \\
+\bottomrule
+\end{tabular}}
+\caption{Gold-letter probes on the final-position representation vs.\ the model and vs.\ letter-logit calibration (nested 5-fold CV, \%). McNemar, representation probe vs.\ calibration (probe-only correct / calibration-only correct, $p$): \QAs{} 63/62, 1.000; \RA{} 58/64, 0.651; Omni-7B 29/34, 0.615; \OTs{} 24/26, 0.888; \VXs{} 71/47, 0.034.}\label{tab:readout}
+\end{sidewaystable}
+
+\reading{A probe on the final-position residual beats the model by $+7.0$, $+2.8$, $+1.0$, $+1.0$ and $+2.5$ points, but a probe on the model's own 8 letter logits (a per-letter calibration) recovers the same amount on four of five models (McNemar $p=1.0$, 0.65, 0.62, 0.89); only \VXs{} shows a residual $+2.4$ ($p=0.034$, best-of-grid). Table~\ref{tab:gap_decomp} decomposes the probe's fixes: on \QAs{}, of the 147 items the probe fixes, 115 are also fixed by a text-only (silence) probe and only 23 need the audio delta; the pattern is the same on the other models (82/15, 34/14, 25/15, 53/14). A logit lens on intermediate layers never beats the final layer by more than noise (peak 64.8 at L26 for \QAs{} vs.\ 62.9 at the output). The correctness probe on the residual reaches AUC 0.80--0.87 whereas the audio-attention mass reaches 0.56--0.65 per layer (0.67--0.78 with the paper's selected heads): the model knows when it is wrong far better than its attention does, so any adaptive gating should read the residual, not attention.}
+\input{sections/gen_gap_decomp}
+\input{sections/gen_pertask_probe}
+
+\subsection{What the audio-token stream carries}
+\input{sections/gen_content_probes}
+\reading{Task domain is decodable at 93--97\,\% and source dataset at 81--85\,\% (majority 21.5\,\%) from the mean audio-token state at every layer. A question-free probe from the pooled audio-token state to the gold option's text embedding reaches only 36--41\,\% (chance 25.5\,\%), barely above the learned text-prior control (36.1\,\%); the final position reaches 45--58\,\%, the text positions 44--48\,\%. Per sub-category (Table~\ref{tab:subcat}), pooled audio-token content is strong for speaker-role, sound-event and tone questions ($+21$ to $+41$ over the text prior) and absent for emotion-per-speaker, stress counting, tempo and music-temporal questions ($\le0$). Mean pooling destroys order and count information by construction, so these zeros say that the information is not in the pooled mean, not that it is absent from the token sequence.}
+
+\subsection{Error taxonomy and consensus}
+\begin{table}[htbp]\centering\small
+\adjustbox{max width=\textwidth}{\begin{tabular}{lrrrrr}
+\toprule
+\textbf{model} & \textbf{both right} & \textbf{fixed by audio} & \textbf{audio hurt} & \textbf{ignored (same wrong letter)} & \textbf{misheard (changed, still wrong)} \\
+\midrule
+\QA{} & 327 & 302 & 31 & 266 & 74 \\
+\RA{} & 332 & 325 & 61 & 204 & 78 \\
+\OS{} & 502 & 245 & 44 & 151 & 58 \\
+\OT{} & 474 & 262 & 48 & 147 & 69 \\
+\VX{} & 429 & 208 & 48 & 234 & 81 \\
+\bottomrule
+\end{tabular}}
+\caption{Error taxonomy from the audio vs.\ silence predictions (counts out of 1000, original order). Items right in $k$ of the five models: $k=0$: 102, 1: 87, 2: 116, 3: 110, 4: 168, 5: 417.}\label{tab:taxonomy}
+\end{table}
+
+\reading{Errors are mostly ``ignored'' (147--266 per model: the audio leaves the wrong silence answer unchanged) and ``misheard'' (58--81); ``audio hurt'' is rare (31--61). 102 items are wrong in all five models and 417 right in all. Sub-categories wrong-in-all at $\ge17\,\%$ are music Temporal Reasoning (36\,\%), Emotion Flip (30\,\%), Counting (28\,\%), Emotion State summarisation (25\,\%), Harmony (18\,\%), Rhythm \& Tempo (17\,\%) and Phonemic Stress (17\,\%). In these the final-position probe beats the calibrated model by at most $+2$ and the pooled audio-token content probe is at or below the text prior (Table~\ref{tab:subcat}): the information is not linearly present anywhere we looked, i.e.\ an encoding/pooling floor rather than a readout gap. Music Temporal Reasoning is the extreme case: the model is at 30.4\,\% while always answering the sub-category's majority letter gives 48.2\,\%, and the silence probe (45.4) is above the model with audio.}
+
+\insight{Three independent instruments agree: the final-position probe, the letter calibration and the pooled-content probe all say that what the model does not answer correctly is not sitting unread in its representations. The ``reading-out'' picture that motivates final-position steering has no target on MMAU; the hard sub-categories are temporal, counting and per-speaker questions, exactly those a pooled or final-position summary cannot carry.}

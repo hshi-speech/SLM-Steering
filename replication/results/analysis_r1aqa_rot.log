@@ -1,0 +1,43 @@
+model: mispeech/r1-aqa layers: 32 heads: 32 eps: 1e-05
+N=1000  baseline acc=67.90  by task={'speech': 61.56, 'sound': 75.38, 'music': 66.77}
+  silence-only acc=42.20  flip-rate=46.5%  acc(flipped)=70.1 acc(unflipped)=66.0
+  noise-only acc=41.50  flip-rate=48.1%  acc(flipped)=68.6 acc(unflipped)=67.2
+[CD ref=silence] cv=67.40 oracle=67.90 (alpha=0.0) p=0.332 by_task={'speech': 62.46, 'sound': 74.77, 'music': 64.97}
+[CD ref=noise] cv=68.10 oracle=68.10 (alpha=0.1) p=0.625 by_task={'speech': 61.56, 'sound': 75.68, 'music': 67.07}
+[single-layer raw ref=silence] cv=68.20 oracle=68.60 (layer=18,beta=12) p=0.648 by_task={'speech': 61.56, 'sound': 75.38, 'music': 67.66}
+[last_layer raw ref=silence] cv=67.10 oracle=67.90 (beta=1.5) p=0.243
+[all_uniform raw ref=silence] cv=67.90 oracle=68.00 (beta=0.25) p=1
+[last_quarter_uniform raw ref=silence] cv=68.00 oracle=68.00 (beta=0.25) p=1
+[mid_third_uniform raw ref=silence] cv=67.30 oracle=68.30 (beta=48) p=0.441
+[single-layer raw ref=noise] cv=68.00 oracle=68.60 (layer=17,beta=12) p=1 by_task={'speech': 62.76, 'sound': 75.08, 'music': 66.17}
+[last_layer raw ref=noise] cv=66.80 oracle=67.30 (beta=0.25) p=0.0522
+[all_uniform raw ref=noise] cv=68.00 oracle=68.00 (beta=0.25) p=1
+[last_quarter_uniform raw ref=noise] cv=67.40 oracle=67.40 (beta=0.25) p=0.267
+[mid_third_uniform raw ref=noise] cv=68.10 oracle=68.40 (beta=8) p=0.727
+[single-layer normmatch ref=silence] cv=68.60 oracle=68.80 (layer=18,beta=2) p=0.143 by_task={'speech': 61.86, 'sound': 75.68, 'music': 68.26}
+[last_layer normmatch ref=silence] cv=67.40 oracle=67.90 (beta=0.1) p=0.442
+[all_uniform normmatch ref=silence] cv=67.90 oracle=68.00 (beta=0.1) p=1
+[last_quarter_uniform normmatch ref=silence] cv=67.40 oracle=68.00 (beta=0.1) p=0.383
+[mid_third_uniform normmatch ref=silence] cv=67.60 oracle=68.20 (beta=6) p=0.755
+[single-layer normmatch ref=noise] cv=67.90 oracle=68.60 (layer=19,beta=1) p=1 by_task={'speech': 62.46, 'sound': 75.38, 'music': 65.87}
+[last_layer normmatch ref=noise] cv=68.00 oracle=68.00 (beta=0.1) p=1
+[all_uniform normmatch ref=noise] cv=67.90 oracle=68.00 (beta=0.1) p=1
+[last_quarter_uniform normmatch ref=noise] cv=67.80 oracle=67.80 (beta=0.1) p=1
+[mid_third_uniform normmatch ref=noise] cv=67.80 oracle=68.40 (beta=2) p=1
+top-10 heads by |rho| (all data): [(27, 3, -0.338), (23, 8, 0.327), (30, 6, -0.308), (20, 10, 0.303), (20, 13, 0.294), (23, 10, 0.289), (28, 1, -0.282), (21, 14, -0.263), (20, 17, 0.255), (27, 25, 0.25)]
+[listening K=10] AUC=0.731 random=0.561±0.029 Aspec flipped=0.050 vs 0.034 p=1.88e-05
+[specialist K=10 raw ref=silence] cv=67.50 p=0.388 random=67.67±0.24 by_task={'speech': 61.26, 'sound': 75.08, 'music': 66.17} layers(fold0)=[20, 21, 23, 26, 27, 28, 30] beta(fold0)=3
+[specialist K=10 raw ref=noise] cv=67.80 p=1 random=67.96±0.07 by_task={'speech': 61.26, 'sound': 75.38, 'music': 66.77} layers(fold0)=[20, 21, 23, 26, 27, 28, 30] beta(fold0)=0.25
+[specialist K=10 normmatch ref=silence] cv=67.90 p=1 random=67.75±0.22 by_task={'speech': 61.56, 'sound': 75.38, 'music': 66.77} layers(fold0)=[20, 21, 23, 26, 27, 28, 30] beta(fold0)=0.1
+[specialist K=10 normmatch ref=noise] cv=67.50 p=0.344 random=67.72±0.21 by_task={'speech': 61.56, 'sound': 75.08, 'music': 65.87} layers(fold0)=[20, 21, 23, 26, 27, 28, 30] beta(fold0)=0.5
+[listening K=20] AUC=0.742 random=0.569±0.027 Aspec flipped=0.103 vs 0.085 p=7.56e-07
+[specialist K=20 raw ref=silence] cv=67.90 p=1 random=67.73±0.18 by_task={'speech': 61.26, 'sound': 75.38, 'music': 67.07} layers(fold0)=[15, 18, 19, 20, 21, 22, 23, 26, 27, 28, 30, 32] beta(fold0)=0.25
+[specialist K=20 raw ref=noise] cv=68.10 p=0.625 random=67.91±0.18 by_task={'speech': 61.56, 'sound': 75.68, 'music': 67.07} layers(fold0)=[15, 18, 19, 20, 21, 22, 23, 26, 27, 28, 30, 32] beta(fold0)=0.25
+[specialist K=20 normmatch ref=silence] cv=67.90 p=1 random=67.64±0.26 by_task={'speech': 61.56, 'sound': 75.38, 'music': 66.77} layers(fold0)=[15, 18, 19, 20, 21, 22, 23, 26, 27, 28, 30, 32] beta(fold0)=0.2
+[specialist K=20 normmatch ref=noise] cv=67.50 p=0.344 random=67.76±0.25 by_task={'speech': 61.56, 'sound': 75.08, 'music': 65.87} layers(fold0)=[15, 18, 19, 20, 21, 22, 23, 26, 27, 28, 30, 32] beta(fold0)=0.5
+[listening K=30] AUC=0.746 random=0.573±0.026 Aspec flipped=0.123 vs 0.105 p=7.42e-08
+[specialist K=30 raw ref=silence] cv=67.90 p=1 random=67.79±0.18 by_task={'speech': 61.26, 'sound': 75.38, 'music': 67.07} layers(fold0)=[15, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 30, 32] beta(fold0)=0.25
+[specialist K=30 raw ref=noise] cv=68.00 p=1 random=67.88±0.17 by_task={'speech': 61.56, 'sound': 75.38, 'music': 67.07} layers(fold0)=[15, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 30, 32] beta(fold0)=0.25
+[specialist K=30 normmatch ref=silence] cv=67.90 p=1 random=67.71±0.22 by_task={'speech': 61.56, 'sound': 75.38, 'music': 66.77} layers(fold0)=[15, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 30, 32] beta(fold0)=0.2
+[specialist K=30 normmatch ref=noise] cv=67.50 p=0.344 random=67.77±0.19 by_task={'speech': 61.56, 'sound': 75.08, 'music': 65.87} layers(fold0)=[15, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 30, 32] beta(fold0)=0.75
+saved results/analysis_r1aqa_rot.json
