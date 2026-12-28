@@ -1,0 +1,1079 @@
+{
+ "omni3b": {
+  "B": {
+   "file": "../TFO-03/cache/cond_omni3b_B.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "8042a83",
+    "finished": "2026-12-22 11:49:50",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 448.0422747861097,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.035281307995319366,
+   "hard_pred_only": false
+  },
+  "F": {
+   "file": "../TFO-03/cache/cond_omni3b_F.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q X O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:17:46",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 448.0422747861097,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.0352170392870903,
+   "hard_pred_only": false
+  },
+  "FQ": {
+   "file": "../TFO-03/cache/cond_omni3b_FQ.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 11:54:18",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 462.4348263714142,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.03558340668678284,
+   "hard_pred_only": false
+  },
+  "RQ": {
+   "file": "../TFO-03/cache/cond_omni3b_RQ.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 11:58:46",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 462.4348263714142,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.03558216616511345,
+   "hard_pred_only": false
+  },
+  "FN": {
+   "file": "../TFO-03/cache/cond_omni3b_FN.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "N X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:22:13",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 462.18696527428284,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.03556890785694122,
+   "hard_pred_only": false
+  },
+  "L": {
+   "file": "../TFO-03/cache/cond_omni3b_L.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:06:03",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 827.5435329642678,
+   "mean_audio_tokens": 726.2174131857071,
+   "mean_forward_sec": 0.05555112287402153,
+   "hard_pred_only": false
+  },
+  "RR": {
+   "file": "../TFO-03/cache/cond_omni3b_RR.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X X Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:13:21",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 827.5435329642678,
+   "mean_audio_tokens": 726.2174131857071,
+   "mean_forward_sec": 0.055544719099998474,
+   "hard_pred_only": false
+  },
+  "LN": {
+   "file": "../TFO-03/cache/cond_omni3b_LN.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X N X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:44:39",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 827.2956718671364,
+   "mean_audio_tokens": 726.2174131857071,
+   "mean_forward_sec": 0.05554359033703804,
+   "hard_pred_only": false
+  },
+  "B_S": {
+   "file": "../TFO-03/cache/cond_omni3b_B_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:49:05",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 448.0422747861097,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.0351981483399868,
+   "hard_pred_only": false
+  },
+  "FQ_S": {
+   "file": "../TFO-03/cache/cond_omni3b_FQ_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:53:32",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 462.4348263714142,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.035572897642850876,
+   "hard_pred_only": false
+  },
+  "RQ_S": {
+   "file": "../TFO-03/cache/cond_omni3b_RQ_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "S Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:57:58",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 462.4348263714142,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.035574086010456085,
+   "hard_pred_only": false
+  },
+  "LS": {
+   "file": "../TFO-03/cache/cond_omni3b_LS.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:29:41",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 827.5435329642678,
+   "mean_audio_tokens": 726.2174131857071,
+   "mean_forward_sec": 0.055548880249261856,
+   "hard_pred_only": false
+  },
+  "LM": {
+   "file": "../TFO-03/cache/cond_omni3b_LM.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q M Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 12:37:10",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 828.1847005535984,
+   "mean_audio_tokens": 726.8585807750377,
+   "mean_forward_sec": 0.05560382455587387,
+   "hard_pred_only": false
+  },
+  "XNSQO": {
+   "file": "../TFO-03/cache/cond_omni3b_XNSQO.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X N S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:05:27",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 827.2956718671364,
+   "mean_audio_tokens": 726.2174131857071,
+   "mean_forward_sec": 0.05554147809743881,
+   "hard_pred_only": false
+  },
+  "B_dup": {
+   "file": "../TFO-03/cache/cond_omni3b_B_dup.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 16:28:33",
+    "attn": "sdpa",
+    "note": "embedding-insertion control (not a native prompt)"
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 448.0422747861097,
+   "mean_audio_tokens": 363.10870659285354,
+   "mean_forward_sec": 0.023738497868180275,
+   "hard_pred_only": false
+  },
+  "X": {
+   "file": "../TFO-01/cache/perm_omni3b.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "audio"
+   },
+   "hard_pred_only": false
+  },
+  "S": {
+   "file": "../TFO-01/cache/perm_omni3b.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "silence"
+   },
+   "hard_pred_only": false
+  },
+  "M": {
+   "file": "../TFO-01/cache/perm_omni3b.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "mismatch"
+   },
+   "hard_pred_only": false
+  }
+ },
+ "q2a_instruct": {
+  "B": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_B.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:11:44",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 453.44640161046806,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.0655469298362732,
+   "hard_pred_only": false
+  },
+  "F": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_F.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q X O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:40:28",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 453.44640161046806,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.06568028777837753,
+   "hard_pred_only": false
+  },
+  "FQ": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_FQ.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:16:21",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 467.83895319577255,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.06655970960855484,
+   "hard_pred_only": false
+  },
+  "RQ": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_RQ.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:20:59",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.97483643683945,
+   "mean_tokens": 467.83895319577255,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.06655395030975342,
+   "hard_pred_only": false
+  },
+  "FN": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_FN.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "N X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:45:06",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 467.5910920986412,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.06657051295042038,
+   "hard_pred_only": false
+  },
+  "L": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_L.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:28:26",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.9496728736789,
+   "mean_tokens": 838.3517866129844,
+   "mean_audio_tokens": 725.0256668344238,
+   "mean_forward_sec": 0.10749821364879608,
+   "hard_pred_only": false
+  },
+  "RR": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_RR.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X X Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:35:54",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.97483643683945,
+   "mean_tokens": 838.3517866129844,
+   "mean_audio_tokens": 725.0256668344238,
+   "mean_forward_sec": 0.10748530924320221,
+   "hard_pred_only": false
+  },
+  "LN": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_LN.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X N X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 14:07:29",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.9496728736789,
+   "mean_tokens": 838.103925515853,
+   "mean_audio_tokens": 725.0256668344238,
+   "mean_forward_sec": 0.1074691191315651,
+   "hard_pred_only": false
+  },
+  "B_S": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_B_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 14:12:03",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.92450931051837,
+   "mean_tokens": 453.44640161046806,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.06569577753543854,
+   "hard_pred_only": false
+  },
+  "FQ_S": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_FQ_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 14:16:41",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.8238550578762,
+   "mean_tokens": 467.83895319577255,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.06658570468425751,
+   "hard_pred_only": false
+  },
+  "RQ_S": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_RQ_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "S Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 14:21:19",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.77352793155511,
+   "mean_tokens": 467.83895319577255,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.06659241020679474,
+   "hard_pred_only": false
+  },
+  "LS": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_LS.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 13:52:33",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.89934574735783,
+   "mean_tokens": 838.3517866129844,
+   "mean_audio_tokens": 725.0256668344238,
+   "mean_forward_sec": 0.10749651491641998,
+   "hard_pred_only": false
+  },
+  "LM": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_LM.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q M Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 14:00:01",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.92450931051837,
+   "mean_tokens": 839.3548062405637,
+   "mean_audio_tokens": 726.0286864620031,
+   "mean_forward_sec": 0.10759887099266052,
+   "hard_pred_only": false
+  },
+  "XNSQO": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_XNSQO.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X N S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "be29674",
+    "finished": "2026-12-22 14:28:46",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.9496728736789,
+   "mean_tokens": 838.103925515853,
+   "mean_audio_tokens": 725.0256668344238,
+   "mean_forward_sec": 0.10751786828041077,
+   "hard_pred_only": false
+  },
+  "B_dup": {
+   "file": "../TFO-03/cache/cond_q2a_instruct_B_dup.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 16:39:26",
+    "attn": "sdpa",
+    "note": "embedding-insertion control (not a native prompt)"
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 453.44640161046806,
+   "mean_audio_tokens": 362.5128334172119,
+   "mean_forward_sec": 0.04400448128581047,
+   "hard_pred_only": false
+  },
+  "X": {
+   "file": "../TFO-01/cache/perm_q2a_instruct.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "audio"
+   },
+   "hard_pred_only": false
+  },
+  "S": {
+   "file": "../TFO-01/cache/perm_q2a_instruct.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "silence"
+   },
+   "hard_pred_only": false
+  },
+  "M": {
+   "file": "../TFO-01/cache/perm_q2a_instruct.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "mismatch"
+   },
+   "hard_pred_only": false
+  }
+ },
+ "voxtral": {
+  "B": {
+   "file": "../TFO-03/cache/cond_voxtral_B.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 14:38:52",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 468.53573225968796,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.04356544837355614,
+   "hard_pred_only": false
+  },
+  "F": {
+   "file": "../TFO-03/cache/cond_voxtral_F.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q X O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:12:31",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.92450931051837,
+   "mean_tokens": 468.53573225968796,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.04934481531381607,
+   "hard_pred_only": false
+  },
+  "FQ": {
+   "file": "../TFO-03/cache/cond_voxtral_FQ.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 14:42:42",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.84901862103673,
+   "mean_tokens": 482.9675390035229,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.045784883201122284,
+   "hard_pred_only": false
+  },
+  "RQ": {
+   "file": "../TFO-03/cache/cond_voxtral_RQ.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 14:47:09",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 482.9675390035229,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.04800836741924286,
+   "hard_pred_only": false
+  },
+  "FN": {
+   "file": "../TFO-03/cache/cond_voxtral_FN.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "N X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:18:58",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.97483643683945,
+   "mean_tokens": 482.7176648213387,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.053510457277297974,
+   "hard_pred_only": false
+  },
+  "L": {
+   "file": "../TFO-03/cache/cond_voxtral_L.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 14:56:50",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.9496728736789,
+   "mean_tokens": 884.1625566180171,
+   "mean_audio_tokens": 800.3900352289884,
+   "mean_forward_sec": 0.07718953490257263,
+   "hard_pred_only": false
+  },
+  "RR": {
+   "file": "../TFO-03/cache/cond_voxtral_RR.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X X Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:05:53",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.92450931051837,
+   "mean_tokens": 884.1625566180171,
+   "mean_audio_tokens": 800.3900352289884,
+   "mean_forward_sec": 0.07696699351072311,
+   "hard_pred_only": false
+  },
+  "LN": {
+   "file": "../TFO-03/cache/cond_voxtral_LN.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X N X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:40:45",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.92450931051837,
+   "mean_tokens": 883.912682435833,
+   "mean_audio_tokens": 800.3900352289884,
+   "mean_forward_sec": 0.07123413681983948,
+   "hard_pred_only": false
+  },
+  "B_S": {
+   "file": "../TFO-03/cache/cond_voxtral_B_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:44:16",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.97483643683945,
+   "mean_tokens": 468.53573225968796,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.043472569435834885,
+   "hard_pred_only": false
+  },
+  "FQ_S": {
+   "file": "../TFO-03/cache/cond_voxtral_FQ_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "Q S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:47:54",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.97483643683945,
+   "mean_tokens": 482.9675390035229,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.0452839657664299,
+   "hard_pred_only": false
+  },
+  "RQ_S": {
+   "file": "../TFO-03/cache/cond_voxtral_RQ_S.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "S Q Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:51:33",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.97483643683945,
+   "mean_tokens": 482.9675390035229,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.04528142511844635,
+   "hard_pred_only": false
+  },
+  "LS": {
+   "file": "../TFO-03/cache/cond_voxtral_LS.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:28:13",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.97483643683945,
+   "mean_tokens": 884.1625566180171,
+   "mean_audio_tokens": 800.3900352289884,
+   "mean_forward_sec": 0.07737766206264496,
+   "hard_pred_only": false
+  },
+  "LM": {
+   "file": "../TFO-03/cache/cond_voxtral_LM.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q M Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:34:28",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 883.879466532461,
+   "mean_audio_tokens": 800.1069451434323,
+   "mean_forward_sec": 0.07126031070947647,
+   "hard_pred_only": false
+  },
+  "XNSQO": {
+   "file": "../TFO-03/cache/cond_voxtral_XNSQO.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X N S Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 15:57:48",
+    "attn": "sdpa",
+    "note": null
+   },
+   "first_token_letter_rate": 99.92450931051837,
+   "mean_tokens": 883.912682435833,
+   "mean_audio_tokens": 800.3900352289884,
+   "mean_forward_sec": 0.07124964892864227,
+   "hard_pred_only": false
+  },
+  "B_dup": {
+   "file": "../TFO-03/cache/cond_voxtral_B_dup.npz",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (resolution 0.125 at |z| in [16,32)) stored as float32",
+   "has_logits": true,
+   "template": "X Q O",
+   "source": {
+    "run": "TFO-03",
+    "code_version": "9fef426",
+    "finished": "2026-12-22 16:15:33",
+    "attn": "sdpa",
+    "note": "embedding-insertion control (not a native prompt)"
+   },
+   "first_token_letter_rate": 100.0,
+   "mean_tokens": 468.53573225968796,
+   "mean_audio_tokens": 400.1950176144942,
+   "mean_forward_sec": 0.024305706843733788,
+   "hard_pred_only": false
+  },
+  "X": {
+   "file": "../TFO-01/cache/perm_voxtral.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "audio"
+   },
+   "hard_pred_only": false
+  },
+  "S": {
+   "file": "../TFO-01/cache/perm_voxtral.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "silence"
+   },
+   "hard_pred_only": false
+  },
+  "M": {
+   "file": "../TFO-01/cache/perm_voxtral.pt",
+   "rows": 3974,
+   "letters": 8,
+   "stored_dtype": "float32",
+   "precision": "bf16 model logits (eager attention) stored as float32",
+   "has_logits": true,
+   "template": "X Q O (P0)",
+   "source": {
+    "run": "TFO-01",
+    "cond": "mismatch"
+   },
+   "hard_pred_only": false
+  }
+ }
+}

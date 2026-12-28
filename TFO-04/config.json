@@ -1,0 +1,35 @@
+{
+  "name": "TFO-04",
+  "title": "Training-Free Acoustic Evidence Verification: can acoustic support select among disagreeing inference paths without labels?",
+  "preregistered": "2026-12-22",
+  "mode": "offline, CPU only; reads existing caches; no new forward passes, no audio, no new prompts, no training / fitting of probes, thresholds, weights or routers",
+  "sources": {
+    "tfo03_caches": "../TFO-03/cache/cond_<tag>_<cond>.npz (native letter logits, bf16 model output stored as float32; conditions B F FQ RQ FN B_S FQ_S RQ_S L RR LN LS LM XNSQO B_dup)",
+    "tfo01_caches": "../TFO-01/cache/perm_<tag>.pt (X real / S silence / M same-domain mismatch; same rows)",
+    "items": "../TFO-01/results/items.json (1000 items, 904 clips, K = 4/2/5/8 for 948/27/24/1 items, 3974 rows)",
+    "silence_prior": "mean silence letter softmax over all TFO-01 rows (label-free; the TFO-02 'silence prior')"
+  },
+  "models": ["omni3b", "q2a_instruct", "voxtral"],
+  "paths": {"main_pair": ["B", "L"], "controls": [["B", "RR"], ["B", "FQ"], ["B", "B_dup"]], "normal_pool": ["B", "F", "FQ", "RQ", "FN", "L", "RR", "LN"],
+            "excluded_from_pool": ["B_S", "FQ_S", "RQ_S", "LS", "LM", "XNSQO", "B_dup", "TFO-01 X/S/M"]},
+  "definitions": {
+    "a": "argmax over the K valid letters of B", "b": "argmax of L (or of the path under study)", "disagreement": "a != b; other rows are kept as B",
+    "d_c": "z_c(b) - z_c(a) on native letter logits of condition c, for the fixed content pair (a, b) of the row",
+    "G": "-d_B (gap of b behind a in B)", "u": "1[b = gold] - 1[a = gold]: +1 fix, -1 break, 0 wrong-to-wrong (never dropped)",
+    "acoustic": {"dS": "d_B - d_B_S", "d2S": "d_L - d_LS", "d2M": "d_L - d_LM", "dS01": "d_X - d_S (TFO-01)", "dM01": "d_X - d_M (TFO-01)"},
+    "support_strength": {"flat": "|dS| <= 0.125 (one bf16 step)", "moderate": "0.125 < |dS| <= 0.5", "strong": "|dS| > 0.5"},
+    "negative_controls": "standalone d_B_S, d_LS, d_LM, d_S; contrastive 2 z_B - z_B_S"
+  },
+  "main_rule": {"name": "main", "rule": "if argmax B == argmax L keep; else accept b iff rank of b in B == 2 AND dS > 0 AND d_L > G; ties (d_L == G, dS == 0) keep B",
+                "inputs": ["B", "L", "B_S"], "labels_used": 0, "note": "d_L > G  <=>  d_L + d_B > 0  <=>  the equal-weight average of B and L prefers b over a"},
+  "ablations": {"abl_no_dS": "rank2 AND d_L > G", "abl_no_rank": "dS > 0 AND d_L > G", "abl_dS_only": "dS > 0", "abl_plus_2seg": "main AND d2S > 0 AND d2M > 0 (diagnostic only; uses LS, LM)"},
+  "comparators": ["B", "L", "RR", "avg_BL (mean log-softmax of B and L)", "cd_B (2 z_B - z_B_S)", "pool_vote", "pool_mean", "debias_B (fixed silence prior)", "perm_agg_B (all K rotations)", "perm3_B (3 consecutive cyclic rotations from the current one; K<3 uses all, flagged)",
+                  "eq_lowG / eq_strong_dL / eq_random (same number of flips as main, 100 random repetitions)"],
+  "main_comparisons_per_model": ["main-B", "main-abl_no_dS", "main-avg_BL", "main-perm3_B"],
+  "holm": "12 comparisons (3 models x 4) in one family",
+  "stats": {"bootstrap": "10000 paired cluster bootstrap over audio md5 (item-level scores)", "randomisation": "cluster sign-flip, 10000", "coverage_points": [0.1, 0.25, 0.5, 1.0], "oracle_random_orders": 1000, "stratum_permutations": 1000},
+  "tertiles": "label-free tertiles of G and d_L over the disagreement rows of each model",
+  "decision_thresholds": {"coverage_insufficient_if_oracle_gain_pp_below": 2.0, "unselectable_if_retained_fraction_below": 0.25, "signal_informative_if_auroc_at_least": 0.60},
+  "seeds": {"bootstrap": 0, "randomisation": 1, "oracle_orders": 2, "stratum_perm": 3, "eq_random": 4},
+  "no_gold_in_predict": "predict.py never imports the gold table; tests shuffle / delete gold and check predictions are unchanged"
+}
