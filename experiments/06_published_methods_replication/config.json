@@ -2,7 +2,7 @@
   "name": "TFO-05",
   "title": "Replicating published training-free LALM interventions under a controlled protocol (rotation, letter-prior debias, silence-wrong subset, 3-rotation aggregation bar)",
   "preregistered": "2026-12-22",
-  "data": {"parquet": "/home/zixiongsu/steering/data/mmau/test_mini.parquet", "items": "../TFO-01/results/items.json", "pairing": "../TFO-01/results/pairing_<tag>.json", "rows": 3974, "baseline_caches": "../TFO-03/cache/cond_<tag>_{B,B_S}.npz (same prompts, sdpa)"},
+  "data": {"parquet": "/home/zixiongsu/steering/data/mmau/test_mini.parquet", "items": "../02_intermediate_layer_lens/results/items.json", "pairing": "../02_intermediate_layer_lens/results/pairing_<tag>.json", "rows": 3974, "baseline_caches": "../04_question_first_listening/cache/cond_<tag>_{B,B_S}.npz (same prompts, sdpa)"},
   "models_run_order": ["omni3b", "q2a_instruct", "voxtral"],
   "models": {"omni3b": {"hf": "Qwen/Qwen2.5-Omni-3B", "family": "qwenomni", "L": 36, "enc_L": 32}, "q2a_instruct": {"hf": "Qwen/Qwen2-Audio-7B-Instruct", "family": "qwen2audio", "L": 32, "enc_L": 32}, "voxtral": {"hf": "mistralai/Voxtral-Mini-3B-2507", "family": "voxtral", "L": 30, "enc_L": 32}},
   "protocol": {"rows": "all K cyclic rotations (3,974 rows / model), per-item mean then mean over items", "readout": "native letter logits at the answer position, argmax over the K valid letters (generation is not used)",

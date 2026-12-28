@@ -1,154 +1,120 @@
-# SLM-Steering: where do training-free "audio steering" gains come from?
+# SLM-Steering
 
-A diagnostic study of training-free interventions for large audio-language models (LALMs) on
-**MMAU test-mini** (1,000 items). It starts from a controlled replication of audio-minus-silence
-activation steering (arXiv 2603.06854) on five models and ends with a controlled replication of
-seven published training-free methods on three models. Every round is documented with its code,
-cached predictions, scores, figures and an HTML report; the LaTeX compendium in `paper/` collects
-all tables with analysis.
+**Where do training-free "audio steering" gains on large audio-language models come from?**
+A diagnostic study on MMAU test-mini (1,000 items), December 2026.
 
-**Claim.** On MMAU-style multiple-choice tasks, the gains reported for training-free audio
-steering and contrastive decoding are explained by two generic mechanisms that have nothing to do
-with audio: correction of the option-letter prior, and generic contrastive decoding. Once option
-order is rotated, letter priors are removed with a label-free debias, and the silence input is run
-as a control, no intervention beats the cheapest equal-budget baseline (averaging the model over
-three option rotations), on any of the models tested.
+Short answer: on multiple-choice audio QA the gains reported for training-free activation steering,
+contrastive decoding and their relatives come from two mechanisms that have nothing to do with audio,
+correction of the option-letter prior and generic contrastive decoding. Under three controls (rotate the
+option order, remove the letter prior without labels, run the same pipeline on silence) no intervention
+beats the cheapest equal-budget baseline, averaging the model over three option rotations. The errors that
+remain are an encoder/adapter feature-extraction floor that nothing on the decoder side can repair.
 
-## Headline findings
+## Start here
 
-| # | Finding | Where |
-|---|---|---|
-| 1 | Head localisation replicates (specialist heads have higher listening AUC than random heads, same layer set); the steering gain does not: CV gain is at most +1.9 pp on one model and indistinguishable from random head sets on all five. | `replication/results/README.md`, `ANALYSIS.md` |
-| 2 | The audio-minus-silence delta at the final position is mostly dataset identity, task domain and duration; the gold letter explains 1-8 % of its variance. Its useful component is "move back toward A": an 8-parameter letter calibration gains +6.9 pp on Qwen2-Audio, after which steering adds at most +0.8 pp anywhere. | `replication/results/AUDIT.md` |
-| 3 | A gold-letter probe on the final residual beats the model by +1 to +7 pp, but a probe on the model's own letter logits recovers the same amount on four of five models: there is no unread audio information at the readout. | `AUDIT.md`, `paper/sections/04_audit.tex` |
-| 4 | Attention boosting, in-span steering and contrastive decoding (incl. an audio-POPE yes/no task) are all null after rotation and calibration. | `replication/results/DESIGNS.md` |
-| 5 | The errors that remain are an upstream feature-extraction floor: "ignored-audio" items move the audio-span representation as much as corrected items do but the final position barely moves; captioning then answering from the caption loses 4-10 pp; the model cannot repair what the encoder did not extract. | `TFO-02/SUMMARY.md` |
-| 6 | Question-first / re-listen prompt templates, an intermediate-layer letter lens, and an offline acoustic-verification rule are all null or negative; Voxtral's +2.3 pp from a re-listen template equals plain audio repetition. | `TFO-01/`, `TFO-03/`, `TFO-04/` |
-| 7 | Controlled replication of MATA, AAD, TCD, VTI-audio, attention-guided crop, encoder-sink neutralisation and prompt-program voting on Qwen2.5-Omni-3B, Qwen2-Audio-7B-Instruct and Voxtral-Mini-3B: 0 of 21 pre-registered comparisons pass. Encoder "sink" frames emerge at layer 21/32 in all three models but are inert. The 3-rotation average baseline wins everywhere (+0.80 / +4.89 / +2.49 pp). | `TFO-05/DECISION.md`, `TFO-05/REPORT.html` |
+| | Directory | Question | Answer |
+|---|---|---|---|
+| 1 | [`experiments/01_audio_silence_steering`](experiments/01_audio_silence_steering) | Does audio-minus-silence steering (arXiv 2603.06854) replicate on five LALMs, and where do its gains come from? | Head localisation replicates, the gain does not; what gain there is equals a letter-prior correction. Attention boosting, in-span steering and contrastive decoding are null once controlled. |
+| 2 | [`experiments/02_intermediate_layer_lens`](experiments/02_intermediate_layer_lens) | When the model is wrong, do intermediate layers already "know" the answer, and can a frozen rule read it out? | No. The rule loses 1.0 to 5.7 pp on all three models; intermediate-layer support for the gold option is barely above chance. |
+| 3 | [`experiments/03_error_anatomy`](experiments/03_error_anatomy) | Are the remaining errors "not heard" (encoder) or "heard but unused" (decoder)? | Not heard: ignored-audio items move the audio span as much as corrected items, but the answer position never moves; captioning first does not help. |
+| 4 | [`experiments/04_question_first_listening`](experiments/04_question_first_listening) | Does knowing the question before listening, or re-listening with the question, extract better evidence? | No. All 14 templates are null; Voxtral's +2.3 pp from re-listening equals plain audio repetition. |
+| 5 | [`experiments/05_acoustic_verification_rule`](experiments/05_acoustic_verification_rule) | Can a frozen, label-free acoustic-evidence check decide between two readings of the same item? | No. The rule never beats its own no-signal ablation; the signal is mostly the letter prior again. Three-rotation averaging beats everything. |
+| 6 | [`experiments/06_published_methods_replication`](experiments/06_published_methods_replication) | Do seven published training-free methods (MATA, AAD, TCD, VTI-audio, attention-guided crop, encoder-sink neutralisation, prompt-program voting) survive the same controls? | 0 of 21 pre-registered comparisons pass on Qwen2.5-Omni-3B, Qwen2-Audio-7B-Instruct and Voxtral-Mini-3B. Encoder sinks exist in all three models and are inert. |
+| | [`paper/`](paper) | LaTeX compendium of every table with analysis (`main.pdf`, 55 pages) | |
+| | [`docs/`](docs) | [Experiment map](docs/EXPERIMENT_MAP.md) (internal code names, dates, dependencies), [protocol](docs/PROTOCOL.md), [glossary](docs/GLOSSARY.md), Chinese summaries | |
+
+Each experiment directory has a `README.md` with the same sections: question, design, result, files,
+how to reproduce, what it depends on. Experiments 2 to 6 were pre-registered: config, protocol and tests were
+committed before any result, and `results/CODE_VERSION_PREREG.txt` records that commit.
+
+## Findings in numbers
+
+Models: Qwen2-Audio-7B-Instruct (Q2A), R1-AQA, Qwen2.5-Omni-7B, Qwen2.5-Omni-3B (Omni-3B), Voxtral-Mini-3B
+(Voxtral). Experiments 2 to 6 use Omni-3B, Q2A and Voxtral. Numbers are accuracy in percentage points on MMAU test-mini.
+
+1. **Replication.** Baseline / silence-only / paper method (5-fold CV): Q2A 62.9 / 35.8 / 64.8; R1-AQA 65.7 / 39.3 / 65.4;
+   Omni-7B 74.7 / 54.6 / 73.9; Omni-3B 73.6 / 52.2 / 75.1; Voxtral 63.7 / 47.7 / 63.6. Twenty random head sets score the same
+   as the specialist heads (64.5 +- 0.5 on Q2A), although the specialist heads do have the higher listening AUC (0.73 vs 0.55).
+2. **The delta is the letter prior.** MMAU gold letters are A/B/C/D = 395/271/208/126; silence pushes Q2A from 201 to 79 "A" answers.
+   An 8-parameter letter calibration gains +6.9 on Q2A; after it, steering adds at most +0.8 on any model. After option rotation the
+   Q2A gain falls from +1.9 to +0.5.
+3. **Nothing is left unread.** A gold-letter probe on the final residual beats the model by +7.0 / +2.8 / +1.0 / +1.0 / +2.5, but a
+   probe on the model's own letter logits recovers the same on four of five models.
+4. **Designs after the audit** (attention boost, in-span steering, contrastive decoding incl. audio-POPE): all null on rotated Q2A.
+5. **Intermediate-layer lens rule:** -1.04 / -2.06 / -5.68 (Q2A / Omni-3B / Voxtral); only 23 to 26 % of its changes are corrections.
+6. **Error anatomy:** ignored-audio vs audio-corrected items, final-position displacement 0.18 vs 0.37 (Q2A), 0.19 vs 0.40 (Omni-3B,
+   Voxtral); caption-then-answer loses 4 to 10 pp; the label-free silence-prior debias helps only Q2A (+2.18 [+1.44, +2.92]).
+7. **Question-first / re-listen templates:** FQ-B -0.51 / -0.02 / +0.04; L-B -0.31 / +0.44 / +2.28, but audio repetition alone gives
+   Voxtral +2.43.
+8. **Acoustic-verification rule:** the acoustic signal's AUROC on disagreement rows is 0.56 / 0.68 / 0.62 against 0.53 / 0.76 / 0.56 for a
+   letter-prior-only signal; the frozen rule never beats its no-signal ablation.
+9. **Published methods** (Omni-3B / Q2A / Voxtral, vs baseline 73.81 / 65.13 / 59.75): MATA -0.09 / +0.15 / +0.47; AAD +0.63 / +1.65 / +0.41;
+   TCD +0.24 / +0.82 / +0.70; VTI-audio -20.99 / -23.36 / -1.77; crop -1.17 / -1.94 / +1.88; sink neutralisation 0 rows changed;
+   prompt vote +0.17 / +0.09 / -0.04. Three-rotation averaging: +0.80 / +4.89 / +2.49.
 
 ## Repository layout
 
 ```
-replication/      rounds 0-3: replication, information audit, rotation/calibration/prompt controls, three designs
-  *.py, run_*.sh  caching (cache_multi.py, cache_tokens.py), analysis (analyze.py, calib_steer.py, audit_*.py,
-                  intervene.py, cd_open.py, eval_*.py), document generators (step1_doc.py, audit_doc.py, designs_doc.py)
-  results/        analysis_*.json, calib_steer_*.json, audit_*.json, eval_*.json, cd_*.json, figs/, report.html,
-                  README.md (replication table), ANALYSIS.md (controls), AUDIT.md (audit), DESIGNS.md (designs),
-                  SUMMARY.md and STEERING_BRIEF.md (Chinese summaries)
-TFO-01/           intermediate-layer letter-lens correction rule (pre-registered; negative)
-TFO-02/           upstream diagnostics: representation flow, caption->answer, label-free debias, audio-required subset
-TFO-03/           "knowing what to listen for": question-first / re-listen templates (14 conditions x 3 models)
-TFO-04/           offline acoustic-evidence verification rule; equal-budget baselines (perm3_B, debias, ...)
-TFO-05/           controlled replication of seven published training-free methods (33 variants x 3 models)
-paper/            LaTeX compendium of every round (main.tex, sections/, figs/, gen_tables.py, built main.pdf)
-requirements.txt  key package pins; requirements-freeze.txt is the exact environment
+experiments/
+  01_audio_silence_steering/        code/ (all scripts of rounds 0-3) + results/{replication,controls,audit,designs}/
+  02_intermediate_layer_lens/       formerly TFO-01
+  03_error_anatomy/                 formerly TFO-02
+  04_question_first_listening/      formerly TFO-03
+  05_acoustic_verification_rule/    formerly TFO-04
+  06_published_methods_replication/ formerly TFO-05
+paper/                              main.tex, sections/, figs/, gen_tables.py, main.pdf
+docs/                               EXPERIMENT_MAP.md, PROTOCOL.md, GLOSSARY.md, SUMMARY_zh.md, STEERING_BRIEF_zh.md
+requirements.txt                    key pins (requirements-freeze.txt: exact environment)
 ```
 
-Each `TFO-0x/` directory is self-contained: `README.md` or `protocol.md` (pre-registration),
-`config.json`, a small package (`tfo*/`), `tests/`, `results/` (scores, predictions as `.jsonl`,
-`CODE_VERSION_PREREG.txt`), `figs/`, `REPORT.html`, `SUMMARY.md` and, where a decision rule was
-pre-registered, `DECISION.md`. Reports and summaries are in Chinese; code, configs and the paper are in English.
+Inside experiments 2 to 6 the layout is uniform: `README.md`, `protocol.md` or the README's protocol section,
+`config.json`, a small package (`tfo*/`), top-level pipeline scripts, `tests/`, `results/` (scores and `.jsonl`
+predictions), `figs/`, `REPORT.html` (self-contained, figures embedded), `SUMMARY.md`, and `DECISION.md` where a
+decision rule was pre-registered. Reports and summaries are written in Chinese; code, configs, READMEs and the paper
+are in English.
 
-## Rounds
+## Data and models
 
-| Round | Question | Models | Main result | Report |
-|---|---|---|---|---|
-| 0 Replication (Dec 18) | Does audio-minus-silence steering on specialist heads improve MMAU? | 5 | Localisation yes, gain no: paper method (CV) +1.9 / -0.3 / -0.8 / +1.5 / -0.1 pp; 20 random head sets score the same | `replication/results/README.md` |
-| 1 Information audit | What is in the delta, is anything unread at the readout? | 5 | Delta = dataset/domain/duration + letter prior; readout gap = calibration | `replication/results/AUDIT.md` |
-| 2 Controls | Does any gain survive option rotation, letter calibration, other prompt regimes (P1-P3)? | 5 (+ 4 regimes) | No; gains are letter-prior correction or generic contrastive decoding depending on regime | `replication/results/ANALYSIS.md` |
-| 3 Designs A/B/C | Attention boost, in-span steering, contrastive decoding (letter MCQ and audio-POPE) | Qwen2-Audio | All null | `replication/results/DESIGNS.md` |
-| TFO-01 (Dec 21) | Can an intermediate-layer letter lens recover acoustic evidence when the model is wrong? | 3 | Negative on all three (-1.0 to -5.7 pp); stop rule hit | `TFO-01/SUMMARY.md` |
-| TFO-02 (Dec 22) | Are remaining errors "not heard" or "heard but unused"? | 3 | Encoder/adapter floor; label-free debias +2.2 pp on Qwen2-Audio only | `TFO-02/SUMMARY.md` |
-| TFO-03 (Dec 22) | Does knowing the question before listening help? | 3 | All null; Voxtral +2.3 = audio repetition +2.4 | `TFO-03/SUMMARY.md` |
-| TFO-04 (Dec 22) | Can a frozen, label-free acoustic-verification rule net-correct disagreements? | 3 | Rule <= its no-signal ablation; 3-rotation averaging beats everything | `TFO-04/DECISION.md` |
-| TFO-05 (Dec 22-23) | Do published training-free methods survive the same controls? | 3 | 0 / 21; encoder sinks at layer 21 in all models, inert | `TFO-05/DECISION.md` |
-
-TFO-05 main variants (pp vs the unrotated-equivalent baseline B, Omni-3B / Qwen2-Audio / Voxtral;
-B = 73.81 / 65.13 / 59.75): MATA -0.09 / +0.15 / +0.47; AAD +0.63 / +1.65 / +0.41; TCD +0.24 / +0.82 / +0.70;
-VTI-audio -20.99 / -23.36 / -1.77; crop -1.17 / -1.94 / +1.88; sink neutralisation 0 rows affected;
-prompt-program vote +0.17 / +0.09 / -0.04; equal-budget 3-rotation average +0.80 / +4.89 / +2.49.
-The only Holm-significant positive result (TCD on Voxtral, +0.70) falls to +0.51 after the label-free debias,
-and its slow path alone scores like the silence input.
-
-## Models and data
-
-| Tag | Checkpoint | Family |
-|---|---|---|
-| `q2a_instruct` | Qwen/Qwen2-Audio-7B-Instruct | qwen2audio |
-| `r1aqa` | mispeech/r1-aqa | qwen2audio |
-| `qwen25omni` / `omni7b` | Qwen/Qwen2.5-Omni-7B (Thinker only) | qwenomni |
-| `omni3b` | Qwen/Qwen2.5-Omni-3B (Thinker only) | qwenomni |
-| `voxtral` | mistralai/Voxtral-Mini-3B-2507 | voxtral |
-
-Rounds 0-3 use all five; TFO-01 to TFO-05 use `omni3b`, `q2a_instruct`, `voxtral`.
-
-Data: MMAU test-mini as a Hugging Face `datasets` parquet at `data/mmau/test_mini.parquet` with columns
-`context` (audio bytes + path), `instruction`, `choices`, `answer`, `other_attributes` (1,000 rows,
-904 distinct audio files). TFO-02 verified that ids, questions, options and answers match the official
-MMAU metadata (v05.15.25) exactly. The audio and the parquet are not redistributed here; obtain MMAU
-from its official release and place the parquet at that path.
-
-## Protocol (shared by TFO-01 to TFO-05)
-
-* All K cyclic option rotations per item (3,974 rows per model); accuracy is the within-item mean over
-  rotations, then the mean over items. Scoring uses first-token option-letter logits.
-* Uncertainty: 10,000-sample paired bootstrap clustered on audio md5; cluster sign-flip test;
-  Holm correction over the pre-registered main comparisons of each round.
-* Controls: silence input (same pipeline on zero audio), mismatched audio, label-free silence-prior
-  debias (per-letter bias estimated from the model's own silence predictions, no labels), the
-  "silence-wrong" subset (items the silence input gets wrong at rotation 0), and equal-budget baselines
-  (`perm3_B` = average over three rotations, `perm_agg_B`, `cd_B`, `debias_B`, `avg_BL`, `pool_vote`).
-* Every TFO round has a pre-registered config and protocol committed before any result
-  (`results/CODE_VERSION_PREREG.txt` holds the commit hash), unit tests under `tests/`, and a frozen
-  decision rule evaluated in `DECISION.md`.
+MMAU test-mini as a Hugging Face `datasets` parquet (`context` audio, `instruction`, `choices`, `answer`,
+`other_attributes`; 1,000 rows, 904 audio files), expected at `data/mmau/test_mini.parquet`. Experiment 3 verified
+that ids, questions, options and answers match the official MMAU metadata (v05.15.25). Audio and parquet are not
+redistributed. Checkpoints: Qwen/Qwen2-Audio-7B-Instruct, mispeech/r1-aqa, Qwen/Qwen2.5-Omni-7B and -3B (Thinker only),
+mistralai/Voxtral-Mini-3B-2507.
 
 ## Reproducing
 
 ```bash
 uv venv .venv --python 3.12 && uv pip install -r requirements.txt --python .venv/bin/python
-# rounds 0-3 (GPU: caches ~1 GB per model/condition set; see run_*.sh for order)
-cd replication && ./run_all.sh && ./run_step1.sh && ./run_step1_post.sh && ./run_tokens.sh \
-  && ./run_audit_readout.sh && ./run_audit_content.sh && ./run_audit_delta.sh && ./run_interv.sh && ./run_cd.sh
-# each TFO round
-cd TFO-0x && ./run_all.sh && ../.venv/bin/python -m pytest -q tests
-# paper
+# experiment 1 (GPU): see experiments/01_audio_silence_steering/README.md for the script order
+# experiments 2-6: each directory has ./run_all.sh and tests
+cd experiments/0X_... && ./run_all.sh && ../../.venv/bin/python -m pytest -q tests
 cd paper && python gen_tables.py && tectonic main.tex
 ```
 
-Notes:
-* Scripts were run in place at `/home/zixiongsu/steering` and many hard-code that root, the
-  `.venv/bin/python` interpreter and `cache/` locations. To rerun elsewhere, clone to that path or
-  replace the prefix (`grep -rl /home/zixiongsu/steering . | xargs sed -i 's#/home/zixiongsu/steering#/your/path#'`).
-* Caches (final-position residuals, letter logits, head attention, per-condition `.npz`) total about
-  26 GB and are not included; every number in the reports is reproducible offline from them, and all
-  scores, predictions and figures derived from them are committed.
-* TFO-04 is CPU-only and reads the TFO-03 and TFO-01 caches; the other rounds need a GPU (wall-clock times are
-  recorded in each round's REPORT.html).
-* The paper builds with `tectonic` (XeTeX); no system TeX is required.
+The scripts were run in place at `/home/zixiongsu/steering` with the per-round directories named `TFO-01` to
+`TFO-05`, and many hard-code that root; `docs/EXPERIMENT_MAP.md` gives the name mapping. Model caches (about 26 GB)
+are not included; every score, prediction file and figure derived from them is.
 
 ## History and attribution
 
-The five `TFO-0x` directories were imported with `git subtree add` from the per-round repositories, so
-their commit hashes, including the pre-registration commits recorded in `CODE_VERSION_PREREG.txt`,
-are unchanged. The per-round repositories were committed under machine-local placeholder identities;
-`.mailmap` maps them to the repository owner. Three TFO-05 commits carried a wrong global git identity
-and were re-authored on import (5b211ed -> a33b13d, 14fad24 -> 2ce2a8f, 7c25a5b -> e06241f, trees
-identical); `TFO-05/DECISION.md`, `SUMMARY.md` and `REPORT.html` cite the new hash.
+Experiments 2 to 6 were imported from their per-round repositories with `git subtree`, so their commit hashes,
+including the pre-registration commits, are unchanged; the directories were then renamed (`git log --follow` works).
+Placeholder author identities are mapped in `.mailmap`. Three commits of experiment 6 were re-authored on import
+(5b211ed -> a33b13d, 14fad24 -> 2ce2a8f, 7c25a5b -> e06241f; identical trees) and its documents cite the new hashes.
 
 ## Status
 
-Diagnostic paper in preparation (`paper/main.pdf`, 55 pages, all tables with analysis). Open items:
-run the replication line on a second benchmark (full MMAU, MMAU-Pro or MMAR), add a non-Qwen-family
-model beyond Voxtral, frame-level token audit on frame-labelled data, English versions of the TFO figures,
-bibliography verification. No license has been chosen yet.
+Diagnostic paper in preparation (`paper/main.pdf`). Open: a second benchmark (full MMAU, MMAU-Pro or MMAR), a model
+outside the Qwen family beyond Voxtral, a frame-level token audit, English figure labels, bibliography verification.
+No license has been chosen yet.
 
 ---
 
 ### 中文简述
 
-本仓库是一项**诊断性研究**：从 arXiv 2603.06854 的 audio−silence 激活 steering 在五个 LALM 上的受控复现出发，
-经信息审计、选项旋转/字母校准/提示 regime 对照、三种后审计设计、五轮预注册实验（TFO-01 至 TFO-05），
-到七种已发表免训练方法在三个模型上的受控复现。结论：在 MMAU 这类选择题上，免训练 steering / 对比解码报告的增益
-来自字母位置先验的修正与一般性对比解码，与音频无关；去掉这两项后，没有任何干预胜过"三次选项旋转取平均"这一最便宜的等预算基线。
-剩余错误是编码器/适配器的特征提取下限，解码器侧无法修复。各轮结果见各目录的 `SUMMARY.md` / `REPORT.html`，
-全部表格与分析见 `paper/main.pdf`。
+这是一项**诊断性研究**：从 arXiv 2603.06854 的 audio−silence 激活 steering 在五个 LALM 上的受控复现出发，经信息审计、
+选项旋转/字母校准/提示对照、三种后审计设计（实验 1），到五轮预注册实验（实验 2–6）：中间层 lens 纠错、错误解剖、问题前置与重听、
+声学证据核验规则、七种已发表免训练方法的受控复现。结论：在 MMAU 这类选择题上，免训练 steering / 对比解码报告的增益来自
+字母位置先验的修正与一般性对比解码；去掉这两项后没有任何干预胜过"三次选项旋转取平均"。剩余错误是编码器/适配器的特征提取下限。
+每个实验目录的 `README.md` 用同一结构说明问题、设计、结果、文件和复现方法；`docs/SUMMARY_zh.md` 与 `docs/STEERING_BRIEF_zh.md`
+是中文总结。

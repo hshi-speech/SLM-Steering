@@ -6,9 +6,9 @@
     "parquet": "/home/zixiongsu/steering/data/mmau/test_mini.parquet",
     "parquet_md5": "c352e8370ab522cf8813307bda777dde",
     "n_items": 1000,
-    "items": "../TFO-01/results/items.json",
-    "pairing": "../TFO-01/results/pairing_<tag>.json (same-domain, duration-matched mismatch donors, seed 0)",
-    "perm_cache": "../TFO-01/cache/perm_<tag>.pt (native letter logits for audio X / silence S / mismatch M, all K cyclic rotations)",
+    "items": "../02_intermediate_layer_lens/results/items.json",
+    "pairing": "../02_intermediate_layer_lens/results/pairing_<tag>.json (same-domain, duration-matched mismatch donors, seed 0)",
+    "perm_cache": "../02_intermediate_layer_lens/cache/perm_<tag>.pt (native letter logits for audio X / silence S / mismatch M, all K cyclic rotations)",
     "prompt": "P0",
     "rows_per_model": 3974,
     "K_histogram": {

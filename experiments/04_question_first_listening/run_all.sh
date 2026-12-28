@@ -1,5 +1,5 @@
 #!/bin/bash
-# TFO-03 one-click reproduction (needs ../TFO-01/cache/perm_<tag>.pt and ../TFO-01/results/{items,pairing_<tag>}.json from TFO-01).
+# TFO-03 one-click reproduction (needs ../02_intermediate_layer_lens/cache/perm_<tag>.pt and ../02_intermediate_layer_lens/results/{items,pairing_<tag>}.json from TFO-01).
 set -e; cd /home/zixiongsu/steering/TFO-03; PY=../.venv/bin/python
 $PY -m pytest -q tests                      # prompt / row-alignment unit tests
 $PY audit.py                                # section 2: cache audit, native accuracies, debias source check  -> results/audit.json

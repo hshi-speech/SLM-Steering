@@ -4,9 +4,9 @@
   "preregistered": "2026-12-22",
   "mode": "offline, CPU only; reads existing caches; no new forward passes, no audio, no new prompts, no training / fitting of probes, thresholds, weights or routers",
   "sources": {
-    "tfo03_caches": "../TFO-03/cache/cond_<tag>_<cond>.npz (native letter logits, bf16 model output stored as float32; conditions B F FQ RQ FN B_S FQ_S RQ_S L RR LN LS LM XNSQO B_dup)",
-    "tfo01_caches": "../TFO-01/cache/perm_<tag>.pt (X real / S silence / M same-domain mismatch; same rows)",
-    "items": "../TFO-01/results/items.json (1000 items, 904 clips, K = 4/2/5/8 for 948/27/24/1 items, 3974 rows)",
+    "tfo03_caches": "../04_question_first_listening/cache/cond_<tag>_<cond>.npz (native letter logits, bf16 model output stored as float32; conditions B F FQ RQ FN B_S FQ_S RQ_S L RR LN LS LM XNSQO B_dup)",
+    "tfo01_caches": "../02_intermediate_layer_lens/cache/perm_<tag>.pt (X real / S silence / M same-domain mismatch; same rows)",
+    "items": "../02_intermediate_layer_lens/results/items.json (1000 items, 904 clips, K = 4/2/5/8 for 948/27/24/1 items, 3974 rows)",
     "silence_prior": "mean silence letter softmax over all TFO-01 rows (label-free; the TFO-02 'silence prior')"
   },
   "models": ["omni3b", "q2a_instruct", "voxtral"],
