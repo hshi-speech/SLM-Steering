@@ -1,0 +1,44 @@
+{
+  "name": "TFO-02",
+  "title": "Upstream diagnostics: is the remaining MMAU error a perception or an integration failure? Plus label-free position debiasing and the audio-necessary subset",
+  "preregistered": "2026-12-21",
+  "data": {"parquet": "/home/zixiongsu/steering/data/mmau/test_mini.parquet", "parquet_md5": "c352e8370ab522cf8813307bda777dde", "n_items": 1000, "prompt": "P0",
+           "items": "../TFO-01/results/items.json", "pairing": "../TFO-01/results/pairing_<tag>.json (same-domain, duration-matched mismatch donors, seed 0)"},
+  "models": {
+    "q2a_instruct": {"hf": "Qwen/Qwen2-Audio-7B-Instruct", "family": "qwen2audio", "L": 32},
+    "omni3b": {"hf": "Qwen/Qwen2.5-Omni-3B", "family": "qwenomni", "L": 36},
+    "voxtral": {"hf": "mistralai/Voxtral-Mini-3B-2507", "family": "voxtral", "L": 30}
+  },
+  "cells": {
+    "definition": "per item, original option order (r=0): s = silence answer, a = real-audio answer, g = gold. text_kept: s==g & a==g; audio_broke: s==g & a!=g; audio_fixed: s!=g & a==g; ignored: s!=g & a!=g & a==s; misheard: s!=g & a!=g & a!=s",
+    "source": "TFO-01 formal caches (native letter logits, all conditions)",
+    "stable": "an item is 'stable' in a cell if it falls in the same cell under all K rotations"
+  },
+  "part1_flow": {
+    "conditions": ["audio", "silence", "mismatch"],
+    "stored": "per layer: mean over audio-span tokens, mean over text-span tokens (after the audio span), last prompt token; LLM input embeddings at the audio span (projector output); encoder output mean (pre-projector); last-token attention mass to the audio span per layer and head; text-span mean attention mass to the audio span per layer; native letter logits",
+    "displacement": "cosine distance between conditions after subtracting the per-layer mean over items of the audio condition; reported for audio-span, text-span and last token, by cell; reference = distance between the real-audio final-position states of item and donor",
+    "note": "audio tokens precede the question in all three prompt templates, so audio-span states do not depend on the question; the mismatch audio-span state equals the donor's own"
+  },
+  "part2_caption": {
+    "stage1_agnostic": "Describe this audio clip in detail: every sound, speech content, speaker, musical element, and the order in which they occur. Do not guess beyond what you hear.",
+    "stage1_aware": "Listen carefully and describe in detail everything you hear that is relevant to the following question. Describe only; do not answer the question yet.\nQuestion: {question}",
+    "decoding": "greedy, max_new_tokens 160, one caption per unique audio clip (agnostic) or per item (aware)",
+    "stage2": "text-only forward of the same model (and of each other model, cross-model) on: 'A listener described the audio clip as follows:\\n{caption}\\n\\n' + P0 prompt; letter logits; all K rotations",
+    "controls": "text-only with no caption (pure text prior, all rotations); end-to-end real audio (TFO-01 formal)",
+    "metrics": "accuracy by cell / task; 2x2 of end-to-end vs caption-answer; gold-option and distractor-option mention rate in captions (normalised substring)"
+  },
+  "part3_debias": {
+    "prior_estimation": "label-free: mean softmax over letters over a random calibration subset of n_c items x all their rotations (PriDe-style); n_c in [20, 50, 100]; 50 random subsets",
+    "apply": "single forward per evaluation row: argmax over valid letters of log softmax - log prior; evaluated on items outside the calibration subset, averaged over rotations like TFO-01",
+    "variants": "prior from the audio condition / from the silence condition; full-permutation soft average (K forwards) vs hard content vote",
+    "bias_measures": "letter marginal entropy, rotation consistency (same content in all K rotations), pure-letter rate (same letter in all rotations while content changes), under audio / silence / mismatch"
+  },
+  "part4_subset": {
+    "audio_necessary": "items whose silence answer is wrong (per model, r=0; also stable version: wrong under silence in all rotations); union and intersection over the three models",
+    "report_on_subset": "native, 4-rotation vote, debias, TFO-01 main rule, previous-round steering (where per-item predictions exist)",
+    "label_candidates": "items where all three formal models choose the same non-gold option content in every rotation; extended with the two single-order old caches (R1-AQA, Omni-7B)"
+  },
+  "stats": {"bootstrap": "10000 paired cluster bootstrap over audio md5", "mcnemar": "exact"},
+  "no_fabrication": "every number in REPORT/SUMMARY/PAPER_DRAFT is read from results/*.json; unrun parts are marked"
+}
