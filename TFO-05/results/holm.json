@@ -1,0 +1,86 @@
+{
+ "omni3b/mata_main": {
+  "p": 0.6351,
+  "p_holm": 1.0
+ },
+ "omni3b/aad_a1": {
+  "p": 0.2583,
+  "p_holm": 1.0
+ },
+ "omni3b/tcd_main": {
+  "p": 0.3518,
+  "p_holm": 1.0
+ },
+ "omni3b/vti_main": {
+  "p": 0.0,
+  "p_holm": 0.0
+ },
+ "omni3b/crop_XC_rel": {
+  "p": 0.0236,
+  "p_holm": 0.2832
+ },
+ "omni3b/sink_neutralize": {
+  "p": 1.0,
+  "p_holm": 1.0
+ },
+ "omni3b/prompt_vote5": {
+  "p": 0.3726,
+  "p_holm": 1.0
+ },
+ "q2a_instruct/mata_main": {
+  "p": 0.3325,
+  "p_holm": 1.0
+ },
+ "q2a_instruct/aad_a1": {
+  "p": 0.0006,
+  "p_holm": 0.011399999999999999
+ },
+ "q2a_instruct/tcd_main": {
+  "p": 0.0114,
+  "p_holm": 0.15960000000000002
+ },
+ "q2a_instruct/vti_main": {
+  "p": 0.0,
+  "p_holm": 0.0
+ },
+ "q2a_instruct/crop_XC_rel": {
+  "p": 0.0006,
+  "p_holm": 0.011399999999999999
+ },
+ "q2a_instruct/sink_neutralize": {
+  "p": 1.0,
+  "p_holm": 1.0
+ },
+ "q2a_instruct/prompt_vote5": {
+  "p": 0.6903,
+  "p_holm": 1.0
+ },
+ "voxtral/mata_main": {
+  "p": 0.0164,
+  "p_holm": 0.21320000000000003
+ },
+ "voxtral/aad_a1": {
+  "p": 0.4259,
+  "p_holm": 1.0
+ },
+ "voxtral/tcd_main": {
+  "p": 0.0023,
+  "p_holm": 0.0368
+ },
+ "voxtral/vti_main": {
+  "p": 0.0007,
+  "p_holm": 0.011899999999999999
+ },
+ "voxtral/crop_XC_rel": {
+  "p": 0.0039,
+  "p_holm": 0.058499999999999996
+ },
+ "voxtral/sink_neutralize": {
+  "p": 1.0,
+  "p_holm": 1.0
+ },
+ "voxtral/prompt_vote5": {
+  "p": 0.9165,
+  "p_holm": 1.0
+ }
+}
