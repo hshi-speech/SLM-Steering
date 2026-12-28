@@ -98,7 +98,7 @@ are not included; every score, prediction file and figure derived from them is.
 ## History and attribution
 
 Experiments 2 to 6 were imported from their per-round repositories with `git subtree`, so their commit hashes,
-including the pre-registration commits, are unchanged; the directories were then renamed (`git log --follow` works).
+including the pre-registration commits, are unchanged; the directories were then renamed. A round's own history is the second parent of its import commit: `git log 5c35c48^2` (experiment 2), `f20741b^2` (3), `38df54d^2` (4), `5e082b5^2` (5), `4954cf5^2` (6).
 Placeholder author identities are mapped in `.mailmap`. Three commits of experiment 6 were re-authored on import
 (5b211ed -> a33b13d, 14fad24 -> 2ce2a8f, 7c25a5b -> e06241f; identical trees) and its documents cite the new hashes.
 

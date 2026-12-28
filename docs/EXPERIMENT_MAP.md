@@ -28,5 +28,5 @@ Model tags: `q2a_instruct` = Qwen2-Audio-7B-Instruct, `r1aqa` = R1-AQA, `qwen25o
 ## History
 
 Experiments 2-6 were imported with `git subtree add` from their per-round repositories (hashes preserved) and then
-renamed; use `git log --follow -- experiments/<dir>` to see a round's history. Three commits of experiment 6 were
+renamed. The imported commits store files at their own root, so `git log --follow` does not cross the import; a round's history is the second parent of its import commit: `git log 5c35c48^2` (experiment 2), `f20741b^2` (3), `38df54d^2` (4), `5e082b5^2` (5), `4954cf5^2` (6). Three commits of experiment 6 were
 re-authored on import (5b211ed -> a33b13d, 14fad24 -> 2ce2a8f, 7c25a5b -> e06241f; identical trees).
